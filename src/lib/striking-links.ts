@@ -8,7 +8,6 @@ export const PRICE_CHECK_CAMERAS: readonly { slug: string; text: string }[] = [
   { slug: "leica-m11", text: "Leica M11 price" },
   { slug: "leica-q3", text: "Leica Q3 price" },
   { slug: "fujifilm-x100vi", text: "Fujifilm X100VI price" },
-  { slug: "canon-eos-c500-mark-ii", text: "Canon EOS C500 Mark II price" },
   { slug: "nikon-z6-ii", text: "Nikon Z6 II price" },
   { slug: "nikon-z5-ii", text: "Nikon Z5 II price" },
   { slug: "panasonic-lumix-gh7", text: "Panasonic Lumix GH7 price" },
