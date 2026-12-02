@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useMarket } from "@/lib/market-client";
 import { BF_PHASE_LABEL, bfModeOn, bfPhase } from "@/lib/bf-mode";
-import { OFFER_CLOSE_DAYS, OFFER_PHASE_SHORT, offerPhase } from "@/lib/offer-calendar";
+import { OFFER_CLOSE_DAYS, OFFER_PHASE_SHORT, OFFER_WELCOME, offerPhase } from "@/lib/offer-calendar";
 import type { DealPicks } from "@/lib/deal-picks";
 import { livePicks } from "@/lib/deal-picks-live";
 
@@ -140,7 +140,7 @@ export function DealsPopup() {
         <span style={{ background: "#ffd400", color: "#0b0b0c", borderRadius: 4, padding: "1px 6px", fontSize: 11, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase" }}>{chip}</span>
         <span style={{ color: "#a1a1aa", fontSize: 12 }}>Ad · {brands}</span>
       </p>
-      <p style={{ margin: "6px 0 8px", fontSize: 16, fontWeight: 800 }}>Deals on {brands}</p>
+      <p style={{ margin: "6px 0 8px", fontSize: 16, fontWeight: 800 }}>{bf ? `Deals on ${brands}` : OFFER_WELCOME[offerPhase(now)]}</p>
       <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         {picks.map((p) => (
           <li key={`${p.brand}-${p.id}`} style={{ minWidth: 0 }}>
