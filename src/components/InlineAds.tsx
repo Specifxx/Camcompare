@@ -41,12 +41,14 @@ export default function InlineAds() {
   const labels = rails ? [rails.ebay.label, rails.amazon?.label].filter(Boolean).join(" and ") : "";
   return (
     // The reserved height: header, one tile and the note, before the tiles arrive.
-    <section data-ad={rails ? "inline" : undefined} aria-label="Sponsored" aria-hidden={rails ? undefined : true} className="my-8 min-h-[384px]">
+    // 340px on a phone (was 384px): the rendered card is ~340px, so the old reserve left a large empty gap under the tiles (mobile fixes
+    // 2026-12-02, DexCompare BUG-06). min-height is a floor: taller content still grows.
+    <section data-ad={rails ? "inline" : undefined} aria-label="Sponsored" aria-hidden={rails ? undefined : true} className="my-8 min-h-[340px]">
       {rails && (
         <div className="card p-4 sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold text-muted">More to look at on {labels}</h2>
-            <span className="rounded bg-raised px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-muted">Ad</span>
+            <span className="rounded bg-raised px-1.5 py-px text-xs font-semibold uppercase tracking-wide text-muted">Ad</span>
           </div>
           <ul role="list" className="-mx-4 mt-3 flex snap-x gap-3 overflow-x-auto overscroll-x-contain px-4 pb-1 sm:-mx-5 sm:px-5 [scrollbar-width:thin] md:overflow-visible">
             {tiles.map((t) => {
@@ -62,19 +64,19 @@ export default function InlineAds() {
                       {t.price ? (
                         <span className="truncate text-base font-bold tabular-nums text-fg">
                           {t.price}
-                          {t.note && <span className="ml-1 text-[11px] font-semibold text-muted">{t.note}</span>}
+                          {t.note && <span className="ml-1 text-xs font-semibold text-muted">{t.note}</span>}
                         </span>
                       ) : (
                         <span className="truncate text-xs font-semibold text-accent">See price ↗</span>
                       )}
-                      <span className="shrink-0 text-[11px] text-subtle">{t.source === "ebay" ? "eBay" : "Amazon"}</span>
+                      <span className="shrink-0 text-xs text-subtle">{t.source === "ebay" ? "eBay" : "Amazon"}</span>
                     </span>
                   </OutboundLink>
                 </li>
               );
             })}
           </ul>
-          <p className="mt-3 text-[11px] text-subtle">
+          <p className="mt-3 text-xs text-subtle">
             Paid links: we may earn a commission if you buy through them. They never change our rankings or our best price.{" "}
             <Link href="/disclosure" prefetch={false} className="underline">
               How we make money
