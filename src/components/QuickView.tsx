@@ -327,7 +327,7 @@ function Dialog({ target }: { target: Target }) {
                   <h3 id="qv-prices" className="font-bold">
                     Prices in {MARKETS[m].name}
                   </h3>
-                  {data.updated && <span className="text-[11px] text-subtle">Checked {new Date(data.updated).toUTCString().slice(5, 16)}</span>}
+                  {data.updated && <span className="text-xs text-subtle">Checked {new Date(data.updated).toUTCString().slice(5, 16)}</span>}
                 </div>
                 <PinnedMarkets links={qvPins(data, !!ebayBeatsBest(data.ebay?.listings[0], data.rows))} product={data.slug} placement="qv-pinned" dense className="mb-2" />
                 {data.rows.length ? (
@@ -346,7 +346,7 @@ function Dialog({ target }: { target: Target }) {
                     <p className="mt-1 text-xs text-muted">We list a price only when a retailer&apos;s feed or API sends one, checked every day.</p>
                   </div>
                 )}
-                {data.mounts > 1 && <p className="mt-2 text-[11px] text-subtle">Made in {data.mounts} mount versions: check the version before you buy.</p>}
+                {data.mounts > 1 && <p className="mt-2 text-xs text-subtle">Made in {data.mounts} mount versions: check the version before you buy.</p>}
               </section>
               <div className="flex flex-wrap gap-2">
                 <PriceAlert slug={data.slug} kind={data.kind} market={m} newPrice={lowRow(data.rows, true)} usedPrice={lowRow(data.rows, false)} />
@@ -366,13 +366,13 @@ function Dialog({ target }: { target: Target }) {
                       <OutboundLink href={data.ebay.all.href} retailer={data.ebay.all.retailer} product={data.slug} placement="qv-ebay-all" className={data.ebay.all.paid ? "btn-ebay" : "btn-ghost"}>
                         {data.ebay.all.cta}
                       </OutboundLink>
-                      {data.ebay.all.paid && <p className="mt-0.5 text-[10px] text-subtle">Paid link</p>}
+                      {data.ebay.all.paid && <p className="mt-0.5 text-xs text-subtle">Paid link</p>}
                     </div>
                   )}
                 </section>
               )}
               <AlsoCheck links={data.alsoCheck.filter((l) => !retailer(l.retailer)?.amazon)} product={data.slug} placement="quickview-check" cart={{ title: data.name, currency: data.currency }} />
-              <p className="text-[11px] text-subtle">eBay links are ads. The stores are sorted by price, cheapest in-stock first; commission never changes the store order.</p>
+              <p className="text-xs text-subtle">eBay links are ads. The stores are sorted by price, cheapest in-stock first; commission never changes the store order.</p>
             </>
           )}
         </div>
