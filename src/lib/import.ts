@@ -27,7 +27,13 @@ import type { PriceSource, SourceResult } from "./sources/types";
  */
 export function mergeOffers(prev: OffersFile, results: Record<string, SourceResult>, now: string, slugs: Set<string>): Offer[] {
   const fresh = (o: Offer) => Date.parse(now) - Date.parse(o.seenAt) <= (retailer(o.retailer)?.amazon ? AMAZON_MAX_AGE_H : OFFER_MAX_AGE_H) * 3600_000;
-  const keepPrev = (key: string, except?: Set<string>) => prev.offers.filter((o) => o.retailer === key && fresh(o) && !except?.has(o.product));
+  const keepPrev = (key: string, except?: Set<string>) => prev.offers.filter((o) => o.retailer === key && !except?.has(o.product)).flatMap((o) => {
+    if (fresh(o)) return [o];
+    // Owner, 2026-12-02: an eBay offer past 72h keeps showing as the last price with its last-checked time, never the
+    // best price, instead of vanishing. Amazon's licence forbids showing an older price, and a stale store row reads
+    // as sold out, so only eBay is kept stale.
+    return retailer(o.retailer)?.ebay ? [{ ...o, inStock: false, stale: true }] : [];
+  });
   const out: Offer[] = [];
   for (const [key, r] of Object.entries(results)) {
     if (r.status === "ok") {

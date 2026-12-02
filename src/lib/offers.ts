@@ -49,6 +49,8 @@ export const offerSchema = z
     title: z.string(),
     seller: z.string().nullable(), // marketplace seller, null for the retailer itself
     inStock: z.boolean(),
+    /** Past OFFER_MAX_AGE_H with no new data (owner, 2026-12-02): the last price with its last-checked time, never the best price. Only eBay rows are ever stale; Amazon's licence forbids showing an older price. */
+    stale: z.boolean().optional(),
     kit: z.boolean(), // body plus lens: shown, never counted as the body price
     mount: z.string().nullable(), // lens version ("sony-e") when the listing says
     seenAt: z.string(),

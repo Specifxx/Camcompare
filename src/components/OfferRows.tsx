@@ -12,7 +12,7 @@ import { StoreVote } from "./StoreVote";
 import AccessoryThumb from "./AccessoryThumb";
 import { CartAddButton } from "./cart/CartAddButton";
 import { BestTag } from "./BestTag";
-import SeenAgo from "./SeenAgo";
+import SeenAgo, { LastCheckedAgo } from "./SeenAgo";
 
 /** Filled button for a link that earns, outlined for the rest. eBay wears the same button as every store (owner, 2026-11-01:
  *  "blend in"); Amazon's is the site's own buy button too (mobile fixes 2026-12-02, DexCompare BUG-02: the amber Amazon button is gone). */
@@ -125,7 +125,7 @@ export function OfferRowItem({ row, product, title, placement, priceNode, dense 
   );
 }
 
-/** eBay's live listings: one seller each, so apart from the dealers' rows. */
+/** eBay's live listings: one seller each, so apart from the dealers' rows. A stale listing (owner, 2026-12-02) shows its last-known price with its last-checked time, never the best price. */
 export function EbayListings({ listings, product, placement }: { listings: OfferRow[]; product: string; placement: string }) {
   return (
     <ul className="flex flex-col gap-2">
@@ -136,11 +136,13 @@ export function EbayListings({ listings, product, placement }: { listings: Offer
               {o.condition}
               {o.seller ? ` · ${o.seller}` : ""}
               {o.tag && <span className={o.tag === "best" ? "ml-1 rounded-full bg-buy px-2 py-0.5 text-xs font-black uppercase tracking-wide text-buy-fg" : "ml-1 rounded bg-buy-soft px-1 text-xs font-semibold text-win"}>{TAG[o.tag]}</span>}
+              {o.stale && <span className="ml-1 rounded bg-line px-1 text-xs font-semibold text-muted">Stale price</span>}
             </span>
             {/* eBay's price is the delivered price (item + postage, lib/sources/ebay.ts): say so (mobile fixes 2026-12-02, DexCompare BUG-05). */}
             <span className="shrink-0 text-right">
               <span className="price block font-bold">{price(o.price, o.currency)}</span>
               <span className="block text-[10px] font-normal text-subtle">incl. postage</span>
+              {o.stale && o.seenAt ? <span className="block text-[10px] font-normal text-subtle"><LastCheckedAgo at={o.seenAt} /></span> : null}
             </span>
           </OutboundLink>
         </li>
@@ -199,6 +201,8 @@ export type PinnedLink = {
   cart?: React.ComponentProps<typeof CartAddButton> | null;
   /** The eBay row is the page's cheapest price (owner, 2026-11-18): a NEW listing genuinely under the best new store price. */
   cheapest?: boolean;
+  /** A stale eBay row (owner, 2026-12-02): the last price with its last-checked time, never the best price. */
+  stale?: boolean;
   /** When this price was last read (the listing's seenAt): the pinned row shows "In stock as of X hours ago" (mobile fixes 2026-12-02, BUG-08). */
   seenAt?: string;
 };
@@ -233,6 +237,7 @@ export function PinnedMarkets({ links, product, placement, dense = false, classN
                 <span className="font-semibold">{l.name}</span>
                 {l.vote && <StoreVote url={l.vote} name={l.name} className="text-muted" />}
                 <span className="rounded bg-buy-soft px-1.5 py-px text-xs font-semibold text-win">Ad · Paid link</span>
+                {l.stale && <span className="rounded bg-line px-1.5 py-px text-xs font-semibold text-muted">Stale price</span>}
                 {/* The big Best price badge when eBay genuinely beats the best store (mobile fixes 2026-12-02, DexCompare BUG-02). */}
                 {l.cheapest && <span className="rounded-full bg-buy px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-buy-fg">Best price</span>}
               </p>
@@ -247,6 +252,7 @@ export function PinnedMarkets({ links, product, placement, dense = false, classN
               </p>
               {/* Phones: when the price was last read, not a bare "In stock" (BUG-08). Amazon's TimedPrice already shows its time, so only eBay gets this line. */}
               {l.inStock && l.price && l.seenAt && !retailer(l.retailer)?.amazon && <p className="mt-0.5 text-xs text-muted sm:hidden"><SeenAgo at={l.seenAt} /></p>}
+              {l.stale && l.price && l.seenAt && <p className="mt-0.5 text-xs text-muted sm:hidden"><LastCheckedAgo at={l.seenAt} /></p>}
               {l.cart && <CartAddButton inline {...l.cart} className="text-xs sm:hidden" />}
             </div>
             {l.price && <div className={`price shrink-0 text-right font-bold ${dense ? "text-[15px]" : "text-base"}`}>{l.price}</div>}
@@ -281,7 +287,7 @@ export function ebayBeatsBest(listing: OfferRow | undefined, rows: OfferRow[]): 
   return listing.price < best.price && listing.price >= best.price * EBAY_MAX_UNDER_STORES ? best : null;
 }
 
-/** eBay's pinned row: today's cheapest live listing when there is one, else the tagged search. */
+/** eBay's pinned row: today's cheapest live listing when there is one, its last-known price when there is only a stale one (owner, 2026-12-02), else the tagged search. */
 export function ebayPin(name: string, listing: OfferRow | undefined, search: CheckLink | null, title?: string, ctx?: { currency: string; image: string | null }): PinnedLink | null {
   if (listing) {
     const who = [listing.condition, listing.seller].filter(Boolean).join(" · ");
@@ -290,11 +296,12 @@ export function ebayPin(name: string, listing: OfferRow | undefined, search: Che
       name,
       href: listing.href,
       paid: listing.paid,
-      note: `Cheapest live listing today${who ? `: ${who}` : ""}`,
+      note: listing.stale ? `Last known price${who ? `: ${who}` : ""}` : `Cheapest live listing today${who ? `: ${who}` : ""}`,
       cta: "View",
       price: price(listing.price, listing.currency),
       inStock: listing.inStock,
       seenAt: listing.seenAt,
+      ...(listing.stale ? { stale: true } : {}),
       vote: listing.store ?? listing.href,
       cart: title && listing.inStock ? { href: listing.href, productUrl: listing.store ?? listing.href, storeName: name, title, detail: listing.condition || null, priceCents: listing.price, currency: listing.currency, image: listing.image ?? null } : null,
     };
