@@ -251,7 +251,7 @@ function Dialog({ target }: { target: Target }) {
         aria-modal="true"
         aria-labelledby="qv-title"
         onKeyDown={onKey}
-        className="qv-panel relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-2xl sm:max-h-[88vh] sm:max-w-2xl sm:rounded-2xl"
+        className="qv-panel relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-2xl sm:max-h-[88vh] sm:max-w-3xl sm:rounded-2xl"
       >
         <div aria-hidden className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-line sm:hidden" />
         <button ref={closeBtn} type="button" onClick={closeQuickView} aria-label="Close" className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-line bg-surface text-muted hover:bg-raised hover:text-fg">
@@ -264,7 +264,7 @@ function Dialog({ target }: { target: Target }) {
             <ProductThumb slug={target.slug} alt="" className="w-28 shrink-0 border border-line sm:w-40" />
             <div className="min-w-0">
               {data && <p className="text-xs font-medium text-subtle">{data.brandName}</p>}
-              <h2 id="qv-title" className="text-lg font-extrabold leading-tight tracking-tight sm:text-xl">
+              <h2 id="qv-title" className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">
                 {name || <span className="inline-block h-5 w-40 animate-pulse rounded bg-raised" />}
               </h2>
               {data && <p className="mt-1 text-xs text-muted">{data.subline}</p>}
@@ -274,7 +274,7 @@ function Dialog({ target }: { target: Target }) {
                   {from ? (
                     <>
                       <span className="text-xs text-subtle">{from.what === "new" ? "New from " : from.what === "used" ? "Used from " : "Kit from "}</span>
-                      <span className={`price text-lg font-bold ${from.what === "new" ? "text-buy" : ""}`}>{price(from.price, data.currency)}</span>
+                      <span className={`price text-xl font-bold ${from.what === "new" ? "text-buy" : ""}`}>{price(from.price, data.currency)}</span>
                       <span className="text-xs text-subtle"> · {stores} store{stores === 1 ? "" : "s"}</span>
                       {from.label && <span className="block text-xs text-subtle">{from.label}; no body-only price today</span>}
                     </>
@@ -312,45 +312,18 @@ function Dialog({ target }: { target: Target }) {
             <div className="flex flex-col gap-3" aria-busy="true" aria-label="Loading prices">
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {[0, 1, 2, 3].map((i) => (
-                  <div key={i} className="h-16 animate-pulse rounded-xl bg-raised" />
+                  <div key={i} className="h-20 animate-pulse rounded-xl bg-raised" />
                 ))}
               </div>
               {[0, 1, 2].map((i) => (
-                <div key={i} className="h-14 animate-pulse rounded-xl bg-raised" />
+                <div key={i} className="h-16 animate-pulse rounded-xl bg-raised" />
               ))}
             </div>
           ) : (
             <>
               <SpecHighlights items={data.highlights} compact />
-              <section aria-labelledby="qv-prices">
-                <div className="mb-2 flex items-baseline justify-between gap-3">
-                  <h3 id="qv-prices" className="font-bold">
-                    Prices in {MARKETS[m].name}
-                  </h3>
-                  {data.updated && <span className="text-xs text-subtle">Checked {new Date(data.updated).toUTCString().slice(5, 16)}</span>}
-                </div>
-                <PinnedMarkets links={qvPins(data, !!ebayBeatsBest(data.ebay?.listings[0], data.rows))} product={data.slug} placement="qv-pinned" dense className="mb-2" />
-                {data.rows.length ? (
-                  <ul className="card divide-y divide-line">
-                    {data.rows.map((r0) => {
-                      // eBay's new listing is the cheapest: the store row drops its "Best price" tag (owner, 2026-11-18).
-                      const r = ebayBeatsBest(data.ebay?.listings[0], data.rows)?.id === r0.id ? { ...r0, tag: undefined } : r0;
-                      return (
-                      <OfferRowItem key={r.id} row={r} product={data.slug} title={data.name} placement="quickview" dense rrp={data.rrp} usedTypical={data.usedTypical} ebayHint={bestPriceHint(qvPins(data).filter((x) => retailer(x.retailer)?.ebay).map(() => ({ brand: "ebay" })))} />
-                      );
-                    })}
-                  </ul>
-                ) : (
-                  <div className="card p-4">
-                    <p className="text-sm font-semibold">No live prices here yet</p>
-                    <p className="mt-1 text-xs text-muted">We list a price only when a retailer&apos;s feed or API sends one, checked every day.</p>
-                  </div>
-                )}
-                {data.mounts > 1 && <p className="mt-2 text-xs text-subtle">Made in {data.mounts} mount versions: check the version before you buy.</p>}
-              </section>
-              <div className="flex flex-wrap gap-2">
-                <PriceAlert slug={data.slug} kind={data.kind} market={m} newPrice={lowRow(data.rows, true)} usedPrice={lowRow(data.rows, false)} />
-              </div>
+              {/* eBay's priced listings lead (2026-12-02: the affiliate listings sit at the point of decision, above the
+                  store rows, instead of below them after the price alert). */}
               {data.ebay && (
                 <section aria-label={`On ${data.ebay.name}`} className="flex flex-col gap-2">
                   <h3 className="font-bold">On {data.ebay.name}</h3>
@@ -366,19 +339,48 @@ function Dialog({ target }: { target: Target }) {
                       <OutboundLink href={data.ebay.all.href} retailer={data.ebay.all.retailer} product={data.slug} placement="qv-ebay-all" className={data.ebay.all.paid ? "btn-ebay" : "btn-ghost"}>
                         {data.ebay.all.cta}
                       </OutboundLink>
-                      {data.ebay.all.paid && <p className="mt-0.5 text-xs text-subtle">Paid link</p>}
+                      {data.ebay.all.paid && <p className="mt-0.5 text-[10px] text-subtle">Paid link</p>}
                     </div>
                   )}
                 </section>
               )}
+              <section aria-labelledby="qv-prices">
+                <div className="mb-2 flex items-baseline justify-between gap-3">
+                  <h3 id="qv-prices" className="font-bold">
+                    Prices in {MARKETS[m].name}
+                  </h3>
+                  {data.updated && <span className="text-[11px] text-subtle">Checked {new Date(data.updated).toUTCString().slice(5, 16)}</span>}
+                </div>
+                <PinnedMarkets links={qvPins(data, !!ebayBeatsBest(data.ebay?.listings[0], data.rows))} product={data.slug} placement="qv-pinned" className="mb-2" />
+                {data.rows.length ? (
+                  <ul className="card divide-y divide-line">
+                    {data.rows.map((r0) => {
+                      // eBay's new listing is the cheapest: the store row drops its "Best price" tag (owner, 2026-11-18).
+                      const r = ebayBeatsBest(data.ebay?.listings[0], data.rows)?.id === r0.id ? { ...r0, tag: undefined } : r0;
+                      return (
+                      <OfferRowItem key={r.id} row={r} product={data.slug} title={data.name} placement="quickview" rrp={data.rrp} usedTypical={data.usedTypical} ebayHint={bestPriceHint(qvPins(data).filter((x) => retailer(x.retailer)?.ebay).map(() => ({ brand: "ebay" })))} />
+                      );
+                    })}
+                  </ul>
+                ) : (
+                  <div className="card p-4">
+                    <p className="text-sm font-semibold">No live prices here yet</p>
+                    <p className="mt-1 text-xs text-muted">We list a price only when a retailer&apos;s feed or API sends one, checked every day.</p>
+                  </div>
+                )}
+                {data.mounts > 1 && <p className="mt-2 text-[11px] text-subtle">Made in {data.mounts} mount versions: check the version before you buy.</p>}
+              </section>
+              <div className="flex flex-wrap gap-2">
+                <PriceAlert slug={data.slug} kind={data.kind} market={m} newPrice={lowRow(data.rows, true)} usedPrice={lowRow(data.rows, false)} />
+              </div>
               <AlsoCheck links={data.alsoCheck.filter((l) => !retailer(l.retailer)?.amazon)} product={data.slug} placement="quickview-check" cart={{ title: data.name, currency: data.currency }} />
-              <p className="text-xs text-subtle">eBay links are ads. The stores are sorted by price, cheapest in-stock first; commission never changes the store order.</p>
+              <p className="text-[11px] text-subtle">eBay links are ads. The stores are sorted by price, cheapest in-stock first; commission never changes the store order.</p>
             </>
           )}
         </div>
         {href && (
           <div className="shrink-0 border-t border-line bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-6">
-            <Link href={href} prefetch={false} onClick={goFull} data-quickview-fullpage className="btn-primary min-h-11 w-full">
+            <Link href={href} prefetch={false} onClick={goFull} data-quickview-fullpage className="btn-primary min-h-12 w-full">
               See full page: price history and details →
             </Link>
           </div>
