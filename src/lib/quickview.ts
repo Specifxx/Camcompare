@@ -25,6 +25,8 @@ export type OfferRow = {
   cartHref?: string;
   /** When this price was last read (the offer's seenAt): the row shows "In stock as of X hours ago" on phones (mobile fixes 2026-12-02, DexCompare BUG-08). */
   seenAt: string;
+  /** A stale eBay row (owner, 2026-12-02): the last price with its last-checked time, never the best price. */
+  stale?: boolean;
   paid: boolean; // isPaid(retailer, href): filled button and "Paid link"
   inStock: boolean;
   kit: boolean;
