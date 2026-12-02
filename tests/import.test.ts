@@ -116,6 +116,17 @@ test("a failed source keeps yesterday's offers until they age out; a skipped one
   assert.deepEqual(merged.map((o) => o.retailer).sort(), ["amazon", "bh", "keh"]);
 });
 
+test("a stale eBay offer is kept as the last-known price, never the best; a stale store or Amazon offer still drops", () => {
+  const prev = file([
+    offer({ retailer: "ebay", price: 150000, seenAt: "2026-10-13T07:00:00.000Z" }), // older than 72h
+    offer({ retailer: "bh", seenAt: "2026-10-13T07:00:00.000Z" }), // older than 72h, not eBay
+    offer({ retailer: "amazon", seenAt: "2026-10-16T06:00:00.000Z" }), // 25h old: past Amazon's 24h licence limit
+  ]);
+  const slugs = new Set(CAMERAS.map((c) => c.slug));
+  const merged = mergeOffers(prev, { ebay: { status: "error", note: "500" }, bh: { status: "error", note: "500" }, amazon: { status: "error", note: "500" } }, NOW, slugs);
+  assert.deepEqual(merged.map((o) => [o.retailer, o.inStock, o.stale ?? false]), [["ebay", false, true]]);
+});
+
 test("a rotating source replaces only the products it covered", () => {
   const prev = file([offer({ retailer: "ebay", product: "sony-a7-iv", price: 200000 }), offer({ retailer: "ebay", product: "sony-a7-iii", price: 150000 })]);
   const slugs = new Set(CAMERAS.map((c) => c.slug));
