@@ -1,8 +1,7 @@
-// Pages that never carry an ad (coordinator for the owner, 2026-11-19): Premium (it promises no ads), the account, sign-in,
-// collection, watch list, portfolio and giveaway pages are conversion and utility pages, so the layout's ad units stand down on
-// them. Pure, for the tests.
+// Pages that never carry an ad (coordinator for the owner, 2026-11-19): the account, sign-in, collection, watch list, portfolio
+// and giveaway pages are conversion and utility pages, so the layout's ad units stand down on them. Premium is NOT ad-free
+// (owner, 2026-12-02): premium members see every ad, on every page, so /premium stays out of this list. Pure, for the tests.
 export const AD_FREE_PREFIXES = [
-  "/premium",
   "/account",
   "/collection",
   "/watches",

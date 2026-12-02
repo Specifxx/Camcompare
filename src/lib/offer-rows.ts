@@ -77,6 +77,7 @@ export function toRow(o: Offer, ctx: RowContext): OfferRow {
   // A feed or eBay link may already carry the affiliate id the import ran with.
   const href = affiliateUrl(o.retailer, o.url, subId(ctx.page, ctx.placement));
   const amazon = isAmazonOffer(o);
+  const ebay = r?.ebay ?? false;
   const kitLens = o.kit ? kitLensLabel(o, ctx.pack) : null;
   const was = o.wasPrice && percentOff(o.price, o.wasPrice) !== null ? o.wasPrice : null;
   const avail = o.inStock && o.availability && o.availability !== "in_stock" && o.availability !== "out_of_stock" ? o.availability : null;
@@ -112,6 +113,9 @@ export function toRow(o: Offer, ctx: RowContext): OfferRow {
     ...(kitLens ? { kitLens } : {}),
     ...(tag ? { tag } : {}),
     ...(amazon ? { amazon: true, seenAt: o.seenAt } : {}),
+    // eBay too (owner, 2026-12-02): a carried listing keeps its last-seen time, so the row can show "as of" when it is stale
+    // rather than dropping to a bare search link. The import already keeps such offers up to OFFER_MAX_AGE_H (lib/import.ts).
+    ...(ebay && o.seenAt ? { seenAt: o.seenAt } : {}),
   };
 }
 

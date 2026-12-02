@@ -32,6 +32,11 @@ export const isAmazonOffer = (o: Offer) => Boolean(retailer(o.retailer)?.amazon)
 export const OFFER_MAX_AGE_H = 72;
 /** Amazon's limit: a price from its API may be shown for at most 24 hours. */
 export const AMAZON_MAX_AGE_H = 24;
+/** An eBay listing not re-seen in the last daily import is carried, not dropped (lib/import.ts, up to OFFER_MAX_AGE_H), and
+ *  shows when it was last seen (owner, 2026-12-02): past this age the row carries its "as of" date. */
+export const EBAY_STALE_H = 26;
+/** True when a price was last seen more than maxAgeH ago (undefined counts as fresh: no date to be stale about). */
+export const isSeenStale = (seenAt: string | undefined, maxAgeH: number) => !!seenAt && Date.now() - Date.parse(seenAt) > maxAgeH * 3600_000;
 
 /** Stock beyond in/out: what a source says (Shopify tags, JSON-LD availability, feed fields). */
 export const AVAILABILITY = ["in_stock", "low_stock", "preorder", "backorder", "out_of_stock"] as const;

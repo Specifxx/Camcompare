@@ -30,7 +30,8 @@ export type OfferRow = {
   seller: string | null; // marketplace seller
   authorized: boolean | null; // the retailer is an authorized dealer here
   variant: string | null; // lens mount version: "Sony E"
-  /** Amazon's time, so its price can hide itself after 24 hours. Never in a public file. */
+  /** Amazon's time, so its price can hide itself after 24 hours. Never in a public file (the build refuses any Amazon row in
+   *  a quick view file). eBay's time too, so a carried listing shows when it was last seen (owner, 2026-12-02). */
   seenAt?: string;
   amazon?: boolean;
   /** The tab a row belongs to: "new", "used" (used and open box) or "refurb". */

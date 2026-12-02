@@ -4,6 +4,7 @@
 // sorted by price, links wrapped, `paid` decided. No server imports.
 import { price } from "@/lib/format";
 import type { CheckLink, OfferRow } from "@/lib/quickview";
+import { EBAY_STALE_H, isSeenStale } from "@/lib/offers";
 import { retailer } from "@/lib/retailers";
 import { rowWarning } from "@/lib/rrp";
 import { isPlainBest } from "@/lib/best-tag";
@@ -12,6 +13,7 @@ import { StoreVote } from "./StoreVote";
 import AccessoryThumb from "./AccessoryThumb";
 import { CartAddButton } from "./cart/CartAddButton";
 import { BestTag } from "./BestTag";
+import { asOf } from "./TimedPrice";
 
 /** Filled button for a link that earns, outlined for the rest. eBay wears the same button as every store (owner, 2026-11-01:
  *  "blend in"); Amazon's is amber (`btn-amazon`, owner 2026-11-18), priced or not, so it is never mistaken for a store's. */
@@ -121,18 +123,23 @@ export function OfferRowItem({ row, product, title, placement, priceNode, dense 
 }
 
 /** eBay's live listings: one seller each, so apart from the dealers' rows. */
-export function EbayListings({ listings, product, placement }: { listings: OfferRow[]; product: string; placement: string }) {
+export function EbayListings({ listings, product, placement, large = false }: { listings: OfferRow[]; product: string; placement: string; /** the quick view draws its eBay listings larger (owner, 2026-12-02) */ large?: boolean }) {
   return (
     <ul className="flex flex-col gap-2">
       {listings.map((o) => (
         <li key={o.id}>
-          <OutboundLink href={o.href} retailer={o.retailer} product={product} placement={placement} className="flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-sm text-fg no-underline hover:border-accent hover:no-underline">
+          <OutboundLink href={o.href} retailer={o.retailer} product={product} placement={placement} className={`flex items-center justify-between gap-2 rounded-lg border border-line text-sm text-fg no-underline hover:border-accent hover:no-underline ${large ? "px-4 py-3" : "px-3 py-2"}`}>
             <span className="min-w-0 truncate text-xs text-muted">
               {o.condition}
               {o.seller ? ` · ${o.seller}` : ""}
               {o.tag && <span className="ml-1 rounded bg-buy-soft px-1 text-[10px] font-semibold text-win">{TAG[o.tag]}</span>}
             </span>
-            <span className="price shrink-0 font-bold">{price(o.price, o.currency)}</span>
+            {/* A carried listing (owner, 2026-12-02): the last price stays, with when it was last seen, rather than dropping to a
+                bare search link. Fresh listings show the price alone, as before. */}
+            <span className={`price shrink-0 text-right font-bold ${large ? "text-base" : ""}`}>
+              {price(o.price, o.currency)}
+              {isSeenStale(o.seenAt, EBAY_STALE_H) && <span className="block text-[10px] font-normal text-subtle">as of {asOf(o.seenAt!)}</span>}
+            </span>
           </OutboundLink>
         </li>
       ))}
@@ -207,16 +214,21 @@ export const PIN_OUTLINE = {
  * 2026-11-01: "blend in and look exactly the same as the other price rows"),
  * labelled "Ad". Never part of the sort; eBay alone may carry "Best price" when a new listing really is the cheapest (ebayBeatsBest).
  */
-export function PinnedMarkets({ links, product, placement, dense = false, className = "" }: { links: PinnedLink[]; product: string; placement: string; dense?: boolean; className?: string }) {
+export function PinnedMarkets({ links, product, placement, dense = false, large = false, className = "" }: { links: PinnedLink[]; product: string; placement: string; dense?: boolean; /** the quick view draws its pinned eBay and Amazon rows larger (owner, 2026-12-02): a bigger price, a bigger button, more room */ large?: boolean; className?: string }) {
   if (!links.length) return null;
   // Owner, 2026-11-17 (final): eBay, then Amazon, in the order given, above the stores.
   const ordered = links;
+  // One size for the row: large (quick view) beats dense; the product page is neither.
+  const pad = large ? "px-4 py-4 sm:px-5" : dense ? "px-3 py-2.5 sm:px-4" : "px-3 py-3 sm:px-4";
+  const priceCls = large ? "text-lg" : dense ? "text-[15px]" : "text-base";
+  const ctaW = large ? "w-24 sm:w-28" : dense ? "w-[4.5rem]" : "w-20 sm:w-24";
+  const ctaPad = large ? "px-3" : dense ? "px-2" : "";
   return (
     <ul className={`card divide-y divide-line overflow-hidden ${className}`} aria-label="Amazon and eBay">
       {ordered.map((l) => {
         const kind = retailer(l.retailer)?.amazon ? "amazon" : "ebay";
         return (
-          <li key={l.retailer} data-pin={kind} className={`flex items-center gap-3 ${dense ? "px-3 py-2.5 sm:px-4" : "px-3 py-3 sm:px-4"} ${PIN_OUTLINE[kind]}`}>
+          <li key={l.retailer} data-pin={kind} className={`flex items-center gap-3 ${pad} ${PIN_OUTLINE[kind]}`}>
             <div className="min-w-0 flex-1">
               <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 leading-tight">
                 <span className="font-semibold">{l.name}</span>
@@ -235,10 +247,10 @@ export function PinnedMarkets({ links, product, placement, dense = false, classN
               </p>
               {l.cart && <CartAddButton inline {...l.cart} className="text-xs sm:hidden" />}
             </div>
-            {l.price && <div className={`price shrink-0 text-right font-bold ${dense ? "text-[15px]" : "text-base"}`}>{l.price}</div>}
+            {l.price && <div className={`price shrink-0 text-right font-bold ${priceCls}`}>{l.price}</div>}
             {l.cart && <CartAddButton {...l.cart} className="hidden shrink-0 text-muted sm:inline-flex" />}
-            <div className={`${l.price ? (dense ? "w-[4.5rem]" : "w-20 sm:w-24") : ""} shrink-0 text-right`}>
-              <OutboundLink href={l.href} retailer={l.retailer} product={product} placement={`${placement}-${kind}`} className={`${retailerButtonClass(l.retailer, l.paid)} ${l.price ? "w-full" : "whitespace-nowrap"} ${dense ? "px-2" : ""}`}>
+            <div className={`${l.price ? ctaW : ""} shrink-0 text-right`}>
+              <OutboundLink href={l.href} retailer={l.retailer} product={product} placement={`${placement}-${kind}`} className={`${retailerButtonClass(l.retailer, l.paid)} ${l.price ? "w-full" : "whitespace-nowrap"} ${ctaPad}`}>
                 {l.paid && l.price ? `Buy on ${kind === "ebay" ? "eBay" : "Amazon"}` : l.cta}
                 {l.paid && l.price ? <span aria-hidden> →</span> : null}
                 <span className="sr-only"> at {l.name}</span>
@@ -278,7 +290,15 @@ export function ebayPin(name: string, listing: OfferRow | undefined, search: Che
       paid: listing.paid,
       note: `Cheapest live listing today${who ? `: ${who}` : ""}`,
       cta: "View",
-      price: price(listing.price, listing.currency),
+      // A carried listing (owner, 2026-12-02): the last price stays, with when it was last seen. Fresh listings show the price alone.
+      price: isSeenStale(listing.seenAt, EBAY_STALE_H) ? (
+        <span>
+          {price(listing.price, listing.currency)}
+          <span className="block text-right text-[10px] font-normal text-subtle">as of {asOf(listing.seenAt!)}</span>
+        </span>
+      ) : (
+        price(listing.price, listing.currency)
+      ),
       inStock: listing.inStock,
       vote: listing.store ?? listing.href,
       cart: title && listing.inStock ? { href: listing.href, productUrl: listing.store ?? listing.href, storeName: name, title, detail: listing.condition || null, priceCents: listing.price, currency: listing.currency, image: listing.image ?? null } : null,

@@ -329,7 +329,9 @@ function Dialog({ target }: { target: Target }) {
                   </h3>
                   {data.updated && <span className="text-[11px] text-subtle">Checked {new Date(data.updated).toUTCString().slice(5, 16)}</span>}
                 </div>
-                <PinnedMarkets links={qvPins(data, !!ebayBeatsBest(data.ebay?.listings[0], data.rows))} product={data.slug} placement="qv-pinned" dense className="mb-2" />
+                {/* The quick view's pinned rows are drawn larger (components/OfferRows.tsx, owner 2026-12-02): the eBay and
+                    Amazon rows are the ad, so a bigger price and a bigger button, with the best-price row still the most prominent. */}
+                <PinnedMarkets links={qvPins(data, !!ebayBeatsBest(data.ebay?.listings[0], data.rows))} product={data.slug} placement="qv-pinned" large className="mb-2" />
                 {data.rows.length ? (
                   <ul className="card divide-y divide-line">
                     {data.rows.map((r0) => {
@@ -354,7 +356,7 @@ function Dialog({ target }: { target: Target }) {
               {data.ebay && (
                 <section aria-label={`On ${data.ebay.name}`} className="flex flex-col gap-2">
                   <h3 className="font-bold">On {data.ebay.name}</h3>
-                  {data.ebay.listings.length > 0 && <EbayListings listings={data.ebay.listings} product={data.slug} placement="quickview-ebay" />}
+                  {data.ebay.listings.length > 0 && <EbayListings listings={data.ebay.listings} product={data.slug} placement="quickview-ebay" large />}
                   {(data.ebay.used || data.ebay.sold) && (
                     <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                       {data.ebay.used && <EbayText link={data.ebay.used} product={data.slug} placement="qv-ebay-used">{data.ebay.used.label}</EbayText>}
