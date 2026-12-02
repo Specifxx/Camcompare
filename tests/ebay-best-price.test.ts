@@ -21,3 +21,12 @@ test("the page and the quick view both use it, and the store row drops its tag",
   assert.match(qv, /qvPins\(data, !!ebayBeatsBest\(data\.ebay\?\.listings\[0\], data\.rows\)\)/);
   assert.match(qv, /\{ \.\.\.r0, tag: undefined \}/);
 });
+
+test("a stale eBay pin is the last-known price, never the best: it carries the stale flag and the last-checked line, no cart", () => {
+  assert.match(rows, /stale\?: boolean;/, "PinnedLink carries the stale flag");
+  assert.match(rows, /listing\.stale \? `Last known price/, "the pin says last-known, not cheapest live listing");
+  assert.match(rows, /\.\.\.\(listing\.stale \? \{ stale: true \} : \{\}\)/);
+  assert.match(rows, /LastCheckedAgo at=\{l\.seenAt\}/, "the pinned stale row shows when it was last checked");
+  assert.match(rows, /Stale price<\/span>/, "the stale chip");
+  assert.match(rows, /LastCheckedAgo at=\{o\.seenAt\}/, "the listings carry the last-checked line too");
+});
