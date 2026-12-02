@@ -105,7 +105,7 @@ h1, h2 { font-weight: 700; }
     box-shadow: var(--shadow-lift);
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold no-underline;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-sm font-semibold no-underline;
     transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
   }
   .btn:hover { text-decoration: none; }
@@ -161,8 +161,8 @@ h1, h2 { font-weight: 700; }
 @layer components {
   /* Amazon's own action (owner, 2026-11-18, reversing the 2026-11-02 no-Amazon-orange line): a calm amber with DARK ink in both
      themes (fixed hexes, not the themed buy tokens), so the Amazon row is never mistaken for a store's button. */
-  .btn-amazon { @apply btn shadow-sm border border-[#B7791F] bg-[#F5A524] text-[#111111] hover:bg-[#DC8A0B]; }
-  .btn-amazon:hover { filter: none; }
+  /* Amazon's button used to be amber (owner, 2026-11-18); removed 2026-12-02 (mobile fixes, DexCompare BUG-02): the Amazon row uses the
+     site's own buy button like every other row. */
   .btn-ebay { @apply btn bg-[#0654BA] text-white hover:bg-[#054a9f]; }
 }
 
