@@ -28,6 +28,6 @@ test("the pinned rows use retailerButtonClass for priced and unpriced Amazon lin
 
 test("the quick view has a prominent See full page button", () => {
   const src = read("src/components/QuickView.tsx");
-  assert.match(src, /data-quickview-fullpage className="btn-primary min-h-11 w-full"/);
+  assert.match(src, /data-quickview-fullpage className="btn-primary min-h-12 w-full"/);
   assert.match(src, /See full page: price history and details/);
 });
