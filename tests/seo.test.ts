@@ -19,6 +19,7 @@ const load = async () => ({
   browse: await import("../src/views/BrowseView"),
   home: await import("../src/views/HomeView"),
   finder: await import("../src/views/FinderView"),
+  compare: await import("../src/views/CompareCameraPricesView"),
 });
 
 /** The metadata of a sitemap path we can resolve without rendering, or undefined. */
@@ -35,6 +36,9 @@ async function metaFor(path: string): Promise<Metadata | undefined> {
   if (section === "brands") return slug ? v.brand.brandMetadata(slug, m) : v.brand.brandsMetadata(m);
   if (section === "mounts") return slug ? v.mount.mountMetadata(slug, m) : v.mount.mountsMetadata(m);
   if (section === "finder") return v.finder.finderMetadata(m);
+  if (section === "compare-camera-prices") return v.compare.compareCameraPricesMetadata(m);
+  if (section === "compare-canon-camera-prices") return v.compare.compareCameraPricesMetadata("us", "canon");
+  if (section === "compare-sony-camera-prices") return v.compare.compareCameraPricesMetadata("us", "sony");
   return undefined;
 }
 

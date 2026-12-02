@@ -53,6 +53,7 @@ export default function Footer() {
           <Link href={marketPath(here, "/releases")} prefetch={false}>Just announced</Link>
           <Link href={marketPath(here, "/finder")} prefetch={false}>Camera finder</Link>
           <Link href={marketPath(here, "/compare")} prefetch={false}>Compare cameras</Link>
+          <Link href={marketPath(here, "/compare-camera-prices")} prefetch={false}>Compare camera prices</Link>
           <Link href="/world" prefetch={false}>Prices around the world</Link>
         </nav>
         <nav className="flex flex-col gap-1" aria-label="Learn and join in">
