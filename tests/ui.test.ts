@@ -50,7 +50,8 @@ test("filter state goes into the query string without a history entry", () => {
 
 // ------------------------------------------------------------ quick view, rows, highlights
 import { cameraHighlights, cardChips, lensHighlights } from "../src/lib/highlights";
-import { alsoCheckLinks, offerRows, quickViewData } from "../src/lib/offer-rows";
+import { alsoCheckLinks, ebayRows, offerRows, quickViewData } from "../src/lib/offer-rows";
+import { lowest } from "../src/lib/offers";
 import { viewParam, withView } from "../src/lib/quickview";
 import type { Offer } from "../src/lib/offers";
 import { cam, lensFix } from "./fixtures";
@@ -95,6 +96,23 @@ test("the quick view file never carries an Amazon price, no Amazon link either; 
   // Live eBay listings replace the eBay search link; Amazon shown live drops its link.
   const links = alsoCheckLinks({ product: c.slug, query: "Sony a7 IV", offers: [offer("ebay", 150000)], market: "us", page: "p", placement: "check", amazonShown: true });
   assert.deepEqual(links, []);
+});
+
+test("stale fallback (owner, 2026-12-02): a stale eBay listing shows as the last-known price, never the best, and replaces the search", () => {
+  const c = cam("sony-a7-iv", "sony", ["Sony a7 IV"]);
+  const staleEbay = offer("ebay", 150000, { inStock: false, stale: true, seenAt: "2026-10-13T06:00:00Z" });
+  const d = quickViewData({ kind: "camera", item: c }, "us", [offer("bh", 249900), staleEbay], null);
+  assert.deepEqual(d.ebay?.listings.map((l) => [l.retailer, l.price, l.stale ?? false]), [["ebay", 150000, true]], "the stale listing rides the row with its flag");
+  assert.equal(d.ebay?.search, null, "a stale listing replaces the eBay search");
+  assert.ok(d.ebay?.all, "See all on eBay still links out");
+  assert.equal(lowest([staleEbay, offer("bh", 249900)], "new")?.retailer, "bh", "a stale listing is never the lowest");
+  // Live first, stale after.
+  const liveEbay = offer("ebay", 140000);
+  const d2 = quickViewData({ kind: "camera", item: c }, "us", [offer("bh", 249900), liveEbay, staleEbay], null);
+  assert.deepEqual(d2.ebay?.listings.map((l) => [l.price, l.stale ?? false]), [[140000, false], [150000, true]]);
+  assert.deepEqual(ebayRows([staleEbay, liveEbay], "us", { page: "p", placement: "ebay", pack: "body" }).map((l) => l.price), [140000, 150000]);
+  // Also check: a stale listing counts as having one, so no eBay search link.
+  assert.deepEqual(alsoCheckLinks({ product: c.slug, query: "Sony a7 IV", offers: [staleEbay], market: "us", page: "p", placement: "check", amazonShown: false }), []);
 });
 
 test("spec highlights use catalog facts only and skip nulls", () => {
