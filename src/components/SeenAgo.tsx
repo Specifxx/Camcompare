@@ -22,3 +22,14 @@ export default function SeenAgo({ at }: { at: string }) {
     </span>
   );
 }
+
+/** "Last checked 3 days ago": for a stale price, whose last read is the point (owner, 2026-12-02). */
+export function LastCheckedAgo({ at }: { at: string }) {
+  const [text, setText] = useState<string | null>(null);
+  useEffect(() => setText(agoText(at, Date.now())), [at]);
+  return (
+    <span title={at}>
+      Last checked {text ?? "recently"}
+    </span>
+  );
+}
