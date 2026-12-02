@@ -23,6 +23,8 @@ export type OfferRow = {
   /** The cart list (components/cart, owner 2026-11-06): the store's Shopify cart permalink for this variant,
    *  only for an in-stock Shopify row whose link earns nothing (shopifyCartHref). Absent otherwise. */
   cartHref?: string;
+  /** When this price was last read (the offer's seenAt): the row shows "In stock as of X hours ago" on phones (mobile fixes 2026-12-02, DexCompare BUG-08). */
+  seenAt: string;
   paid: boolean; // isPaid(retailer, href): filled button and "Paid link"
   inStock: boolean;
   kit: boolean;

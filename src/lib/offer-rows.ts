@@ -96,6 +96,7 @@ export function toRow(o: Offer, ctx: RowContext): OfferRow {
     href,
     paid,
     ...(cartHref ? { cartHref } : {}),
+    seenAt: o.seenAt,
     inStock: o.inStock,
     kit: o.kit,
     pack: packLabel(o, ctx.pack),

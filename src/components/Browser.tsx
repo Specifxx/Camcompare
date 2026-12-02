@@ -225,7 +225,7 @@ export default function Browser(props: Props) {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">
       <aside className="flex flex-col gap-5">
         <div className="flex gap-2">
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${kind === "camera" ? "cameras" : "lenses"}`} aria-label="Search" className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${kind === "camera" ? "cameras" : "lenses"}`} aria-label="Search" className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-base" />
           <button type="button" onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen} className="btn-ghost lg:hidden">
             Filters{active > 0 ? ` (${active})` : ""}
           </button>

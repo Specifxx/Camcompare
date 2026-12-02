@@ -26,6 +26,7 @@ const row = (over: Partial<OfferRow>): OfferRow => ({
   seller: null,
   authorized: null,
   variant: null,
+  seenAt: "2026-12-02T00:00:00Z",
   tag: "best",
   ...over,
 });
@@ -36,14 +37,14 @@ test("a plain best-price row has the small tag, no tint, no filled tag, and its 
   const out = html(row({}), bestPriceHint([{ brand: "ebay" }]));
   assert.match(out, /data-best-tag/);
   assert.match(out, />Best price</);
-  assert.doesNotMatch(out, /bg-buy-soft\/40|bg-buy text-buy-fg/);
+  assert.doesNotMatch(out, /bg-buy-soft\/40|rounded-full bg-buy/);
   assert.match(out, /1,?299(\.00)?/, "the price stays fully visible");
 });
 
-test("a paid best-price row keeps the tint and the filled tag", () => {
+test("a paid best-price row keeps the tint and the filled tag (the big pill, mobile fixes 2026-12-02)", () => {
   const out = html(row({ paid: true }), HINT);
   assert.match(out, /bg-buy-soft\/40/);
-  assert.match(out, /bg-buy text-buy-fg/);
+  assert.match(out, /rounded-full bg-buy px-2\.5 py-0\.5 text-xs font-black uppercase tracking-wide text-buy-fg/);
   assert.doesNotMatch(out, /data-best-tag/);
 });
 

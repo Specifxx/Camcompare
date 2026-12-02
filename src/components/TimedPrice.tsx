@@ -14,7 +14,7 @@ export default function TimedPrice({ text, seenAt, maxAgeH }: { text: string; se
   return (
     <span>
       {text}
-      <span className="block text-right text-[10px] font-normal text-subtle">as of {asOf(seenAt)}</span>
+      <span className="block text-right text-xs font-normal text-subtle">as of {asOf(seenAt)}</span>
     </span>
   );
 }

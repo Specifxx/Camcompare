@@ -61,6 +61,7 @@ export default function OffersTable({ product, title, query, offers, market, pag
           cta: "View",
           price: amazonRow.seenAt ? <TimedPrice text={price(amazonRow.price, amazonRow.currency)} seenAt={amazonRow.seenAt} maxAgeH={AMAZON_MAX_AGE_H} /> : price(amazonRow.price, amazonRow.currency),
           inStock: amazonRow.inStock,
+          seenAt: amazonRow.seenAt,
           vote: amazonRow.href,
           // The cart list keeps Amazon's price 24 hours at most (lib/cart-list.ts), as the row does.
           cart: title && amazonRow.inStock ? { href: amazonRow.href, productUrl: amazonRow.href, storeName: amazonRow.name, title, detail: amazonRow.condition || null, priceCents: amazonRow.price, currency: amazonRow.currency, image: `/products/${product}.webp` } : null,
@@ -158,12 +159,12 @@ export default function OffersTable({ product, title, query, offers, market, pag
           </div>
         )}
         {rows.length > 0 && (
-          <p className="mt-2 text-[11px] text-subtle">
+          <p className="mt-2 text-xs text-subtle">
             Sorted by price, body only first, cheapest in stock first. Kits are listed apart and never counted as the body price. Some links earn us a commission. The Amazon and eBay rows above are ads; the store rows keep their price order.
           </p>
         )}
         {rows.some((r) => r.amazon) && (
-          <p className="mt-1 text-[11px] text-subtle">
+          <p className="mt-1 text-xs text-subtle">
             Amazon prices and availability are accurate as of the time shown and are subject to change. The price and availability shown on Amazon at the time of purchase will apply.
           </p>
         )}
