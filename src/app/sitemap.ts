@@ -15,6 +15,7 @@ import { liveBrands } from "@/views/BrandView";
 import { dealsIndexable } from "@/views/DealsView";
 import { usedIndexable } from "@/views/UsedView";
 import { liveMounts } from "@/views/MountView";
+import { compareIndexable } from "@/views/CompareCameraPricesView";
 import { withoutOffSeasonSales } from "@/lib/sale-seasons";
 
 // Only pages that are indexed: every US product page, and a market's product
@@ -40,11 +41,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (acc.length) out.push({ url: abs(marketPath(m, "/accessories")) }, ...acc.map((s) => ({ url: abs(marketPath(m, `/accessories/${s.slug}`)) })));
     for (const b of liveBrands()) out.push({ url: abs(marketPath(m, `/brands/${b.slug}`)) });
     for (const mt of liveMounts()) out.push({ url: abs(marketPath(m, `/mounts/${mt.slug}`)) });
+    // The "Compare Camera Prices" landing page, once the market has enough priced cameras.
+    if (compareIndexable(m)) out.push({ url: abs(marketPath(m, "/compare-camera-prices")) });
     for (const c of publishedCameras()) if (productIndexable(c.slug, m)) out.push({ url: abs(marketPath(m, `/cameras/${c.slug}`)) });
     for (const l of publishedLenses()) if (productIndexable(l.slug, m)) out.push({ url: abs(marketPath(m, `/lenses/${l.slug}`)) });
   }
   for (const [a, b] of indexedPairs()) out.push({ url: abs(`/compare/${pairSlug(a.item, b.item)}`) });
   out.push({ url: abs("/guides") }, ...guides().map((g) => ({ url: abs(`/guides/${g.slug}`), lastModified: g.updated || undefined })));
+  // The brand compare pages are US-only (Canon and Sony have real depth there).
+  out.push({ url: abs("/compare-canon-camera-prices") }, { url: abs("/compare-sony-camera-prices") });
   out.push({ url: abs("/about") }, { url: abs("/creators") }, { url: abs("/contact") }, { url: abs("/how-we-pick-stores") }, { url: abs("/list-your-store") }, { url: abs("/widgets") }, { url: abs("/is-this-a-good-price") }, { url: abs("/price-report") });
   // Only /world tables with something priced (the rest are noindex).
   const pricedLines = WORLD_LINES.filter((l) => worldTable(l).priced > 0);
