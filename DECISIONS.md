@@ -2726,3 +2726,10 @@ Lunar New Year (published dates in `LUNAR_NEW_YEAR`), Valentine's Day (9 to 14 F
 chip and the TCGplayer card's headline follow it; the words still claim only TCGplayer's standing offer. A sale whose dates its
 organiser announces each year (Prime Day, Click Frenzy, EOFY, a partner's own promotion) is never guessed: a standing weekly
 watch adds it as a site's OfferEvent or a new BF_MODE once it is published.
+
+## 2026-12-02: Premium is not an ad-free page (owner)
+
+`/premium` is no longer in `lib/ad-free-paths.ts`: premium members see every ad, on every page (owner, 2026-12-02: ads for everyone).
+CamCompare has no premium product of its own, so there was no other premium ad-gating to remove. The account, sign-in, collection,
+watch list, portfolio and giveaway pages stay ad-free as conversion and utility pages. (The stale eBay fallback and bigger quick-view
+ads from the same request landed separately on 2 Dec.)
