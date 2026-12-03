@@ -53,6 +53,11 @@ function claimSlot(): boolean {
   }
 }
 
+// OFF (owner, 2026-12-03: "are the pop up ads getting any clicks? if not then get rid of them as they cause annoyance").
+// Measured 2-3 Dec: about 1 click per 100 visitors who saw a pop-up, and A$52 of tagged sales in 30 days, nearly all in the
+// Cyber Weekend sale. The sale bar and the in-page offers stay. Set true to bring the pop-up back.
+export const DEALS_POPUP_ON = false;
+
 export function DealsPopup() {
   const region = useMarket(usePathname() ?? "/");
   const [data, setData] = useState<DealPicks | null>(null);
@@ -74,7 +79,7 @@ export function DealsPopup() {
   const ready = picks.length >= 2;
 
   useEffect(() => {
-    if (!ready || open) return;
+    if (!DEALS_POPUP_ON || !ready || open) return;
     let lastKey = 0;
     let timer = 0;
     const key = () => (lastKey = Date.now());
