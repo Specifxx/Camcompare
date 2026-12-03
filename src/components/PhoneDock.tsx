@@ -15,7 +15,15 @@ export function dockHref(href: string): string {
   return href.replace(/(customid=cc-[a-z]+-)inline-ebay/, "$1dock-ebay");
 }
 
+/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
+export const PHONE_DOCK_ON = false;
+
 export function PhoneDock() {
+  if (!PHONE_DOCK_ON) return null;
+  return <PhoneDockOn />;
+}
+
+function PhoneDockOn() {
   return (
     <DockGate minWidth={MIN_WIDTH}>
       <DockItems />
