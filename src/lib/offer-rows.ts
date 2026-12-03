@@ -77,7 +77,6 @@ export function toRow(o: Offer, ctx: RowContext): OfferRow {
   // A feed or eBay link may already carry the affiliate id the import ran with.
   const href = affiliateUrl(o.retailer, o.url, subId(ctx.page, ctx.placement));
   const amazon = isAmazonOffer(o);
-  const ebay = r?.ebay ?? false;
   const kitLens = o.kit ? kitLensLabel(o, ctx.pack) : null;
   const was = o.wasPrice && percentOff(o.price, o.wasPrice) !== null ? o.wasPrice : null;
   const avail = o.inStock && o.availability && o.availability !== "in_stock" && o.availability !== "out_of_stock" ? o.availability : null;
@@ -97,6 +96,7 @@ export function toRow(o: Offer, ctx: RowContext): OfferRow {
     href,
     paid,
     ...(cartHref ? { cartHref } : {}),
+    seenAt: o.seenAt,
     inStock: o.inStock,
     kit: o.kit,
     pack: packLabel(o, ctx.pack),
@@ -113,9 +113,7 @@ export function toRow(o: Offer, ctx: RowContext): OfferRow {
     ...(kitLens ? { kitLens } : {}),
     ...(tag ? { tag } : {}),
     ...(amazon ? { amazon: true, seenAt: o.seenAt } : {}),
-    // eBay too (owner, 2026-12-02): a carried listing keeps its last-seen time, so the row can show "as of" when it is stale
-    // rather than dropping to a bare search link. The import already keeps such offers up to OFFER_MAX_AGE_H (lib/import.ts).
-    ...(ebay && o.seenAt ? { seenAt: o.seenAt } : {}),
+    ...(o.stale ? { stale: true } : {}),
   };
 }
 
@@ -155,15 +153,15 @@ export function offerRows(offers: Offer[], ctx: RowContext & { withAmazon: boole
   return mergeRows(sortOffers(offers.filter((o) => !retailer(o.retailer)?.ebay && (ctx.withAmazon || !isAmazonOffer(o)))), c);
 }
 
-/** Up to four live eBay listings in this market, in stock, cheapest first. */
+/** Up to four eBay listings in this market, cheapest first: live ones first, then stale ones (owner, 2026-12-02: the last price with its last-checked time, never the best price) to fill the slots. */
 export function ebayRows(offers: Offer[], m: MarketCode, ctx: RowContext, max = 4): OfferRow[] {
   const r = ebayFor(m);
   if (!r) return [];
   // Tagged as the product page does (Amazon live); the quick view passes its own tags.
   const c = { ...ctx, tags: ctx.tags ?? rowTags(offers, true) };
   return offers
-    .filter((o) => o.retailer === r.key && o.inStock)
-    .sort((a, b) => a.price - b.price)
+    .filter((o) => o.retailer === r.key && (o.inStock || o.stale))
+    .sort((a, b) => Number(b.inStock) - Number(a.inStock) || a.price - b.price)
     .slice(0, max)
     .map((o) => toRow(o, c));
 }
@@ -193,7 +191,8 @@ export function ebaySearch(query: string, m: MarketCode, page: string, placement
 export function alsoCheckLinks(x: CheckInput): CheckLink[] {
   const out: CheckLink[] = [];
   const r = ebayFor(x.market);
-  if (r && x.ebay !== false && !x.offers.some((o) => o.retailer === r.key && o.inStock)) {
+  // A stale eBay listing counts as having one: the panel shows its last-known price, so the search would duplicate it.
+  if (r && x.ebay !== false && !x.offers.some((o) => o.retailer === r.key && (o.inStock || o.stale))) {
     const link = ebaySearch(x.query, x.market, x.page, x.placement);
     if (link) out.push(link);
   }

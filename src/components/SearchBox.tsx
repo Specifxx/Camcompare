@@ -80,7 +80,8 @@ export default function SearchBox({ market, variant = "header", placeholder = "S
         className={
           hero
             ? "h-14 w-full rounded-2xl border border-line bg-surface pl-12 pr-4 text-base shadow-lift outline-none transition-colors placeholder:text-subtle focus:border-accent focus:ring-4 focus:ring-accent/15"
-            : "h-9 w-full rounded-xl border border-line bg-surface px-3 text-sm transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
+            : "h-11 w-full rounded-xl border border-line bg-surface px-3 text-base transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
+            // 16px text on the small box too (mobile fixes 2026-12-02, DexCompare BUG-03): 14px inputs make iOS Safari zoom on focus and clip the entered text.
         }
       />
       {/* On a phone the box is narrow and right of centre, so the list spans the

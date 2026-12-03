@@ -1,4 +1,5 @@
-// The Amazon row's button is amber (owner, 2026-11-18) and the quick view carries a real "See full page" button.
+// The Amazon row's button is the site's own buy button, like every other row (mobile fixes 2026-12-02, DexCompare BUG-02): the amber
+// .btn-amazon is gone. The quick view still carries a real "See full page" button.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -8,13 +9,13 @@ import { retailerButtonClass } from "../src/components/OfferRows";
 const ROOT = path.resolve(__dirname, "..");
 const read = (p: string) => fs.readFileSync(path.join(ROOT, p), "utf8");
 
-test(".btn-amazon is amber with dark ink in both themes", () => {
-  assert.match(read("src/app/globals.css"), /\.btn-amazon \{ @apply btn shadow-sm border border-\[#B7791F\] bg-\[#F5A524\] text-\[#111111\] hover:bg-\[#DC8A0B\]; \}/);
+test("no .btn-amazon class is left in the stylesheet", () => {
+  assert.doesNotMatch(read("src/app/globals.css"), /\.btn-amazon\s*\{/);
 });
 
-test("Amazon's earning button is amber, eBay and stores keep the buy button, unpaid stays ghost", () => {
-  assert.equal(retailerButtonClass("amazon", true), "btn-amazon");
-  assert.equal(retailerButtonClass("amazon-gb", true), "btn-amazon");
+test("Amazon's earning button is the buy button, eBay and stores keep it, unpaid stays ghost", () => {
+  assert.equal(retailerButtonClass("amazon", true), "btn-buy");
+  assert.equal(retailerButtonClass("amazon-gb", true), "btn-buy");
   assert.equal(retailerButtonClass("ebay", true), "btn-buy");
   assert.equal(retailerButtonClass("bhphoto", true), "btn-buy");
   assert.equal(retailerButtonClass("amazon", false), "btn-ghost");
@@ -27,6 +28,6 @@ test("the pinned rows use retailerButtonClass for priced and unpriced Amazon lin
 
 test("the quick view has a prominent See full page button", () => {
   const src = read("src/components/QuickView.tsx");
-  assert.match(src, /data-quickview-fullpage className="btn-primary min-h-11 w-full"/);
+  assert.match(src, /data-quickview-fullpage className="btn-primary min-h-12 w-full"/);
   assert.match(src, /See full page: price history and details/);
 });

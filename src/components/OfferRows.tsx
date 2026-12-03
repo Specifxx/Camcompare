@@ -4,7 +4,6 @@
 // sorted by price, links wrapped, `paid` decided. No server imports.
 import { price } from "@/lib/format";
 import type { CheckLink, OfferRow } from "@/lib/quickview";
-import { EBAY_STALE_H, isSeenStale } from "@/lib/offers";
 import { retailer } from "@/lib/retailers";
 import { rowWarning } from "@/lib/rrp";
 import { isPlainBest } from "@/lib/best-tag";
@@ -13,16 +12,16 @@ import { StoreVote } from "./StoreVote";
 import AccessoryThumb from "./AccessoryThumb";
 import { CartAddButton } from "./cart/CartAddButton";
 import { BestTag } from "./BestTag";
-import { asOf } from "./TimedPrice";
+import SeenAgo, { LastCheckedAgo } from "./SeenAgo";
 
 /** Filled button for a link that earns, outlined for the rest. eBay wears the same button as every store (owner, 2026-11-01:
- *  "blend in"); Amazon's is amber (`btn-amazon`, owner 2026-11-18), priced or not, so it is never mistaken for a store's. */
+ *  "blend in"); Amazon's is the site's own buy button too (mobile fixes 2026-12-02, DexCompare BUG-02: the amber Amazon button is gone). */
 export function retailerButtonClass(key: string, paid: boolean): string {
   if (!paid) return "btn-ghost";
-  return retailer(key)?.amazon ? "btn-amazon" : "btn-buy";
+  return "btn-buy";
 }
 
-const PaidNote = ({ paid }: { paid: boolean }) => (paid ? <p className="mt-0.5 text-[10px] leading-none text-subtle">Paid link</p> : null);
+const PaidNote = ({ paid }: { paid: boolean }) => (paid ? <p className="mt-0.5 text-xs leading-none text-subtle">Paid link</p> : null);
 
 const AVAIL: Record<NonNullable<OfferRow["avail"]>, { text: string; cls: string }> = {
   low_stock: { text: "Low stock", cls: "text-warn" },
@@ -73,7 +72,9 @@ export function OfferRowItem({ row, product, title, placement, priceNode, dense 
           <span className="font-semibold">{row.name}</span>
           <StoreVote url={row.store} name={row.name} className="text-muted" />
           {plainBest && <BestTag hint={ebayHint} />}
-          {row.tag && !plainBest && <span className={`rounded px-1.5 py-px text-[11px] font-semibold ${row.tag === "best" ? "bg-buy text-buy-fg" : "bg-buy-soft text-win"}`}>{TAG[row.tag]}</span>}
+          {/* The big Best price badge when this row is the cheapest (mobile fixes 2026-12-02, DexCompare BUG-02): eBay's included when it genuinely beats the stores (ebayBeatsBest). */}
+          {row.tag === "best" && !plainBest && <span className="rounded-full bg-buy px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-buy-fg">{TAG[row.tag]}</span>}
+          {row.tag && row.tag !== "best" && !plainBest && <span className="rounded bg-buy-soft px-1.5 py-px text-xs font-semibold text-win">{TAG[row.tag]}</span>}
         </p>
         <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-muted">
           <span>{row.condition}</span>
@@ -82,6 +83,8 @@ export function OfferRowItem({ row, product, title, placement, priceNode, dense 
           <Availability row={row} />
           {row.count && row.count > 1 ? <span className="text-subtle">· ×{row.count} listings</span> : null}
         </p>
+        {/* Phones: when the price was last read, not a bare "In stock" (BUG-08). */}
+        {row.inStock && <p className="mt-0.5 text-xs text-muted sm:hidden"><SeenAgo at={row.seenAt} /></p>}
         {row.kit && row.pack && <p className="mt-0.5 text-xs font-medium text-fg">{row.pack}</p>}
         {details && <p className="text-xs text-subtle">{details}</p>}
         {/* Phones: the cart list's add button as a line under the store, where the row has no width to spare. */}
@@ -89,13 +92,13 @@ export function OfferRowItem({ row, product, title, placement, priceNode, dense 
         {(row.promo || warn) && (
           <p className="mt-1 flex flex-wrap gap-1">
             {row.promo && (
-              <span className="inline-flex min-w-0 max-w-full items-center gap-1 rounded-full border border-accent/30 bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-fg" title={row.promo}>
+              <span className="inline-flex min-w-0 max-w-full items-center gap-1 rounded-full border border-accent/30 bg-accent-soft px-2 py-0.5 text-xs font-medium text-fg" title={row.promo}>
                 <span aria-hidden className="text-accent">+</span>
                 <span className="min-w-0 truncate">{row.promo}</span>
               </span>
             )}
             {warn && (
-              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-warn/50 bg-warn/10 px-2 py-0.5 text-[11px] font-semibold text-warn" title={warn.kind === "rrp" ? "Priced above the maker's launch RRP in this market" : "Priced above the typical used asking price we've recorded"}>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-warn/50 bg-warn/10 px-2 py-0.5 text-xs font-semibold text-warn" title={warn.kind === "rrp" ? "Priced above the maker's launch RRP in this market" : "Priced above the typical used asking price we've recorded"}>
                 <span aria-hidden>▲</span>
                 {warn.text}
               </span>
@@ -122,23 +125,24 @@ export function OfferRowItem({ row, product, title, placement, priceNode, dense 
   );
 }
 
-/** eBay's live listings: one seller each, so apart from the dealers' rows. */
-export function EbayListings({ listings, product, placement, large = false }: { listings: OfferRow[]; product: string; placement: string; /** the quick view draws its eBay listings larger (owner, 2026-12-02) */ large?: boolean }) {
+/** eBay's live listings: one seller each, so apart from the dealers' rows. A stale listing (owner, 2026-12-02) shows its last-known price with its last-checked time, never the best price. */
+export function EbayListings({ listings, product, placement }: { listings: OfferRow[]; product: string; placement: string }) {
   return (
     <ul className="flex flex-col gap-2">
       {listings.map((o) => (
         <li key={o.id}>
-          <OutboundLink href={o.href} retailer={o.retailer} product={product} placement={placement} className={`flex items-center justify-between gap-2 rounded-lg border border-line text-sm text-fg no-underline hover:border-accent hover:no-underline ${large ? "px-4 py-3" : "px-3 py-2"}`}>
+          <OutboundLink href={o.href} retailer={o.retailer} product={product} placement={placement} className="flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-sm text-fg no-underline hover:border-accent hover:no-underline">
             <span className="min-w-0 truncate text-xs text-muted">
               {o.condition}
               {o.seller ? ` · ${o.seller}` : ""}
-              {o.tag && <span className="ml-1 rounded bg-buy-soft px-1 text-[10px] font-semibold text-win">{TAG[o.tag]}</span>}
+              {o.tag && <span className={o.tag === "best" ? "ml-1 rounded-full bg-buy px-2 py-0.5 text-xs font-black uppercase tracking-wide text-buy-fg" : "ml-1 rounded bg-buy-soft px-1 text-xs font-semibold text-win"}>{TAG[o.tag]}</span>}
+              {o.stale && <span className="ml-1 rounded bg-line px-1 text-xs font-semibold text-muted">Stale price</span>}
             </span>
-            {/* A carried listing (owner, 2026-12-02): the last price stays, with when it was last seen, rather than dropping to a
-                bare search link. Fresh listings show the price alone, as before. */}
-            <span className={`price shrink-0 text-right font-bold ${large ? "text-base" : ""}`}>
-              {price(o.price, o.currency)}
-              {isSeenStale(o.seenAt, EBAY_STALE_H) && <span className="block text-[10px] font-normal text-subtle">as of {asOf(o.seenAt!)}</span>}
+            {/* eBay's price is the delivered price (item + postage, lib/sources/ebay.ts): say so (mobile fixes 2026-12-02, DexCompare BUG-05). */}
+            <span className="shrink-0 text-right">
+              <span className="price block font-bold">{price(o.price, o.currency)}</span>
+              <span className="block text-[10px] font-normal text-subtle">incl. postage</span>
+              {o.stale && o.seenAt ? <span className="block text-[10px] font-normal text-subtle"><LastCheckedAgo at={o.seenAt} /></span> : null}
             </span>
           </OutboundLink>
         </li>
@@ -197,6 +201,10 @@ export type PinnedLink = {
   cart?: React.ComponentProps<typeof CartAddButton> | null;
   /** The eBay row is the page's cheapest price (owner, 2026-11-18): a NEW listing genuinely under the best new store price. */
   cheapest?: boolean;
+  /** A stale eBay row (owner, 2026-12-02): the last price with its last-checked time, never the best price. */
+  stale?: boolean;
+  /** When this price was last read (the listing's seenAt): the pinned row shows "In stock as of X hours ago" (mobile fixes 2026-12-02, BUG-08). */
+  seenAt?: string;
 };
 
 /** The rows' marks. Since 2026-11-12 (owner: "too many colors … all the colored rows") no row carries a coloured outline: the
@@ -214,27 +222,24 @@ export const PIN_OUTLINE = {
  * 2026-11-01: "blend in and look exactly the same as the other price rows"),
  * labelled "Ad". Never part of the sort; eBay alone may carry "Best price" when a new listing really is the cheapest (ebayBeatsBest).
  */
-export function PinnedMarkets({ links, product, placement, dense = false, large = false, className = "" }: { links: PinnedLink[]; product: string; placement: string; dense?: boolean; /** the quick view draws its pinned eBay and Amazon rows larger (owner, 2026-12-02): a bigger price, a bigger button, more room */ large?: boolean; className?: string }) {
+export function PinnedMarkets({ links, product, placement, dense = false, className = "" }: { links: PinnedLink[]; product: string; placement: string; dense?: boolean; className?: string }) {
   if (!links.length) return null;
   // Owner, 2026-11-17 (final): eBay, then Amazon, in the order given, above the stores.
   const ordered = links;
-  // One size for the row: large (quick view) beats dense; the product page is neither.
-  const pad = large ? "px-4 py-4 sm:px-5" : dense ? "px-3 py-2.5 sm:px-4" : "px-3 py-3 sm:px-4";
-  const priceCls = large ? "text-lg" : dense ? "text-[15px]" : "text-base";
-  const ctaW = large ? "w-24 sm:w-28" : dense ? "w-[4.5rem]" : "w-20 sm:w-24";
-  const ctaPad = large ? "px-3" : dense ? "px-2" : "";
   return (
     <ul className={`card divide-y divide-line overflow-hidden ${className}`} aria-label="Amazon and eBay">
       {ordered.map((l) => {
         const kind = retailer(l.retailer)?.amazon ? "amazon" : "ebay";
         return (
-          <li key={l.retailer} data-pin={kind} className={`flex items-center gap-3 ${pad} ${PIN_OUTLINE[kind]}`}>
+          <li key={l.retailer} data-pin={kind} className={`flex items-center gap-3 ${dense ? "px-3 py-2.5 sm:px-4" : "px-3 py-3 sm:px-4"} ${PIN_OUTLINE[kind]}`}>
             <div className="min-w-0 flex-1">
               <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 leading-tight">
                 <span className="font-semibold">{l.name}</span>
                 {l.vote && <StoreVote url={l.vote} name={l.name} className="text-muted" />}
-                <span className="rounded bg-buy-soft px-1.5 py-px text-[11px] font-semibold text-win">Ad · Paid link</span>
-                {l.cheapest && <span className="rounded bg-buy px-1.5 py-px text-[11px] font-semibold text-buy-fg">Best price</span>}
+                <span className="rounded bg-buy-soft px-1.5 py-px text-xs font-semibold text-win">Ad · Paid link</span>
+                {l.stale && <span className="rounded bg-line px-1.5 py-px text-xs font-semibold text-muted">Stale price</span>}
+                {/* The big Best price badge when eBay genuinely beats the best store (mobile fixes 2026-12-02, DexCompare BUG-02). */}
+                {l.cheapest && <span className="rounded-full bg-buy px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-buy-fg">Best price</span>}
               </p>
               <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-muted">
                 {l.inStock != null && l.price && (
@@ -245,12 +250,15 @@ export function PinnedMarkets({ links, product, placement, dense = false, large 
                 )}
                 <span>{l.note}</span>
               </p>
+              {/* Phones: when the price was last read, not a bare "In stock" (BUG-08). Amazon's TimedPrice already shows its time, so only eBay gets this line. */}
+              {l.inStock && l.price && l.seenAt && !retailer(l.retailer)?.amazon && <p className="mt-0.5 text-xs text-muted sm:hidden"><SeenAgo at={l.seenAt} /></p>}
+              {l.stale && l.price && l.seenAt && <p className="mt-0.5 text-xs text-muted sm:hidden"><LastCheckedAgo at={l.seenAt} /></p>}
               {l.cart && <CartAddButton inline {...l.cart} className="text-xs sm:hidden" />}
             </div>
-            {l.price && <div className={`price shrink-0 text-right font-bold ${priceCls}`}>{l.price}</div>}
+            {l.price && <div className={`price shrink-0 text-right font-bold ${dense ? "text-[15px]" : "text-base"}`}>{l.price}</div>}
             {l.cart && <CartAddButton {...l.cart} className="hidden shrink-0 text-muted sm:inline-flex" />}
-            <div className={`${l.price ? ctaW : ""} shrink-0 text-right`}>
-              <OutboundLink href={l.href} retailer={l.retailer} product={product} placement={`${placement}-${kind}`} className={`${retailerButtonClass(l.retailer, l.paid)} ${l.price ? "w-full" : "whitespace-nowrap"} ${ctaPad}`}>
+            <div className={`${l.price ? (dense ? "w-[4.5rem]" : "w-20 sm:w-24") : ""} shrink-0 text-right`}>
+              <OutboundLink href={l.href} retailer={l.retailer} product={product} placement={`${placement}-${kind}`} className={`${retailerButtonClass(l.retailer, l.paid)} ${l.price ? "w-full" : "whitespace-nowrap"} ${dense ? "px-2" : ""}`}>
                 {l.paid && l.price ? `Buy on ${kind === "ebay" ? "eBay" : "Amazon"}` : l.cta}
                 {l.paid && l.price ? <span aria-hidden> →</span> : null}
                 <span className="sr-only"> at {l.name}</span>
@@ -279,7 +287,7 @@ export function ebayBeatsBest(listing: OfferRow | undefined, rows: OfferRow[]): 
   return listing.price < best.price && listing.price >= best.price * EBAY_MAX_UNDER_STORES ? best : null;
 }
 
-/** eBay's pinned row: today's cheapest live listing when there is one, else the tagged search. */
+/** eBay's pinned row: today's cheapest live listing when there is one, its last-known price when there is only a stale one (owner, 2026-12-02), else the tagged search. */
 export function ebayPin(name: string, listing: OfferRow | undefined, search: CheckLink | null, title?: string, ctx?: { currency: string; image: string | null }): PinnedLink | null {
   if (listing) {
     const who = [listing.condition, listing.seller].filter(Boolean).join(" · ");
@@ -288,18 +296,12 @@ export function ebayPin(name: string, listing: OfferRow | undefined, search: Che
       name,
       href: listing.href,
       paid: listing.paid,
-      note: `Cheapest live listing today${who ? `: ${who}` : ""}`,
+      note: listing.stale ? `Last known price${who ? `: ${who}` : ""}` : `Cheapest live listing today${who ? `: ${who}` : ""}`,
       cta: "View",
-      // A carried listing (owner, 2026-12-02): the last price stays, with when it was last seen. Fresh listings show the price alone.
-      price: isSeenStale(listing.seenAt, EBAY_STALE_H) ? (
-        <span>
-          {price(listing.price, listing.currency)}
-          <span className="block text-right text-[10px] font-normal text-subtle">as of {asOf(listing.seenAt!)}</span>
-        </span>
-      ) : (
-        price(listing.price, listing.currency)
-      ),
+      price: price(listing.price, listing.currency),
       inStock: listing.inStock,
+      seenAt: listing.seenAt,
+      ...(listing.stale ? { stale: true } : {}),
       vote: listing.store ?? listing.href,
       cart: title && listing.inStock ? { href: listing.href, productUrl: listing.store ?? listing.href, storeName: name, title, detail: listing.condition || null, priceCents: listing.price, currency: listing.currency, image: listing.image ?? null } : null,
     };

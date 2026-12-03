@@ -23,12 +23,13 @@ export default function EbayPanel({ product, query, name, offers, market, page }
   if (!r || !links) return null;
   const listings = ebayRows(offers, market, { page, placement: "ebay", pack: p ? packKind(p) : "lens" });
   const all = listings.length ? ebaySearch(query, market, page, "product-ebay-all", listings) : null;
+  const allStale = listings.length > 0 && listings.every((l) => l.stale);
   return (
     <aside className="card flex flex-col gap-3 p-4" aria-label="On eBay">
       <div>
         <h3 className="font-bold">On {r.name}</h3>
         <p className="mt-0.5 text-xs text-subtle">
-          {listings.length ? "Today's cheapest from single sellers, apart from the stores' prices." : "Single sellers, used and new, auctions included. eBay's prices aren't listed here yet, so search them there."}
+          {listings.length ? (allStale ? "Last known prices from single sellers, apart from the stores' prices." : "Today's cheapest from single sellers, apart from the stores' prices.") : "Single sellers, used and new, auctions included. eBay's prices aren't listed here yet, so search them there."}
         </p>
       </div>
       {listings.length > 0 && <EbayListings listings={listings} product={product} placement="ebay-listing" />}

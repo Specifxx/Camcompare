@@ -8,7 +8,7 @@ export function BestTag({ hint, label = BEST_PRICE_TAG }: { hint?: string | null
   const [open, setOpen] = useState(false);
   return (
     <span className="inline-flex flex-wrap items-center gap-1" data-best-tag>
-      <span className="rounded border border-line px-1.5 py-px text-[11px] font-semibold text-muted">{label}</span>
+      <span className="rounded border border-line px-1.5 py-px text-xs font-semibold text-muted">{label}</span>
       {hint && (
         <>
           <button
@@ -17,7 +17,7 @@ export function BestTag({ hint, label = BEST_PRICE_TAG }: { hint?: string | null
             aria-label={hint}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-line text-[10px] font-semibold leading-none text-muted hover:border-subtle"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-line text-xs font-semibold leading-none text-muted hover:border-subtle"
           >
             i
           </button>

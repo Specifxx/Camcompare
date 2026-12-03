@@ -11,6 +11,7 @@ import { bestPriceHint, isPlainBest } from "@/lib/best-tag";
 import { usedValue } from "@/lib/value";
 import OutboundLink from "./OutboundLink";
 import { BestTag } from "./BestTag";
+import SeenAgo from "./SeenAgo";
 import { retailerButtonClass } from "./OfferRows";
 import TimedPrice from "./TimedPrice";
 
@@ -114,9 +115,10 @@ export default function PriceBox({ offers, history, launch, market, pack, page, 
             // A store that pays us nothing: the small neutral tag, not the filled pill (owner, 2026-11-18); the hint names eBay only when it has a row.
             <BestTag label={tag} hint={bestPriceHint(ebayFor(market) ? [{ brand: "ebay" }] : [])} />
           ) : (
-            <span className="rounded-full bg-buy px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-buy-fg">{tag}</span>
+            <span className="rounded-full bg-buy px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-buy-fg">{tag}</span>
           )}
-          <span className="text-xs text-muted">{what} · in stock</span>
+          {/* When the price was last read, not a bare "in stock" (mobile fixes 2026-12-02, DexCompare BUG-08). */}
+          <span className="text-xs text-muted">{what} · <SeenAgo at={o.seenAt} /></span>
         </p>
         <p className={`price mt-1 font-display text-4xl font-extrabold tracking-[-0.03em] ${lead.what === "new" && !plainBest ? "text-buy" : ""}`}>{shown(o, cur)}</p>
         <p className="text-sm text-muted">
@@ -125,17 +127,17 @@ export default function PriceBox({ offers, history, launch, market, pack, page, 
         </p>
       </div>
       <div>
-        <OutboundLink href={row.href} retailer={o.retailer} product={o.product} placement="hero" className={`${row.paid ? retailerButtonClass(o.retailer, true) : "btn-primary"} w-full py-2.5 text-base sm:w-auto sm:px-6`}>
+        <OutboundLink href={row.href} retailer={o.retailer} product={o.product} placement="hero" className={`${row.paid ? retailerButtonClass(o.retailer, true) : "btn-primary"} w-full py-3 text-base sm:w-auto sm:px-6`}>
           {tag} at {storeName(o)} <span aria-hidden>→</span>
         </OutboundLink>
-        {row.paid && <p className="mt-1 text-[11px] text-subtle">Paid link: we may earn a commission. It never changes which price is best.</p>}
+        {row.paid && <p className="mt-1 text-xs text-subtle">Paid link: we may earn a commission. It never changes which price is best.</p>}
         {alt && altRow && (
           <div className="mt-2">
-            <OutboundLink href={altRow.href} retailer={alt.offer.retailer} product={alt.offer.product} placement="hero_alt" className="btn-ghost w-full justify-center border-accent py-2 text-sm font-semibold text-accent sm:w-auto sm:px-5">
+            <OutboundLink href={altRow.href} retailer={alt.offer.retailer} product={alt.offer.product} placement="hero_alt" className="btn-ghost w-full justify-center border-accent py-3 text-sm font-semibold text-accent sm:w-auto sm:px-5">
               Or <span className="price">{shown(alt.offer, cur)}</span> at {storeName(alt.offer)}
               {alt.pctMore > 0 ? <span className="font-normal text-muted"> +{alt.pctMore}%</span> : null} <span aria-hidden>→</span>
             </OutboundLink>
-            <p className="mt-1 text-[11px] text-subtle">Paid link: we may earn a commission. Not the cheapest, never a reorder.</p>
+            <p className="mt-1 text-xs text-subtle">Paid link: we may earn a commission. Not the cheapest, never a reorder.</p>
           </div>
         )}
       </div>
