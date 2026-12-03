@@ -128,43 +128,43 @@ export function DealsPopup() {
       style={{
         position: "fixed", zIndex: 60,
         left: "max(12px, env(safe-area-inset-left))", right: "max(12px, env(safe-area-inset-right))", bottom: "max(12px, env(safe-area-inset-bottom))",
-        maxWidth: 380, marginLeft: "auto", background: "#0b0b0c", color: "#fff", border: "1px solid #27272a", borderRadius: 10,
-        boxShadow: "0 10px 30px rgba(0,0,0,.35)", padding: "12px 14px 10px", fontSize: 14, lineHeight: 1.35,
+        maxWidth: 380, marginLeft: "auto", background: "#ffffff", color: "#14532d", border: "1px solid #bfe3f7", borderTop: "4px solid #16a34a", borderRadius: 10,
+        boxShadow: "0 10px 30px rgba(15,23,42,.18)", padding: "12px 14px 10px", fontSize: 14, lineHeight: 1.35,
       }}
     >
       <button type="button" aria-label="Close the deals card" onClick={close}
-        style={{ position: "absolute", top: 4, right: 4, width: 32, height: 32, borderRadius: 999, color: "#a1a1aa", background: "transparent", border: 0, cursor: "pointer" }}>
+        style={{ position: "absolute", top: 4, right: 4, width: 32, height: 32, borderRadius: 999, color: "#64748b", background: "transparent", border: 0, cursor: "pointer" }}>
         ✕
       </button>
       <p style={{ display: "flex", alignItems: "center", gap: 8, margin: 0, paddingRight: 28 }}>
-        <span style={{ background: "#ffd400", color: "#0b0b0c", borderRadius: 4, padding: "1px 6px", fontSize: 11, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase" }}>{chip}</span>
-        <span style={{ color: "#a1a1aa", fontSize: 12 }}>Ad · {brands}</span>
+        <span style={{ background: "#c0392b", color: "#fff", borderRadius: 4, padding: "1px 6px", fontSize: 11, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase" }}>{chip}</span>
+        <span style={{ color: "#64748b", fontSize: 12 }}>Ad · {brands}</span>
       </p>
       <p style={{ margin: "6px 0 8px", fontSize: 16, fontWeight: 800 }}>{bf ? `Deals on ${brands}` : OFFER_WELCOME[offerPhase(now)]}</p>
       <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         {picks.map((p) => (
           <li key={`${p.brand}-${p.id}`} style={{ minWidth: 0 }}>
             <a href={p.href} rel="sponsored nofollow noopener" target="_blank"
-              style={{ display: "flex", gap: 8, alignItems: "center", color: "#fff", textDecoration: "none", background: "#18181b", borderRadius: 8, padding: 6, minHeight: 64 }}>
+              style={{ display: "flex", gap: 8, alignItems: "center", color: "#0f172a", textDecoration: "none", background: "#eef8ff", borderRadius: 8, padding: 6, minHeight: 64 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.img} alt={p.name} width={48} height={48} loading="lazy" referrerPolicy="no-referrer"
                 style={{ width: 48, height: 48, objectFit: "contain", background: "#fff", borderRadius: 6, flex: "none" }} />
               <span style={{ minWidth: 0 }}>
-                <span style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", fontSize: 12, color: "#d4d4d8" }}>{p.name}</span>
+                <span style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", fontSize: 12, color: "#334155" }}>{p.name}</span>
                 {p.deal || p.off ? (
-                  <span style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#4ade80" }}>{p.deal ? p.deal : `${p.off}% off at Amazon`}</span>
+                  <span style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#15803d" }}>{p.deal ? p.deal : `${p.off}% off at Amazon`}</span>
                 ) : null}
-                <span style={{ display: "block", fontWeight: 800, fontSize: 14 }}>{p.price}<span style={{ fontWeight: 600, fontSize: 11, color: "#a1a1aa" }}> · {p.brand === "amazon" ? "Amazon" : "eBay"}</span></span>
+                <span style={{ display: "block", fontWeight: 800, fontSize: 14 }}>{p.price}<span style={{ fontWeight: 600, fontSize: 11, color: "#64748b" }}> · {p.brand === "amazon" ? "Amazon" : "eBay"}</span></span>
               </span>
             </a>
           </li>
         ))}
       </ul>
-      <p style={{ margin: "8px 0 0", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 6, fontSize: 11, color: "#a1a1aa" }}>
+      <p style={{ margin: "8px 0 0", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 6, fontSize: 11, color: "#64748b" }}>
         <span title="Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.">
           {when ? `Amazon prices as of ${when}*` : "eBay prices include delivery"}
         </span>
-        <a href={region === "us" ? "/deals" : `/${region}/deals`} style={{ color: "#ffd400", fontWeight: 700, textDecoration: "none" }}>Our store deals →</a>
+        <a href={region === "us" ? "/deals" : `/${region}/deals`} style={{ color: "#166534", fontWeight: 700, textDecoration: "none" }}>Our store deals →</a>
       </p>
     </aside>
   );
