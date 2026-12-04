@@ -71,6 +71,8 @@ export default function Footer() {
           <Link href="/credits" prefetch={false}>Photo credits</Link>
           <Link href="/privacy" prefetch={false}>Privacy</Link>
           <Link href="/contact" prefetch={false}>Contact us</Link>
+          {/* Suggest a store (owner, 2026-12-04: "make sure suggest a store is visible"). */}
+          <Link href="/contact#suggest" prefetch={false}>Suggest a store</Link>
         </nav>
         <div className="text-xs leading-relaxed">
           <p>
