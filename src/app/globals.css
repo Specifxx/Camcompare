@@ -163,7 +163,6 @@ h1, h2 { font-weight: 700; }
      themes (fixed hexes, not the themed buy tokens), so the Amazon row is never mistaken for a store's button. */
   /* Amazon's button used to be amber (owner, 2026-11-18); removed 2026-12-02 (mobile fixes, DexCompare BUG-02): the Amazon row uses the
      site's own buy button like every other row. */
-  .btn-ebay { @apply btn bg-[#0654BA] text-white hover:bg-[#054a9f]; }
 }
 
 /* ---- Header: frosted surface with a hairline under it. */

@@ -336,7 +336,7 @@ function Dialog({ target }: { target: Target }) {
                   )}
                   {data.ebay.all && (
                     <div className="text-right">
-                      <OutboundLink href={data.ebay.all.href} retailer={data.ebay.all.retailer} product={data.slug} placement="qv-ebay-all" className={data.ebay.all.paid ? "btn-ebay" : "btn-ghost"}>
+                      <OutboundLink href={data.ebay.all.href} retailer={data.ebay.all.retailer} product={data.slug} placement="qv-ebay-all" className={data.ebay.all.paid ? "btn-buy" : "btn-ghost"}>
                         {data.ebay.all.cta}
                       </OutboundLink>
                       {data.ebay.all.paid && <p className="mt-0.5 text-[10px] text-subtle">Paid link</p>}
