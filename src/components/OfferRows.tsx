@@ -236,7 +236,7 @@ export function PinnedMarkets({ links, product, placement, dense = false, classN
               <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 leading-tight">
                 <span className="font-semibold">{l.name}</span>
                 {l.vote && <StoreVote url={l.vote} name={l.name} className="text-muted" />}
-                <span className="rounded bg-buy-soft px-1.5 py-px text-xs font-semibold text-win">Ad · Paid link</span>
+                <span className="text-xs text-subtle">Ad · Paid link</span>
                 {l.stale && <span className="rounded bg-line px-1.5 py-px text-xs font-semibold text-muted">Stale price</span>}
                 {/* The big Best price badge when eBay genuinely beats the best store (mobile fixes 2026-12-02, DexCompare BUG-02). */}
                 {l.cheapest && <span className="rounded-full bg-buy px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-buy-fg">Best price</span>}

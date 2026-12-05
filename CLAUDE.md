@@ -175,6 +175,8 @@ The US is the site root; the others live under `/uk`, `/eu`, `/au` and `/sg`
   sorted rows on product pages and in the quick view (`PinnedMarkets`), drawn
   exactly like a store row (owner, 2026-11-01) and labelled "Ad". They are outside the sort, never
   "Best price", and the store rows below keep their price order.
+  Owner, 2026-12-05: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain;
+  no coloured or larger pinned rows. The in-content ad block and the phone dock are labelled "Ad", not "Sponsored".
 - **New feed retailers.** After adding one, run
   `npx tsx scripts/sync-workflow-feeds.ts` so the daily workflow gets its
   `FEED_URL_*` secret.
