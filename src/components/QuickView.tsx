@@ -352,6 +352,7 @@ function Dialog({ target }: { target: Target }) {
                   {data.updated && <span className="text-[11px] text-subtle">Checked {new Date(data.updated).toUTCString().slice(5, 16)}</span>}
                 </div>
                 <PinnedMarkets links={qvPins(data, !!ebayBeatsBest(data.ebay?.listings[0], data.rows))} product={data.slug} placement="qv-pinned" className="mb-2" />
+                <AlsoCheck links={data.alsoCheck.filter((l) => !retailer(l.retailer)?.amazon)} product={data.slug} placement="quickview-check" className="mb-2" cart={{ title: data.name, currency: data.currency }} />
                 {data.rows.length ? (
                   <ul className="card divide-y divide-line">
                     {data.rows.map((r0) => {
@@ -373,7 +374,6 @@ function Dialog({ target }: { target: Target }) {
               <div className="flex flex-wrap gap-2">
                 <PriceAlert slug={data.slug} kind={data.kind} market={m} newPrice={lowRow(data.rows, true)} usedPrice={lowRow(data.rows, false)} />
               </div>
-              <AlsoCheck links={data.alsoCheck.filter((l) => !retailer(l.retailer)?.amazon)} product={data.slug} placement="quickview-check" cart={{ title: data.name, currency: data.currency }} />
               <p className="text-[11px] text-subtle">eBay links are ads. The stores are sorted by price, cheapest in-stock first; commission never changes the store order.</p>
             </>
           )}
