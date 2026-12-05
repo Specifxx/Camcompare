@@ -35,14 +35,14 @@ export default function EbayPanel({ product, query, name, offers, market, page }
       {listings.length > 0 && <EbayListings listings={listings} product={product} placement="ebay-listing" />}
       {all && (
         <div>
-          <OutboundLink href={all.href} retailer={r.key} product={product} placement="product-ebay-all" className={`${all.paid ? "btn-ebay" : "btn-ghost"} w-full`}>
+          <OutboundLink href={all.href} retailer={r.key} product={product} placement="product-ebay-all" className={`${all.paid ? "btn-buy" : "btn-ghost"} w-full`}>
             {all.cta}
           </OutboundLink>
           <p className="mt-0.5 text-right"><PaidTag paid={all.paid} /></p>
         </div>
       )}
       <div>
-        <OutboundLink href={links.used.href} retailer={r.key} product={product} placement="product-ebay-used" className={`${links.used.paid ? "btn-ebay" : "btn-ghost"} w-full text-center`}>
+        <OutboundLink href={links.used.href} retailer={r.key} product={product} placement="product-ebay-used" className={`${links.used.paid ? "btn-buy" : "btn-ghost"} w-full text-center`}>
           {links.used.label}
         </OutboundLink>
         <p className="mt-0.5 text-right"><PaidTag paid={links.used.paid} /></p>
