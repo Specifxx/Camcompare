@@ -43,5 +43,5 @@ function DockItems() {
       </OutboundLink>
     ));
   if (items.length === 0) return null;
-  return <AdDock label={`Sponsored: on ${rails.ebay.label}`} items={items} placement="dock-ebay" minWidth={MIN_WIDTH} yieldTo="[data-ad], [data-dock-yield]" />;
+  return <AdDock label={`Ad: on ${rails.ebay.label}`} items={items} placement="dock-ebay" minWidth={MIN_WIDTH} yieldTo="[data-ad], [data-dock-yield]" />;
 }

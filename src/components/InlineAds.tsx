@@ -51,7 +51,7 @@ function InlineAdsOn() {
     // The reserved height: header, one tile and the note, before the tiles arrive.
     // 340px on a phone (was 384px): the rendered card is ~340px, so the old reserve left a large empty gap under the tiles (mobile fixes
     // 2026-12-02, DexCompare BUG-06). min-height is a floor: taller content still grows.
-    <section data-ad={rails ? "inline" : undefined} aria-label="Sponsored" aria-hidden={rails ? undefined : true} className="my-8 min-h-[340px]">
+    <section data-ad={rails ? "inline" : undefined} aria-label="Ad" aria-hidden={rails ? undefined : true} className="my-8 min-h-[340px]">
       {rails && (
         <div className="card p-4 sm:p-5">
           <div className="flex items-center justify-between gap-3">
