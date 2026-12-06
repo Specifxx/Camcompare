@@ -26,6 +26,7 @@ import { MARKET_BOOT_SCRIPT } from "@/lib/market-boot";
 import { BottomNav } from "@/components/BottomNav";
 import { BOTTOM_NAV } from "@/lib/bottom-nav";
 import { AdRouteGate } from "@/components/AdRouteGate";
+import { SideRails } from "@/components/SideRails";
 
 // Inter for text, Bricolage Grotesque for headings and big figures (the same
 // pair as Compare Empire), both self-hosted (OFL, from Fontsource) so a build
@@ -86,6 +87,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        {/* Ad cards in the gutters from 1600px (owner, 2026-12-06): fixed, so they never move the page. */}
+        <AdRouteGate><SideRails /></AdRouteGate>
         <FeedbackButton />
         {/* Rate us (owner, 2026-11-03): the corner card, asking only after real use; RiftCompare keeps the ratings. */}
         <RateCard />
