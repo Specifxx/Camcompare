@@ -1,0 +1,62 @@
+name: Price freshness
+
+# Camcompare: prices refresh every 3 hours (refresh-prices.yml), but the production build gate used to skip most of them,
+# so the live site could sit many hours behind (incident 2026-12-07). Every two hours this reads the newest price data commit on
+# main and the LIVE build (the newest commit Vercel finished for production, scripts/last-build.sh). Data over 8 hours old: it
+# starts Refresh prices if none is running (GitHub starts scheduled runs late) and fails red. Live build over 14 hours old: red,
+# so the owner is emailed. Reads git and commit statuses only; no Vercel call, no secret.
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  statuses: read
+
+concurrency:
+  group: freshness
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 150
+      - name: Data and live build age
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          now=$(date -u +%s)
+          data_ts=$(git log -1 --format=%ct -- data/offers || true)
+          data_h=$([ -n "$data_ts" ] && echo $(( (now - data_ts) / 3600 )) || echo 999)
+          built="" built_ts=""
+          read -r built built_ts <<< "$(bash scripts/last-build.sh) " || true
+          live_h=$([ -n "${built_ts:-}" ] && echo $(( (now - built_ts) / 3600 )) || echo 999)
+          echo "Newest price data ${data_h}h old; live build ${built:0:7} ${live_h}h old."
+          echo "### Camcompare freshness: data ${data_h}h old, live build ${live_h}h old" >> "$GITHUB_STEP_SUMMARY"
+          bad=0
+          if [ "$data_h" -ge 8 ]; then
+            running=$(gh run list -w refresh-prices.yml -s in_progress --json databaseId -q 'length')
+            queued=$(gh run list -w refresh-prices.yml -s queued --json databaseId -q 'length')
+            if [ "$running" = "0" ] && [ "$queued" = "0" ]; then
+              gh workflow run refresh-prices.yml --ref main && echo "Started Refresh prices."
+            else
+              echo "Refresh prices is already running or queued."
+            fi
+            echo "::error::Camcompare's price data is ${data_h} hours old (over 8)."
+            bad=1
+          fi
+          if [ "$live_h" -ge 14 ]; then
+            echo "::error::Camcompare's live build is ${live_h} hours old (over 14): check the build gate and the release."
+            bad=1
+          fi
+          exit $bad
