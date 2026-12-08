@@ -75,3 +75,14 @@ test("[urgent] builds 8 hours or more after the last production build, a plain [
     r.done();
   }
 });
+
+test("a price data commit inside the 12-hour gap still builds (owner, 2026-12-04)", () => {
+  const r = repo(3);
+  try {
+    assert.equal(r.builds("data: prices 2026-12-07T09:32Z [deploy]"), true);
+    assert.equal(r.builds("data: daily prices 2026-12-07 [deploy]"), true);
+    assert.equal(r.builds("feat: thing [deploy]"), false, "code still waits");
+  } finally {
+    r.done();
+  }
+});
