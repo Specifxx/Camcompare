@@ -13,7 +13,7 @@ test("footer: no sister list, one internal link to /our-sites", () => {
   const page = readFileSync("src/app/our-sites/page.tsx", "utf8");
   assert.match(page, /FAMILY_SITES\.filter\(\(s\) => s\.id !== "cam" && sameSide\("cam", s\.id\)\)/);
   // Paused sites (owner, 2026-12-09) are not linked: their Vercel project answers 503.
-  assert.match(page, /const PAUSED: readonly string\[\] = \["wax"\]/);
+  assert.match(page, /const PAUSED: readonly string\[\] = \["wax", "figure"\]/);
   assert.match(page, /\.filter\(\(s\) => !PAUSED\.includes\(s\.id\)\)/);
   assert.doesNotMatch(page, /sponsored|nofollow|affiliateUrl|revalidate/);
 });
