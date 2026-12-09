@@ -2764,3 +2764,8 @@ shown to everyone, Premium included.
 ## 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top
 
 Owner: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. The pinned "Ad · Paid link" note is fine print (no coloured pill); the in-content ad block and the phone dock are labelled "Ad" instead of "Sponsored".
+
+
+## 2026-12-09, owner (Bill): SportsCardCompare is paused, so /our-sites no longer links it
+
+Owner: "cut the sites that aren't earning us money and pause our spend on them in vercel". SportsCardCompare's Vercel project is paused, so its link landed on Vercel's 503 page. `/our-sites` now skips paused sites (`PAUSED` in `src/app/our-sites/page.tsx`); `lib/family-network.ts` is unchanged because it is the same file in every repo. To unpause: remove `"wax"` from `PAUSED`.
