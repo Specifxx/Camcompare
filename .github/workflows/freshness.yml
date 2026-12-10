@@ -3,7 +3,8 @@ name: Price freshness
 # Camcompare: prices refresh every 3 hours (refresh-prices.yml), but the production build gate used to skip most of them,
 # so the live site could sit many hours behind (incident 2026-12-07). Every two hours this reads the newest price data commit on
 # main and the LIVE build (the newest commit Vercel finished for production, scripts/last-build.sh). Data over 8 hours old: it
-# starts Refresh prices if none is running (GitHub starts scheduled runs late) and fails red. Live build over 14 hours old: red,
+# starts Refresh prices if none is running (GitHub starts scheduled runs late) and fails red; with one already running it only
+# warns, unless the data is 20+ hours old (2026-12-10: the alarm went red on every run while the refresh it waited for was healing it). Live build over 14 hours old: red,
 # so the owner is emailed. Reads git and commit statuses only; no Vercel call, no secret.
 
 on:
@@ -49,11 +50,15 @@ jobs:
             queued=$(gh run list -w refresh-prices.yml -s queued --json databaseId -q 'length')
             if [ "$running" = "0" ] && [ "$queued" = "0" ]; then
               gh workflow run refresh-prices.yml --ref main && echo "Started Refresh prices."
+              echo "::error::Camcompare's price data is ${data_h} hours old (over 8)."
+              bad=1
+            elif [ "$data_h" -ge 20 ]; then
+              echo "::error::Camcompare's price data is ${data_h} hours old (over 20) even with Refresh prices running or queued."
+              bad=1
             else
-              echo "Refresh prices is already running or queued."
+              # A refresh is already healing it (GitHub starts scheduled runs hours late): warn, don't email the owner.
+              echo "::warning::Camcompare's price data is ${data_h} hours old; Refresh prices is already running or queued."
             fi
-            echo "::error::Camcompare's price data is ${data_h} hours old (over 8)."
-            bad=1
           fi
           if [ "$live_h" -ge 14 ]; then
             echo "::error::Camcompare's live build is ${live_h} hours old (over 14): check the build gate and the release."
