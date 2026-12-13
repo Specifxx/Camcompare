@@ -74,7 +74,7 @@ function Stores({ r, m }: { r: Release; m: MarketCode }) {
   return (
     <ul className="divide-y divide-line rounded-lg border border-line">
       {rows.map(({ offer: o, state }) => {
-        const href = affiliateUrl(o.retailer, o.url, subId("releases", r.id));
+        const href = affiliateUrl(o.retailer, o.url, subId(`releases-${o.product}`, r.id));
         const paid = isPaid(o.retailer, href);
         const p = product(o.product);
         return (

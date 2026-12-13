@@ -79,7 +79,7 @@ function Table({ rows, m, title, id }: { rows: UsedRow[]; m: MarketCode; title: 
           <tbody>
             {rows.map(({ p, v, cheapest }) => {
               const name = displayName(p.item, m);
-              const e = ebayLink(m, { query: retailerQuery(p, m), condition: "used" }, `used-${m}`, "used-ebay", "Used on eBay");
+              const e = ebayLink(m, { query: retailerQuery(p, m), condition: "used" }, `used-${m}-${p.item.slug}`, "used-ebay", "Used on eBay");
               return (
                 <tr key={p.item.slug} className="border-t border-line align-middle">
                   <td className="py-2 pr-3">

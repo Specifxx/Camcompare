@@ -121,7 +121,7 @@ function Row({ slug, m, vote, right, ebay }: { slug: string; m: MarketCode; vote
 /** "Used on eBay" for a deal: a tagged used search, placement "deals-ebay-used" (none in Singapore). */
 export function usedOnEbay(slug: string, m: MarketCode, placement = "deals-ebay-used") {
   const p = product(slug);
-  return p ? ebayLink(m, { query: retailerQuery(p, m), condition: "used" }, `deals-${m}`, placement, "Used on eBay") : null;
+  return p ? ebayLink(m, { query: retailerQuery(p, m), condition: "used" }, `deals-${m}-${slug}`, placement, "Used on eBay") : null;
 }
 
 /** The Black Friday page (DECISIONS.md, "Black Friday page", 2026-11-02): the same deals under a Black Friday heading. */

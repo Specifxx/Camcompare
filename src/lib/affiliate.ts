@@ -40,13 +40,18 @@ export const ebayCampaign = () => EBAY_CAMPAIGN_ID;
 const slugPart = (s: string) => s.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
 
 /**
- * "cc-<page>-<placement>", alphanumerics and dashes, at most 60 characters.
- * A long page is cut, never the placement: EPN's customid report groups
- * clicks by placement (product-ebay-used, acc-ebay…), so it must survive.
+ * "cc-<page>-<placement>", alphanumerics and dashes, at most SUBID_MAX characters.
+ * The page names the market and the product wherever a link belongs to one
+ * (cam-us-sony-a7-iv, inline-…: "us-<slug>", used-us-<slug>…), so EPN's Custom
+ * ID and transaction reports show which Cam page and camera sent a sale (owner,
+ * 2026-12-13: expensive camera sales could not be traced). A long page is cut,
+ * never the placement: the report groups clicks by placement, so it must survive.
+ * EPN keeps 256 characters; 100 leaves room for a long lens slug and the placement.
  */
+export const SUBID_MAX = 100;
 export function subId(page: string, placement: string): string {
   const pl = slugPart(placement).slice(0, 40);
-  const pg = slugPart(page).slice(0, Math.max(0, 60 - 4 - pl.length)).replace(/-+$/, "");
+  const pg = slugPart(page).slice(0, Math.max(0, SUBID_MAX - 4 - pl.length)).replace(/-+$/, "");
   return `cc-${pg ? `${pg}-` : ""}${pl}`.replace(/-+/g, "-").replace(/-$/, "");
 }
 

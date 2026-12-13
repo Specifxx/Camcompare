@@ -12,7 +12,7 @@ export const MIN_WIDTH = 1280;
 
 /** The eBay tag with the dock's placement in it (inline-ebay → dock-ebay), so EPN's customid report tells the two apart. Pure. */
 export function dockHref(href: string): string {
-  return href.replace(/(customid=cc-[a-z]+-)inline-ebay/, "$1dock-ebay");
+  return href.replace(/(customid=cc-[a-z0-9-]+?-)inline-ebay/, "$1dock-ebay");
 }
 
 /** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */

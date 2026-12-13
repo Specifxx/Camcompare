@@ -13,7 +13,7 @@ import { useAdFeed } from "./useAdFeed";
 //     height is reserved in CSS before they arrive (CLS 0); with nothing to show it folds away.
 //   • Where (AdOrPromo, the ad positions): the home page between sections, a product page below its content, a list or deals page after
 //     the grid. One per page. Never beside a buy button, above a price, or in the quick view. data-ad makes the phone dock yield.
-//   • Links rel sponsored through OutboundLink, tagged cc-<market>-inline-ebay / cc-<market>-inline-amazon (lib/side-rails.ts), a buy_click
+//   • Links rel sponsored through OutboundLink, tagged cc-<market>-<product>-inline-ebay / -inline-amazon (lib/side-rails.ts), a buy_click
 //     event each. Amazon tiles carry NO price (its licence) and are never in an overlay. Never a store, best price, deal or alert.
 
 export const BLOCK_TILES = 6;

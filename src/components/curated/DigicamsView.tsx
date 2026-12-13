@@ -55,7 +55,7 @@ export default function DigicamsView({ market: m }: { market: MarketCode }) {
           <p className="mt-1 max-w-3xl text-sm text-muted">Compacts from before {DIGICAM_OLD_BEFORE} with a used listing today, cheapest first: the way into the digicam look without paying for a new one.</p>
           <ul className="mt-3 divide-y divide-line border-y border-line text-sm">
             {older.map(({ camera: c, used }) => {
-              const e = ebayLink(m, { query: retailerQuery({ kind: "camera", item: c }, m), condition: "used" }, `digicams-${m}`, "digicams-ebay-used", "Used on eBay");
+              const e = ebayLink(m, { query: retailerQuery({ kind: "camera", item: c }, m), condition: "used" }, `digicams-${m}-${c.slug}`, "digicams-ebay-used", "Used on eBay");
               return (
                 <li key={c.slug} className="flex items-baseline justify-between gap-3 py-2">
                   <Link href={marketPath(m, `/cameras/${c.slug}`)} prefetch={false}>

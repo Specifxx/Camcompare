@@ -70,8 +70,8 @@ test("a template keeps its tags and takes the search words in the browser", () =
 });
 
 test("a long page name is cut, never the placement", () => {
-  const s = subId(`cam-us-${"very-long-product-slug-".repeat(4)}`, "product-ebay-used");
-  assert.ok(s.length <= 60);
+  const s = subId(`cam-us-${"very-long-product-slug-".repeat(8)}`, "product-ebay-used");
+  assert.ok(s.length <= 100);
   assert.ok(s.endsWith("-product-ebay-used"), s);
   assert.equal(subId("cam-sony-a7-iv", "offers"), "cc-cam-sony-a7-iv-offers");
 });
@@ -80,4 +80,9 @@ test("the product page promo names the maker and the mount", () => {
   const labels = ebayRelatedLinks("us", "cam-us-x", "promo-product", { brand: "Sony", mountName: "Sony E-mount", kind: "camera" }).map((l) => l.label);
   assert.deepEqual(labels, ["Used Sony cameras", "Used Sony lenses", "Used Sony E lenses", "Sony cameras: recently sold"]);
   assert.equal(ebayRelatedLinks("us", "p", "x", { brand: "Leica", mountName: "L-Mount", kind: "lens" })[1].label, "Used L-Mount lenses");
+});
+
+test("a long lens page keeps its whole slug and the placement (owner, 2026-12-13)", () => {
+  const s = subId("lens-us-sigma-24-70mm-f2-8-dg-dn-ii-art-sony-e", "product-ebay-used");
+  assert.equal(s, "cc-lens-us-sigma-24-70mm-f2-8-dg-dn-ii-art-sony-e-product-ebay-used");
 });

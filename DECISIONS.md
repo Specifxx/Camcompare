@@ -2769,3 +2769,15 @@ Owner: paid rows blend in as ordinary price rows at the top; only the Best price
 ## 2026-12-09, owner (Bill): SportsCardCompare is paused, so /our-sites no longer links it
 
 Owner: "cut the sites that aren't earning us money and pause our spend on them in vercel". SportsCardCompare's Vercel project is paused, so its link landed on Vercel's 503 page. `/our-sites` now skips paused sites (`PAUSED` in `src/app/our-sites/page.tsx`); `lib/family-network.ts` is unchanged because it is the same file in every repo. To unpause: remove `"wax"` from `PAUSED`.
+
+## eBay and Amazon sub-ids name the product (2026-12-13)
+
+Owner, 2026-12-13: EPN showed expensive cameras among our commissioned items that no Cam page could be traced to. Product
+pages already sent `cc-cam-<market>-<slug>-<placement>`, but every list and ad unit sent only the page and the market
+(`cc-us-inline-ebay`, `cc-home-feed`, `cc-used-us-used-ebay`, the deals pop-up, viral, digicams, releases, guide picks), and
+the 60-character cap cut long lens slugs. Now every link that belongs to one product carries its slug in the page part
+(`cc-us-sony-a7-iv-inline-ebay`, `cc-used-us-<slug>-used-ebay`, `cc-guide-<page>-<slug>-pick`…) and the cap is 100 (EPN keeps
+256). The placement still ends the tag, so grouping by placement works as before. Accessories keep their category page (no
+catalogue slug). Phone taps that open the eBay app still lose the customid entirely (EPN, 2026-11-13): that is attribution
+only, the commission is still paid. Amazon US uses the shared `riftcompare-20` tag, so Cam's US Amazon sales are told apart
+from RiftCompare's only by `ascsubtag`, which carries the same sub-id.

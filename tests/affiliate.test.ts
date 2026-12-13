@@ -89,7 +89,7 @@ test("a link tagged when it was stored is paid, whatever this build's environmen
 
 test("sub-ids are short and safe", () => {
   assert.equal(subId("cam-sony-a7-iv", "offers"), "cc-cam-sony-a7-iv-offers");
-  assert.ok(subId("x".repeat(100), "y").length <= 60);
+  assert.ok(subId("x".repeat(200), "y").length <= 100);
 });
 
 test("eBay links carry the owner's EPN campaign with no environment variable", () => {

@@ -46,7 +46,7 @@ export default function ViralView({ market: m }: { market: MarketCode }) {
           const a = availabilityOf(offersFor(c.slug, m), (id) => retailer(id)?.name ?? id);
           const scarce = a.backorder.length > 0 || a.preorder.length > 0 || !a.inStock;
           // Hard to buy new is what this page is about: eBay's sellers often have one, new or used.
-          const e = ebayLink(m, { query: retailerQuery({ kind: "camera", item: c }, m) }, `viral-${m}`, "viral-ebay", scarce ? "Hard to find new? Try eBay" : "Also on eBay, new and used");
+          const e = ebayLink(m, { query: retailerQuery({ kind: "camera", item: c }, m) }, `viral-${m}-${c.slug}`, "viral-ebay", scarce ? "Hard to find new? Try eBay" : "Also on eBay, new and used");
           return (
             <li key={c.slug} className="flex flex-col gap-2">
               <p className="text-sm">
