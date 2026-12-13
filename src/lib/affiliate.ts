@@ -39,16 +39,34 @@ export const ebayCampaign = () => EBAY_CAMPAIGN_ID;
 
 const slugPart = (s: string) => s.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
 
+/** EPN takes up to 256 characters in a customid; ours stay well inside it. */
+export const SUBID_MAX = 150;
+/** Amazon's ascsubtag is kept short, as it always was: the end (the page) is cut, never the placement. */
+export const AMAZON_SUBTAG_MAX = 60;
+
 /**
- * "cc-<page>-<placement>", alphanumerics and dashes, at most 60 characters.
- * A long page is cut, never the placement: EPN's customid report groups
- * clicks by placement (product-ebay-used, acc-ebay…), so it must survive.
+ * "cc-<placement>_<page>", lower-case letters, digits and dashes, the two
+ * fields split by the one underscore (owner, 2026-12-13: "better tracking ids":
+ * EPN's Transaction Detail report shows which item sold and this id, so the
+ * id must name the placement AND the page or product that sent the click).
+ * Placement first, so the Custom ID report sorts by placement; the page names
+ * the market and the product where there is one: `cc-product-ebay-used_cam-us-sony-a7-iv`,
+ * `cc-inline-ebay_au-fujifilm-x100vi`, `cc-acc-ebay_acc-uk-tripods`. Whole
+ * product slugs fit (SUBID_MAX); a longer page is cut at its end.
  */
 export function subId(page: string, placement: string): string {
-  const pl = slugPart(placement).slice(0, 40);
-  const pg = slugPart(page).slice(0, Math.max(0, 60 - 4 - pl.length)).replace(/-+$/, "");
-  return `cc-${pg ? `${pg}-` : ""}${pl}`.replace(/-+/g, "-").replace(/-$/, "");
+  const pl = slugPart(placement).slice(0, 40).replace(/-+$/, "");
+  const pg = slugPart(page).slice(0, Math.max(0, SUBID_MAX - 4 - pl.length)).replace(/-+$/, "");
+  return `cc-${pl}${pg ? `_${pg}` : ""}`;
 }
+
+/** The two fields of a customid subId wrote (old "cc-<page>-<placement>" ids have no page field). */
+export function parseSubId(id: string): { placement: string; page: string | null } | null {
+  const m = /^cc-([a-z0-9-]+)(?:_([a-z0-9-]+))?$/.exec(id);
+  return m ? { placement: m[1], page: m[2] ?? null } : null;
+}
+
+const amazonSubtag = (sub: string) => sub.slice(0, AMAZON_SUBTAG_MAX).replace(/[-_]+$/, "");
 
 const bareHost = (h: string) => h.replace(/^www\./, "");
 const sameSite = (a: string, b: string) => bareHost(a) === bareHost(b) || a.endsWith(`.${bareHost(b)}`);
@@ -65,7 +83,7 @@ export function affiliateUrl(retailerKey: string, url: string, sub: string): str
     const tag = amazonTag(retailerKey);
     if (!tag || !sameSite(u.hostname, r.amazon.marketplace)) return url;
     u.searchParams.set("tag", tag);
-    u.searchParams.set("ascsubtag", sub);
+    u.searchParams.set("ascsubtag", amazonSubtag(sub));
     return u.toString();
   }
   if (r?.ebay) {

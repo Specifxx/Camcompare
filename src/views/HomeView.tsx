@@ -132,7 +132,7 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
       const o = (inputs.get(d.slug)?.offers ?? []).filter((x) => x.retailer === d.retailer && x.condition === d.condition && x.inStock && !x.kit && !isAmazonOffer(x)).sort((a, b) => a.price - b.price)[0];
       // The log and the offers come from the same import; a deal whose offer is not in this build is not shown live.
       if (!o) return null;
-      const href = affiliateUrl(o.retailer, o.url, subId("home", "feed"));
+      const href = affiliateUrl(o.retailer, o.url, subId(`home-${m}-${d.slug}`, "feed"));
       buy = { href, paid: isPaid(o.retailer, href), retailer: o.retailer };
     }
     const field = d.condition === "new" ? "new" : "used";

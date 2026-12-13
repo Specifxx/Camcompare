@@ -56,7 +56,7 @@ export function dealPicksFor(m: MarketCode): DealPicks {
     if (picks.length >= 2) break;
     const o = offersFor(p.slug, m).filter((x) => isAmazonOffer(x) && x.condition === "new" && x.inStock && !x.kit).sort((a, b) => a.price - b.price)[0];
     if (!o) continue;
-    picks.push({ id: p.slug, brand: "amazon", name: displayName(p, m), img: thumbSrc(p.slug), price: money(o.price, cur, true), href: affiliateUrl(o.retailer, o.url, subId(m, "deals-popup-amazon")), at: o.seenAt });
+    picks.push({ id: p.slug, brand: "amazon", name: displayName(p, m), img: thumbSrc(p.slug), price: money(o.price, cur, true), href: affiliateUrl(o.retailer, o.url, subId(`${m}-${p.slug}`, "deals-popup-amazon")), at: o.seenAt });
   }
   const ebay = ebayFor(m);
   if (ebay) {
@@ -65,7 +65,7 @@ export function dealPicksFor(m: MarketCode): DealPicks {
       if (picks.some((x) => x.id === p.slug)) continue;
       const o = lowest(offersFor(p.slug, m).filter((x) => x.retailer === ebay.key), "new");
       if (!o) continue;
-      picks.push({ id: p.slug, brand: "ebay", name: displayName(p, m), img: thumbSrc(p.slug), price: money(o.price, cur, true), href: affiliateUrl(ebay.key, o.url, subId(m, "deals-popup-ebay")) });
+      picks.push({ id: p.slug, brand: "ebay", name: displayName(p, m), img: thumbSrc(p.slug), price: money(o.price, cur, true), href: affiliateUrl(ebay.key, o.url, subId(`${m}-${p.slug}`, "deals-popup-ebay")) });
     }
   }
   const out: DealPicks = { region: m, picks: picks.length >= MIN_PICKS ? picks : [], clock: CLOCK[m] ?? null };

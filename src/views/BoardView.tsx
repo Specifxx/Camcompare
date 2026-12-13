@@ -124,7 +124,7 @@ function Table({ rows, m, placement, refLabel }: { rows: Row[]; m: MarketCode; p
         </thead>
         <tbody>
           {rows.map(({ p, o, ref, pct }, i) => {
-            const href = affiliateUrl(o.retailer, o.url, subId("board", `${placement}-${p.item.slug}`));
+            const href = affiliateUrl(o.retailer, o.url, subId(`board-${m}-${p.item.slug}`, placement));
             const page = marketPath(m, `/${p.kind === "camera" ? "cameras" : "lenses"}/${p.item.slug}`);
             return (
               <tr key={p.item.slug}>

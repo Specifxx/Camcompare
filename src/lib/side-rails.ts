@@ -77,7 +77,7 @@ export function railsFor(m: MarketCode): Rails {
         img: thumbSrc(p.slug),
         price: money(o.price, cur, true),
         ...(o.condition !== "new" ? { note: "Used" } : {}),
-        href: affiliateUrl(ebay.key, o.url, subId(m, "inline-ebay")),
+        href: affiliateUrl(ebay.key, o.url, subId(`${m}-${p.slug}`, "inline-ebay")),
       });
       if (ebayTiles.length >= MAX_TILES) break;
     }
@@ -91,7 +91,7 @@ export function railsFor(m: MarketCode): Rails {
     for (const p of [...products.filter((p) => !seen.has(p.slug)), ...products.filter((p) => seen.has(p.slug))]) {
       const name = displayName(p, m);
       const asin = asinFor(p.slug, az.amazon!.marketplace, p.amazonAsin);
-      tiles.push({ id: p.slug, name, img: thumbSrc(p.slug), price: null, href: affiliateUrl(az.key, asin ? `https://${az.amazon!.marketplace}/dp/${asin}` : az.searchUrl!(name), subId(m, "inline-amazon")) });
+      tiles.push({ id: p.slug, name, img: thumbSrc(p.slug), price: null, href: affiliateUrl(az.key, asin ? `https://${az.amazon!.marketplace}/dp/${asin}` : az.searchUrl!(name), subId(`${m}-${p.slug}`, "inline-amazon")) });
       if (tiles.length >= MAX_TILES) break;
     }
     amazon = { label: az.name, tiles };
