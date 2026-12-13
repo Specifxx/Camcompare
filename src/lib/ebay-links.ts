@@ -104,7 +104,7 @@ export function ebaySearchUrl(m: MarketCode, s: EbaySearch): string | null {
   return u.toString();
 }
 
-/** One tagged eBay search link, its customid "cc-<page>-<placement>". */
+/** One tagged eBay search link, its customid "cc-<placement>_<page>" (lib/affiliate.ts subId). */
 export function ebayLink(m: MarketCode, s: EbaySearch, page: string, placement: string, label: string): EbayLink | null {
   const r = ebayFor(m);
   const raw = ebaySearchUrl(m, s);

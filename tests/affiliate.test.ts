@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { affiliateUrl, isPaid, subId } from "../src/lib/affiliate";
+import { AMAZON_SUBTAG_MAX, SUBID_MAX, affiliateUrl, isPaid, parseSubId, subId } from "../src/lib/affiliate";
 
 const withEnv = (vars: Record<string, string>, fn: () => void) => {
   const old = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));
@@ -88,8 +88,30 @@ test("a link tagged when it was stored is paid, whatever this build's environmen
 });
 
 test("sub-ids are short and safe", () => {
-  assert.equal(subId("cam-sony-a7-iv", "offers"), "cc-cam-sony-a7-iv-offers");
-  assert.ok(subId("x".repeat(100), "y").length <= 60);
+  assert.equal(subId("cam-sony-a7-iv", "offers"), "cc-offers_cam-sony-a7-iv");
+  assert.equal(subId("x".repeat(300), "y").length, SUBID_MAX);
+  assert.match(subId("Lens UK / Sigma 24-70mm F2.8 DG DN | Art II", "Product eBay used"), /^cc-[a-z0-9-]+_[a-z0-9-]+$/);
+  assert.equal(subId("", "home-ebay"), "cc-home-ebay");
+});
+
+test("a customid names the placement and the whole product slug, and parses back (owner, 2026-12-13)", () => {
+  // The longest lens slug in the catalogue fits whole: EPN's transaction report must name the product page that sent the click.
+  const slug = "sigma-24-70mm-f2-8-dg-dn-art-ii-sony-e-and-leica-l-mount-full-frame-zoom";
+  const id = subId(`lens-uk-${slug}`, "product-ebay-tab-used");
+  assert.equal(id, `cc-product-ebay-tab-used_lens-uk-${slug}`);
+  assert.deepEqual(parseSubId(id), { placement: "product-ebay-tab-used", page: `lens-uk-${slug}` });
+  assert.deepEqual(parseSubId("cc-home-ebay"), { placement: "home-ebay", page: null });
+  assert.equal(parseSubId("rc-us-ebay"), null);
+});
+
+test("Amazon's ascsubtag stays at 60 characters and keeps the placement", () => {
+  const sub = subId(`cam-us-${"very-long-product-slug-".repeat(5)}`, "inline-amazon");
+  const tag = new URL(affiliateUrl("amazon", "https://www.amazon.com/dp/B000000000", sub)).searchParams.get("ascsubtag")!;
+  assert.ok(tag.length <= AMAZON_SUBTAG_MAX, tag);
+  assert.ok(tag.startsWith("cc-inline-amazon_cam-us-very"), tag);
+  assert.doesNotMatch(tag, /[-_]$/);
+  // eBay gets the whole id.
+  assert.equal(new URL(affiliateUrl("ebay", "https://www.ebay.com/sch/i.html?_nkw=x", sub)).searchParams.get("customid"), sub);
 });
 
 test("eBay links carry the owner's EPN campaign with no environment variable", () => {
@@ -119,6 +141,6 @@ test("a stored eBay listing link (itemAffiliateWebUrl, empty customid) gets CamC
   const u = new URL(affiliateUrl("ebay-au", stored, subId("cam-x", "offers")));
   assert.equal(u.searchParams.get("campid"), "5339155912");
   assert.equal(u.searchParams.get("toolid"), "10049");
-  assert.equal(u.searchParams.get("customid"), "cc-cam-x-offers");
+  assert.equal(u.searchParams.get("customid"), "cc-offers_cam-x");
   assert.equal(u.searchParams.getAll("customid").length, 1);
 });

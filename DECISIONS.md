@@ -2769,3 +2769,19 @@ Owner: paid rows blend in as ordinary price rows at the top; only the Best price
 ## 2026-12-09, owner (Bill): SportsCardCompare is paused, so /our-sites no longer links it
 
 Owner: "cut the sites that aren't earning us money and pause our spend on them in vercel". SportsCardCompare's Vercel project is paused, so its link landed on Vercel's 503 page. `/our-sites` now skips paused sites (`PAUSED` in `src/app/our-sites/page.tsx`); `lib/family-network.ts` is unchanged because it is the same file in every repo. To unpause: remove `"wax"` from `PAUSED`.
+
+## eBay and Amazon tracking ids name the placement and the product (2026-12-13)
+
+Owner, 13 Dec: "make sure it has better tracking ids - because on ebay i saw lot of expensive cameras in our items we earned
+commission from". EPN's Transaction Detail report lists each sale's item next to the click's customid, so the customid is the
+only way to tell which CamCompare page sent the buyer. The old form `cc-<page>-<placement>` was cut at 60 characters (long lens
+slugs lost their end) and could not be split back into page and placement; the side rails, deals pop-up, home feed and board
+named no product at all.
+
+- `subId(page, placement)` now writes `cc-<placement>_<page>`: placement first (EPN's Custom ID report sorts by it), one
+  underscore between the fields (`parseSubId`), up to 150 characters (EPN allows 256), so every product slug fits whole.
+  The page carries the market and the product: `cc-product-ebay-used_cam-us-sony-a7-iv`, `cc-inline-ebay_au-fujifilm-x100vi`.
+- Amazon's `ascsubtag` stays at 60 characters, cut at the end (the page), never the placement.
+- The `cc-` prefix is unchanged, so TCGEmpire's earnings grouping (`tagGroup`) still counts it as CamCompare.
+- A phone tap that opens the eBay app still drops the customid (EPN; see the 2026-11-13 note in the project's memory): those
+  sales stay untagged whatever the id says. eBay pays them all the same.

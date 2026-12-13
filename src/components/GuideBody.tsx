@@ -56,7 +56,7 @@ function Picks({ rows, page, start }: { rows: PickRow[]; page: string; start: nu
     <ol className="my-6 flex flex-col gap-3">
       {rows.map((r, i) => {
         const o = r.home.new;
-        const href = o ? affiliateUrl(o.retailer, o.url, subId(`guide-${page}`, "pick")) : null;
+        const href = o ? affiliateUrl(o.retailer, o.url, subId(`guide-${page}-${r.slug}`, "pick")) : null;
         const paid = o && href ? isPaid(o.retailer, href) : false;
         const c = r.camera;
         const line = [c.specs.sensorFormat ? sensorLabel(c.specs.sensorFormat) : null, c.specs.megapixels ? `${num(c.specs.megapixels)} MP` : null, c.specs.video4kMaxFps ? `4K ${num(c.specs.video4kMaxFps)}p` : null, c.specs.flightTimeMin ? `${num(c.specs.flightTimeMin)} min flight` : null, c.specs.weightG ? `${num(c.specs.weightG)} g` : null].filter(Boolean).join(" · ");

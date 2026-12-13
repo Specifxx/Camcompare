@@ -17,12 +17,12 @@ test("rails: eBay tiles are the import's own listings; Amazon tiles are tagged l
     for (const t of r.ebay.tiles) {
       assert.ok(t.img && t.price, `${m}: a photo and a price`);
       assert.match(t.href, /campid=5339155912/);
-      assert.match(t.href, new RegExp(`customid=cc-${m}-inline-ebay`));
+      assert.match(t.href, new RegExp(`customid=cc-inline-ebay_${m}-[a-z0-9-]+(&|$)`));
     }
     if (m === "sg") assert.equal(r.amazon, null, "no Associates tag in Singapore");
     for (const t of r.amazon?.tiles ?? []) {
       assert.equal(t.price, null, "never an Amazon price in a rail");
-      assert.match(t.href, new RegExp(`[?&]tag=[a-z0-9-]+&ascsubtag=cc-${m}-inline-amazon|ascsubtag=cc-${m}-inline-amazon`));
+      assert.match(t.href, new RegExp(`ascsubtag=cc-inline-amazon_${m}-[a-z0-9-]+`));
       assert.match(t.href, /\/dp\/[A-Z0-9]{10}\?|\/s\?k=/, "a specific product: its ASIN or its exact name");
     }
   }
@@ -82,7 +82,7 @@ test("the phone dock: narrow screens only, after a scroll, never beside another 
   assert.ok(!dockShows({ ...ok, modal: true }));
   assert.ok(!dockShows({ ...ok, typing: true }));
   assert.ok(!dockShows({ ...ok, dismissed: true }));
-  assert.equal(dockHref("https://www.ebay.com/itm/1?customid=cc-us-inline-ebay&x=1"), "https://www.ebay.com/itm/1?customid=cc-us-dock-ebay&x=1");
+  assert.equal(dockHref("https://www.ebay.com/itm/1?customid=cc-inline-ebay_us-sony-a7-iv&x=1"), "https://www.ebay.com/itm/1?customid=cc-dock-ebay_us-sony-a7-iv&x=1");
   const d = read("src/components/AdDock.tsx");
   assert.match(d, /return armed \? <>\{children\}<\/> : null;/);
   assert.match(d, /translate-y-full/);

@@ -30,7 +30,7 @@ test("every eBay link carries the owner's campaign, the site's rotation id and i
       assert.equal(new URL(link.href).host, host[m]);
       assert.equal(p.get("campid"), "5339155912");
       assert.equal(p.get("mkrid"), rot[m]);
-      assert.equal(p.get("customid"), `cc-cam-${m}-sony-a7-iv-product-ebay-${kind}`);
+      assert.equal(p.get("customid"), `cc-product-ebay-${kind}_cam-${m}-sony-a7-iv`);
       assert.equal(link.paid, true);
     }
   }
@@ -52,7 +52,7 @@ test("accessory sections narrow to eBay US categories, Cameras & Photo elsewhere
   assert.equal(accessoryEbayCategory("storage", "us"), null);
   const l = ebayLink("us", { query: "tripod", category: accessoryEbayCategory("tripods", "us") }, "acc-us-tripods", "acc-ebay", "x")!;
   assert.equal(q(l.href).get("_sacat"), "30090");
-  assert.equal(q(l.href).get("customid"), "cc-acc-us-tripods-acc-ebay");
+  assert.equal(q(l.href).get("customid"), "cc-acc-ebay_acc-us-tripods");
 });
 
 test("a template keeps its tags and takes the search words in the browser", () => {
@@ -63,17 +63,17 @@ test("a template keeps its tags and takes the search words in the browser", () =
   assert.equal(p.get("_nkw"), "SmallRig cage for Sony a7 IV");
   assert.equal(p.get("campid"), "5339155912");
   assert.equal(p.get("mkrid"), "705-53470-19255-0");
-  assert.equal(p.get("customid"), "cc-acc-au-cages-acc-ebay-camera");
+  assert.equal(p.get("customid"), "cc-acc-ebay-camera_acc-au-cages");
   const sold = q(fillEbay(ebayTemplate("us", { sold: true }, "gear-us", "gear-ebay-sold")!.href, "Fujifilm X100VI"));
   assert.equal(sold.get("LH_Sold"), "1");
   assert.equal(sold.get("_nkw"), "Fujifilm X100VI");
 });
 
 test("a long page name is cut, never the placement", () => {
-  const s = subId(`cam-us-${"very-long-product-slug-".repeat(4)}`, "product-ebay-used");
-  assert.ok(s.length <= 60);
-  assert.ok(s.endsWith("-product-ebay-used"), s);
-  assert.equal(subId("cam-sony-a7-iv", "offers"), "cc-cam-sony-a7-iv-offers");
+  const s = subId(`cam-us-${"very-long-product-slug-".repeat(10)}`, "product-ebay-used");
+  assert.ok(s.length <= 150);
+  assert.ok(s.startsWith("cc-product-ebay-used_cam-us-very"), s);
+  assert.equal(subId("cam-sony-a7-iv", "offers"), "cc-offers_cam-sony-a7-iv");
 });
 
 test("the product page promo names the maker and the mount", () => {

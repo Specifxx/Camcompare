@@ -91,7 +91,7 @@ test("the quick view file never carries an Amazon price, no Amazon link either; 
   assert.ok(d.ebay && d.ebay.listings.length === 0 && d.ebay.all === null);
   assert.match(d.ebay!.used!.href, /LH_ItemCondition=3000/);
   assert.match(d.ebay!.sold!.href, /LH_Sold=1&LH_Complete=1/);
-  assert.equal(new URL(d.ebay!.sold!.href).searchParams.get("customid"), `cc-qv-us-${c.slug}-qv-ebay-sold`);
+  assert.equal(new URL(d.ebay!.sold!.href).searchParams.get("customid"), `cc-qv-ebay-sold_qv-us-${c.slug}`);
   assert.deepEqual(alsoCheckLinks({ product: c.slug, query: "Sony a7 IV", offers, market: "us", page: "p", placement: "check", amazonShown: false }).map((l) => l.retailer), ["ebay"], "no Amazon link without a price (owner, 2026-11-12)");
   // Live eBay listings replace the eBay search link; Amazon shown live drops its link.
   const links = alsoCheckLinks({ product: c.slug, query: "Sony a7 IV", offers: [offer("ebay", 150000)], market: "us", page: "p", placement: "check", amazonShown: true });
