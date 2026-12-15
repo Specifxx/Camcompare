@@ -480,3 +480,43 @@ html[data-bottomnav] [data-dock-stack] { translate: 0 calc(-1 * var(--bn-space) 
 .bn-tab { height: 52px; border-radius: 999px; }
 .bn-tab[aria-current="page"]::before { top: 4px; left: 32%; right: 32%; border-radius: 2px; }
 @media (prefers-reduced-motion: reduce) { html [data-dock-stack] { transition: none; } }
+
+/* Shopping refresh: no extra requests or entrance delay. */
+:root { --ce-highlight: rgb(var(--c-accent)); }
+:is(.hero-wash) {
+  background-image: radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--ce-highlight) 12%,transparent),transparent 58%),
+    repeating-radial-gradient(ellipse 400px 320px at 105% 8%,transparent 0 22px,color-mix(in srgb,var(--ce-highlight) 7%,transparent) 23px,transparent 24px 31px);
+}
+:is(.card-hover) {
+  border-radius: 15px !important;
+  box-shadow: 0 2px 3px rgb(0 0 0 / .03),0 7px 20px -15px rgb(0 0 0 / .23) !important;
+}
+:is(header,main) :is(input[type=search],form[role=search] input[type=text]):focus-visible {
+  outline: 2px solid var(--ce-highlight) !important;
+  outline-offset: 2px !important;
+}
+:is(.card-hover,.btn-buy,.btn-primary):focus-visible {
+  outline: 2px solid var(--ce-highlight);
+  outline-offset: 3px;
+}
+:is(.price,.pc-price,.or-price,.pb-price,.num,td.tabular-nums) { font-variant-numeric: tabular-nums; }
+:is([data-offer-row],tr:has(a[data-src]),[data-r]):focus-within { box-shadow: inset 3px 0 var(--ce-highlight); }
+@media (hover:hover) and (pointer:fine) {
+  :is(.card-hover):hover {
+    border-color: color-mix(in srgb,var(--ce-highlight) 55%,transparent) !important;
+    box-shadow: 0 10px 24px -13px color-mix(in srgb,var(--ce-highlight) 42%,transparent) !important;
+  }
+  :is([data-offer-row],tr:has(a[data-src]),[data-r]):hover { box-shadow: inset 3px 0 var(--ce-highlight); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :is(.card-hover,.btn-buy,.btn-primary,header input[type=search]) {
+    transition: border-color .17s ease, box-shadow .2s ease, background-color .17s ease, translate .2s ease, scale .15s ease;
+  }
+  :is(.btn-buy,.btn-primary):active { scale: .975; }
+  @media (hover:hover) and (pointer:fine) {
+    :is(.card-hover):hover { translate: 0 -2px; }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.card-hover,.btn-buy,.btn-primary) { transition: none !important; }
+}
