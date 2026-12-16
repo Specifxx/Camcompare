@@ -1,7 +1,10 @@
+import { headline } from "@/lib/price-rules";
+import { brandPrices } from "@/lib/brand-prices";
+import { price } from "@/lib/format";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-import { brand as getBrand, brands, mounts, publishedCameras, publishedLenses } from "@/lib/catalog";
+import { brand as getBrand, displayName, offersFor, brands, mounts, publishedCameras, publishedLenses } from "@/lib/catalog";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta, titleRoom } from "@/lib/seo";
 import { summarizeCamera, summarizeLens } from "@/lib/summary";
@@ -33,25 +36,45 @@ export function BrandsIndex({ market: m }: { market: MarketCode }) {
   );
 }
 
+// Only read the existing market offers for the title. Kits and Amazon
+// placements are excluded by the same headline rules as the product tiles.
+function startingPrices(models: (ReturnType<typeof publishedCameras>[number] | ReturnType<typeof publishedLenses>[number])[], m: MarketCode) {
+  return brandPrices(models.map(model => {
+    const { slug } = model;
+    const h = headline(offersFor(slug, m));
+    return { slug, name: displayName(model, m), lowestNew: h.new?.price ?? null, lowestUsed: h.used?.price ?? null };
+  }));
+}
+
 export function brandMetadata(slug: string, m: MarketCode): Metadata {
   const b = getBrand(slug);
   if (!b) return {};
-  // Search Console 90 days to 2026-11-04 (the owner's audit of 11-07): "hasselblad camera price" (pos 11.5),
-  // "hasselblad price" (7.8), "gopro cameras", "cheap gopro" at 0 clicks under "<brand> cameras and lenses: prices
-  // and specs". Lead with "<brand> camera prices", the year and what the page lists.
-  const nc = publishedCameras().filter((c) => c.brand === b.slug).length;
-  const nl = publishedLenses().filter((l) => l.brand === b.slug).length;
+  const cams = publishedCameras().filter(c => c.brand === slug);
+  const lenses = publishedLenses().filter(l => l.brand === slug);
+  const nc = cams.length;
+  const nl = lenses.length;
+  const picks = startingPrices(cams.length ? cams : lenses, m);
   const what = [nc ? `${nc} camera${nc === 1 ? "" : "s"}` : "", nl ? `${nl} lens${nl === 1 ? "" : "es"}` : ""].filter(Boolean).join(" & ");
   const noun = nc ? "camera" : "lens";
-  const year = new Date().getUTCFullYear();
-  const title = [`${b.name} ${noun} prices ${year}: ${what} compared`, `${b.name} ${noun} prices ${year}: ${what}`, `${b.name} ${noun} prices ${year}`, `${b.name} ${noun} prices`].find((t) => t.length <= titleRoom(m)) ?? `${b.name} ${noun} prices`;
-  return pageMeta({ title, description: `${b.name} ${noun} prices in ${MARKETS[m].name}: every ${b.name} camera and lens we track${what ? ` (${what})` : ""}, with today's lowest new and used prices at camera shops, specs and price history.`, path: `/brands/${b.slug}`, market: m });
+  const { short, currency } = MARKETS[m];
+  const first = picks[0];
+  const base = `${b.name} ${noun} prices`;
+  const priced = first && `${base} ${short} – ${first.condition.toLowerCase()} from ${price(first.cents, currency)}`;
+  const titled = !!priced && priced.length <= titleRoom("us");
+  const title = titled ? priced : base;
+  const prices = picks.map(p => `${p.condition} from ${price(p.cents, currency)} (${p.model.name})`).join(". ");
+  const intro = `Compare ${what} from ${b.name} (${short}).`;
+  const description = prices && intro.length + prices.length < 158
+    ? `${intro} ${prices}.`
+    : `${intro} Check local offers, specifications and price history by model.`;
+  return pageMeta({ title, titleNamesMarket: titled, description, path: `/brands/${b.slug}`, market: m });
 }
 
 export default function BrandView({ slug, market: m }: { slug: string; market: MarketCode }) {
   const b = getBrand(slug)!;
   const cams = publishedCameras().filter((c) => c.brand === b.slug);
   const lenses = publishedLenses().filter((l) => l.brand === b.slug);
+  const picks = startingPrices(cams.length ? cams : lenses, m);
   const camGroups = [
     ...mounts().map((mt) => ({ title: mt.name, list: cams.filter((c) => c.mount === mt.slug) })),
     ...(["compact", "action", "360", "drone", "smart-glasses"] as const).map((t) => ({ title: t === "smart-glasses" ? typeLabel(t) : `${typeLabel(t)}s`, list: cams.filter((c) => !c.mount && c.type === t) })),
@@ -72,6 +95,18 @@ export default function BrandView({ slug, market: m }: { slug: string; market: M
           {[cams.length ? `${cams.length} cameras` : null, lenses.length ? `${lenses.length} lenses` : null].filter(Boolean).join(" and ")} · prices for {MARKETS[m].name}
           {b.sublines?.length ? ` · includes ${b.sublines.join(", ")}` : ""}
         </p>
+        {picks.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {picks.map(({ condition, model, cents }) => (
+              <Link key={condition} prefetch={false}
+                href={marketPath(m, `/${cams.length ? "cameras" : "lenses"}/${model.slug}`)}
+                className="card flex min-h-12 flex-wrap items-center gap-x-3 px-4 py-2 text-sm no-underline hover:border-accent">
+                <span className="font-semibold text-fg">{condition} from {price(cents, MARKETS[m].currency)}</span>
+                <span>{model.name} →</span>
+              </Link>
+            ))}
+          </div>
+        )}
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
           {cams.length > 0 && <Link href={marketPath(m, `/cameras?brand=${b.slug}`)} rel="nofollow" className="btn-ghost">Filter {b.name} cameras</Link>}
           {lenses.length > 0 && <Link href={marketPath(m, `/lenses?brand=${b.slug}`)} rel="nofollow" className="btn-ghost">Filter {b.name} lenses</Link>}
