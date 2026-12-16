@@ -8,6 +8,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { marketPath, type MarketCode } from "@/lib/markets";
 import { replaceQuery } from "@/lib/search";
 import { priceOf, type CameraSummary, type LensSummary, type ProductSummary } from "@/lib/summary-types";
+import { price } from "@/lib/format";
+import { quickViewAttrs } from "@/lib/quickview";
 import ProductCard from "./ProductCard";
 
 type Opt = [string, string];
@@ -335,7 +337,39 @@ export default function Browser(props: Props) {
             </div>
           ))}
         </div>
-        {shown.length > 240 && <p className="mt-4 text-sm text-muted">Showing the first 240. Narrow the filters to see the rest.</p>}
+        {/* Keep the photo grid bounded. The remaining results still have a real
+            product link and a comparison checkbox in the chosen sort order. */}
+        {Array.from({ length: Math.ceil(Math.max(0, shown.length - 240) / 48) }, (_, index) => {
+          const start = 240 + index * 48;
+          const batch = shown.slice(start, start + 48);
+          return (
+            <details key={start} className="mt-3 rounded-xl border border-line px-3 text-sm">
+              <summary className="cursor-pointer py-3 font-semibold">Results {start + 1}–{start + batch.length}</summary>
+              <ul className="divide-y divide-line">
+                {batch.map(p => {
+                  const amount = p.lowestNew ?? p.lowestUsed ?? p.kitFrom;
+                  return (
+                    <li key={p.slug} className="flex items-center gap-2">
+                      <Link href={marketPath(market, `/${p.kind === "camera" ? "cameras" : "lenses"}/${p.slug}`)}
+                        prefetch={false} rel={p.indexed ? undefined : "nofollow"}
+                        {...quickViewAttrs(p.slug, market, p.name)}
+                        className="min-w-0 flex-1 py-3">
+                        <span className="block font-medium">{p.name}</span>
+                        <span className="text-xs text-muted">{amount != null
+                          ? `${p.lowestNew != null ? "New" : p.lowestUsed != null ? "Used" : "Kit"} from ${price(amount, p.currency)}`
+                          : "View specifications"}</span>
+                      </Link>
+                      <label className="flex min-h-11 cursor-pointer items-center gap-1 text-xs">
+                        <input type="checkbox" checked={picked.includes(p.slug)} onChange={() => pick(p.slug)} aria-label={`Compare ${p.name}`} />
+                        Compare
+                      </label>
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
+          );
+        })}
       </section>
       {picked.length > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur">
