@@ -2799,3 +2799,13 @@ Bill sent a desktop screenshot: the Systems dropdown drew its two columns on top
 - A deal row's price column is capped at 46% so long "under the next store" lines wrap instead of widening the phone page.
 - The phone home hides the long makers' note and the market chips (the header switcher stays) so the departments reach the
   first screen; both still show from `sm` up. `tests/quickview-everywhere.test.ts` pins all of it.
+
+## 2026-12-16: the takeover pop-up, eBay only
+
+Owner, 16 Dec: "apply the optimal recommendation to all our other sites too", "deploy these urgently. All sites should have popups",
+by the programmes each site has (here eBay; never Amazon in a pop-up). The shared kit (`lib/takeover-kit.ts`,
+`components/TakeoverKit.tsx`, the same files on every site; DexCompare's 11-16 Dec "h3" rules: every page, 5 s close lock, once more
+45 s after a close, at most 12 a visit, never while typing) through `components/SiteTakeover.tsx`, 16 Dec to 16 Jan 2027, inside
+AdRouteGate. Tiles are built per market at build (`lib/takeover-tiles.ts`, static `/takeover-tiles/<market>`, like the deals card):
+the most-listed products with our photo, the import's own new eBay listing (its price) else a tagged search; customid
+`cc-takeover-ebay_<market>-<slug>`. Singapore has no eBay programme, so no pop-up there. Off: `SITE_TAKEOVER_ON = false`.
