@@ -19,6 +19,9 @@ import { CART_SITE } from "./cart-config";
 import { CartThumb } from "./CartThumb";
 import { CartIcon } from "./CartIcon";
 
+// React 18 writes `inert` only as a string and warns on `true` on every page; the types say boolean (React 19's).
+const INERT = "" as unknown as boolean;
+
 function track(name: string, params: Record<string, unknown>) {
   try {
     // Vercel too (2026-11-18), where the buy clicks are read: strings, numbers and booleans only.
@@ -156,7 +159,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
   // Portalled to <body>: the header has a backdrop-filter, which would otherwise become the containing block of a fixed drawer.
   if (!mounted) return null;
   return createPortal(
-    <div className={`cd-root${open ? " is-open" : ""}`} aria-hidden={!open} {...(open ? {} : { inert: true })}>
+    <div className={`cd-root${open ? " is-open" : ""}`} aria-hidden={!open} {...(open ? {} : { inert: INERT })}>
       <div className="cd-backdrop" onClick={onClose} />
       <div ref={panel} className="cd-panel" role="dialog" aria-modal="true" aria-label="Your cart">
         <header className="cd-head">

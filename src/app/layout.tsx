@@ -27,6 +27,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { BOTTOM_NAV } from "@/lib/bottom-nav";
 import { AdRouteGate } from "@/components/AdRouteGate";
 import { SideRails } from "@/components/SideRails";
+import QuickViewHost from "@/components/QuickView";
 
 // Inter for text, Bricolage Grotesque for headings and big figures (the same
 // pair as Compare Empire), both self-hosted (OFL, from Fontsource) so a build
@@ -87,6 +88,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        {/* The quick view on every page (owner, 2026-12-16: "everything should be a quickview open"): any link to a product
+            page, a search result included, opens it, not only the cards that used to mount it. */}
+        <QuickViewHost />
         {/* Ad cards in the gutters from 1600px (owner, 2026-12-06): fixed, so they never move the page. */}
         <AdRouteGate><SideRails /></AdRouteGate>
         <FeedbackButton />

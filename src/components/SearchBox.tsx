@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { marketPath, type MarketCode } from "@/lib/markets";
 import { searchRank, type SearchRow } from "@/lib/search";
+import { openQuickView } from "./QuickView";
 
 // variant "hero": the home hero's big box (styling only; same search).
 export default function SearchBox({ market, variant = "header", placeholder = "Search a model, brand or lens (a7 IV, 24-70)" }: { market: MarketCode; variant?: "header" | "hero"; placeholder?: string }) {
@@ -38,7 +39,12 @@ export default function SearchBox({ market, variant = "header", placeholder = "S
   const go = (r: SearchRow) => {
     setOpen(false);
     setQ("");
-    router.push(marketPath(market, `/${r.k === "c" ? "cameras" : "lenses"}/${r.s}`));
+    // A result opens its quick view like every other product link (owner, 2026-12-16: "everything should be a quickview
+    // open"); on that product's own page there is nothing to open.
+    const path = marketPath(market, `/${r.k === "c" ? "cameras" : "lenses"}/${r.s}`);
+    if (window.location.pathname.replace(/\/$/, "") === path) return;
+    (document.activeElement as HTMLElement | null)?.blur?.();
+    openQuickView({ slug: r.s, market, name: r.n, href: path });
   };
 
   return (

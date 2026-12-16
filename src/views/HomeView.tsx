@@ -228,13 +228,15 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
         <h1 id="hero-title" className="mx-auto mt-5 max-w-3xl text-[2.35rem] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-6xl">
           Camera &amp; lens prices, compared. <span className="text-gradient">Best deals first.</span>
         </h1>
-        <div className="mx-auto mt-4 flex max-w-xl justify-center text-[15px] sm:text-base">
+        {/* On a phone the note and the market chips pushed every product below the first screen (2026-12-16, "clunky"); the
+            header's market switcher stays, and the note shows from sm up. */}
+        <div className="mx-auto mt-4 hidden max-w-xl justify-center text-[15px] sm:flex sm:text-base">
           <MakersNote board={board} place={PLACE[m]} />
         </div>
         <p className="mt-3 text-xs text-subtle">
           {all.length.toLocaleString("en-US")} cameras &amp; lenses · {storeCount} stores in {PLACE[m]} · prices in {cur}
         </p>
-        <div className="mt-5">
+        <div className="mt-5 hidden sm:block">
           <MarketChips current={m} />
         </div>
         <div className="mx-auto mt-5 max-w-2xl text-left">
@@ -243,7 +245,7 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
         <p className="mt-3 text-sm text-muted">
           Not sure what to get? <Link href={marketPath(m, "/finder")} prefetch={false} className="font-semibold">Let us help you choose</Link>
         </p>
-        <ul className="mt-8 flex flex-wrap justify-center gap-2.5 text-left sm:gap-3">
+        <ul className="mt-6 flex flex-wrap justify-center gap-2.5 text-left sm:mt-8 sm:gap-3">
           {departments.map((d) => (
             <li key={d.path} className="w-[calc(50%-0.3125rem)] sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(16.666%-0.625rem)]">
               <Link href={marketPath(m, d.path)} prefetch={false} className="card group flex h-full flex-col overflow-hidden p-2 text-fg no-underline transition hover:-translate-y-0.5 hover:no-underline sm:p-2.5">
