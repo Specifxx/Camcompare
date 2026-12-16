@@ -106,7 +106,7 @@ function Row({ slug, m, vote, right, ebay }: { slug: string; m: MarketCode; vote
       <Link href={marketPath(m, `/${p.kind === "camera" ? "cameras" : "lenses"}/${slug}`)} prefetch={false} {...quickViewAttrs(slug, m, displayName(p.item, m))} className="card flex min-w-0 flex-1 items-center gap-3 p-3 text-fg no-underline hover:no-underline">
         <ProductThumb slug={slug} alt={displayName(p.item, m)} className="w-20 shrink-0" />
         <span className="min-w-0 flex-1 text-sm font-semibold">{displayName(p.item, m)}</span>
-        <span className="shrink-0 text-right text-sm">{right}</span>
+        <span className="max-w-[46%] shrink-0 text-right text-sm">{right}</span>
       </Link>
       </div>
       {link && (

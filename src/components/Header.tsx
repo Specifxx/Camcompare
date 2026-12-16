@@ -52,8 +52,25 @@ function Dropdown({ item, groups, m, pathname, align = "left", cols }: { item: P
   const own = item.path ? href(m, { label: item.label, path: item.path, market: true }) : "";
   const on = (own !== "" && isOnPath(pathname, own)) || groups.some(({ links }) => links.some((l) => isOnPath(pathname, href(m, l)) && !l.path.includes("?")));
   const panelId = `nav-${item.key}`;
+  const panel = useRef<HTMLDivElement>(null);
+  // Keep the panel inside the window: measured when it shows (hover, focus or the chevron), shifted sideways if it would
+  // run off either edge.
+  const fit = () =>
+    requestAnimationFrame(() => {
+      const el = panel.current;
+      if (!el) return;
+      el.style.translate = "";
+      const r = el.getBoundingClientRect();
+      if (!r.width) return;
+      const vw = document.documentElement.clientWidth;
+      const shift = r.right > vw - 12 ? vw - 12 - r.right : r.left < 12 ? 12 - r.left : 0;
+      if (shift) el.style.translate = `${Math.round(shift)}px 0`;
+    });
+  useEffect(() => {
+    if (open) fit();
+  }, [open]);
   return (
-    <div ref={ref} className="group relative" onMouseLeave={() => setOpen(false)}>
+    <div ref={ref} className="group relative" onMouseEnter={fit} onFocus={fit} onMouseLeave={() => setOpen(false)}>
       <div className={`flex items-center rounded-lg ${on || open ? "bg-accent-soft text-accent" : "text-muted hover:bg-raised hover:text-fg"}`}>
         {item.path ? (
           <>
@@ -71,8 +88,8 @@ function Dropdown({ item, groups, m, pathname, align = "left", cols }: { item: P
           </button>
         )}
       </div>
-      <div id={panelId} className={`absolute top-full z-40 pt-2 ${align === "right" ? "right-0" : "left-0"} ${open ? "block" : "hidden"} group-hover:block group-focus-within:block`}>
-        <div className={`grid gap-x-8 gap-y-5 rounded-xl border border-line bg-surface p-5 text-sm shadow-lift ${cols}`}>
+      <div id={panelId} ref={panel} className={`absolute top-full z-40 pt-2 ${align === "right" ? "right-0" : "left-0"} ${open ? "block" : "hidden"} group-hover:block group-focus-within:block`}>
+        <div className={`grid max-w-[calc(100vw-1.5rem)] gap-x-8 gap-y-5 overflow-x-auto rounded-xl border border-line bg-surface p-5 text-sm shadow-lift ${cols}`}>
           {groups.map(({ group, links }, i) => (
             <div key={`${group.title}-${i}`} className="min-w-0">
               {group.title && <p className="eyebrow mb-2 text-subtle">{group.title}</p>}
@@ -162,7 +179,9 @@ export default function Header({ nav, sale = null }: { nav: NavData; sale?: { pa
   const direct = nav.direct;
   const resolved = (item: NavItem) => item.groups.map((group) => ({ group, links: groupLinks(group, m, nav.uses, nav.hubs) })).filter((x) => x.links.length);
   const moreGroups = nav.more.map((group) => ({ group, links: group.links }));
-  const cols = (n: number) => (n >= 4 ? "w-[46rem] grid-cols-4" : n === 3 ? "w-[34rem] grid-cols-3" : n === 2 ? "w-[22rem] grid-cols-2" : "w-[14rem] grid-cols-1");
+  // Each column is as wide as its longest line (the Systems hints, "39 bodies · 209 lenses", overlapped the next column
+  // in fixed 11rem columns, 2026-12-16); the panel is kept inside the window by Dropdown's `fit`.
+  const cols = (n: number) => (n >= 4 ? "grid-cols-[repeat(4,max-content)]" : n === 3 ? "grid-cols-[repeat(3,max-content)]" : n === 2 ? "grid-cols-[repeat(2,max-content)]" : "grid-cols-[max-content]");
   const strip: NavLink[] = [...(sale ? [{ label: sale.name, path: sale.path, market: true }] : []), ...nav.menus.map((i) => ({ label: i.label, path: i.path, market: true })), ...direct];
   return (
     <header className="cc-header glass sticky top-0 z-30">

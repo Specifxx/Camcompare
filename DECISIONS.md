@@ -2785,3 +2785,17 @@ named no product at all.
 - The `cc-` prefix is unchanged, so TCGEmpire's earnings grouping (`tagGroup`) still counts it as CamCompare.
 - A phone tap that opens the eBay app still drops the customid (EPN; see the 2026-11-13 note in the project's memory): those
   sales stay untagged whatever the id says. eBay pays them all the same.
+
+## 2026-12-16: Quick view on every page, and a glitch pass (owner: "everything should be a quickview open")
+
+Bill sent a desktop screenshot: the Systems dropdown drew its two columns on top of each other and over the hero.
+- Nav dropdown columns are `max-content` wide (they were fixed 11rem columns; "39 bodies · 209 lenses" spilled into the
+  next one), capped at the window, and `fit` shifts a panel sideways if it would run off either edge. Checked at 1024,
+  1280, 1440 and 1865px: no overlap, every panel inside the window.
+- `QuickViewHost` is mounted in the root layout, so any link to a product page opens the quick view on every page (brand,
+  mount, compare, guide and product pages had no card to mount it, so their links navigated), and a header search result
+  opens it too. Modified clicks and new tabs still follow the link; the URL (`?view=`) and Back behave as before.
+- The cart drawer passed `inert={true}`, which React 18 reports as an error on every page; it now passes the string.
+- A deal row's price column is capped at 46% so long "under the next store" lines wrap instead of widening the phone page.
+- The phone home hides the long makers' note and the market chips (the header switcher stays) so the departments reach the
+  first screen; both still show from `sm` up. `tests/quickview-everywhere.test.ts` pins all of it.
