@@ -10,7 +10,8 @@ import { ebayCampaign } from "../affiliate";
 import { readViral } from "../curated";
 import { launchIn, matchListing, plausiblePrice, type Matchable } from "../matching";
 import { MARKETS, refRate, type Currency } from "../markets";
-import type { Offer } from "../offers";
+import { OFFER_MAX_AGE_H, type Offer } from "../offers";
+import { refreshExpiring } from "../refresh-expiring";
 import { RETAILERS, type Condition } from "../retailers";
 import { searchPhrase, sleep, toMinor, type PriceSource } from "./types";
 
@@ -155,7 +156,7 @@ function viralSlugs(): Set<string> {
 
 export const ebaySource = (retailerKey: string): PriceSource => ({
   retailer: retailerKey,
-  async run({ market, retailer: r, cameras, lenses, index, now, log }) {
+  async run({ market, retailer: r, cameras, lenses, index, now, log, prev }) {
     const id = process.env.EBAY_CLIENT_ID || "";
     const secret = process.env.EBAY_CLIENT_SECRET || "";
     if (!id || !secret || !r.ebay) return { status: "skipped", note: "EBAY_CLIENT_ID / EBAY_CLIENT_SECRET not set" };
@@ -168,7 +169,8 @@ export const ebaySource = (retailerKey: string): PriceSource => ({
     // a product without a launch price: searching those would spend quota on
     // results that are all refused.
     const priceable = [...cameras.map((c) => ({ kind: "camera" as const, item: c })), ...lenses.map((l) => ({ kind: "lens" as const, item: l }))].filter(({ item }) => launchIn(item, currency));
-    const products = ebayQueue(priceable, budget, day, now, viralSlugs());
+    const scheduled = ebayQueue(priceable, budget, day, now, viralSlugs());
+    const products = refreshExpiring(scheduled, priceable, prev.offers, r.key, now, OFFER_MAX_AGE_H, day);
     const bearer = await token(id, secret);
     const offers: Offer[] = [];
     const covered: string[] = [];
