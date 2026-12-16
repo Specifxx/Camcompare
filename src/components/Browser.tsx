@@ -119,6 +119,7 @@ export default function Browser(props: Props) {
   const [flags, setFlags] = useState<Record<string, boolean>>({});
   const [sort, setSort] = useState<SortKey>("newest");
   const [picked, setPicked] = useState<string[]>([]);
+  const [expanded, setExpanded] = useState<Record<number, boolean>>({});
   const [filtersOpen, setFiltersOpen] = useState(false);
   const flag = (k: string) => Boolean(flags[k]);
   const setFlag = (k: string) => (v: boolean) => setFlags((f) => ({ ...f, [k]: v }));
@@ -337,16 +338,20 @@ export default function Browser(props: Props) {
             </div>
           ))}
         </div>
-        {/* Keep the photo grid bounded. The remaining results still have a real
-            product link and a comparison checkbox in the chosen sort order. */}
+        {/* CatalogIndex already links the full catalogue in the server HTML.
+            Mount extra comparison controls only for ranges the shopper opens. */}
         {Array.from({ length: Math.ceil(Math.max(0, shown.length - 240) / 48) }, (_, index) => {
           const start = 240 + index * 48;
           const batch = shown.slice(start, start + 48);
           return (
-            <details key={start} className="mt-3 rounded-xl border border-line px-3 text-sm">
+            <details key={start} className="mt-3 rounded-xl border border-line px-3 text-sm"
+              onToggle={event => {
+                const open = event.currentTarget.open;
+                setExpanded(previous => ({ ...previous, [start]: open }));
+              }}>
               <summary className="cursor-pointer py-3 font-semibold">Results {start + 1}–{start + batch.length}</summary>
               <ul className="divide-y divide-line">
-                {batch.map(p => {
+                {expanded[start] && batch.map(p => {
                   const amount = p.lowestNew ?? p.lowestUsed ?? p.kitFrom;
                   return (
                     <li key={p.slug} className="flex items-center gap-2">
