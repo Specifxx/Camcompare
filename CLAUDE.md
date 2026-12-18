@@ -191,6 +191,15 @@ the same placement rules. The EPN campaign (5339155912) is hard-coded in
 `src/lib/affiliate.ts`; every eBay link goes through `src/lib/ebay-links.ts`
 and is covered by the eBay section of `/disclosure`.
 
+## Guide and blog thumbnails: a real product photo, always (owner, 2026-12-18)
+
+"Make sure all the guides we output have an image thumbnail of an actual product or card or item ... a requirement for any guide
+or blog we write in the future." A guide's card (`GuideThumb`) and link preview (`guides/[slug]/opengraph-image.tsx`) draw the
+licensed photos of the products it names (`postSlugs`: its `hero:` first). Give every new guide a `hero:` whose product has a
+licensed photo (`public/products/<slug>.webp` with a credit; fetch one with the manual `thumbs-fetch.yml` workflow, comma-separated
+slugs, which pushes to a `ccr-thumbs-*` branch for review by eye). Never a drawn text-only cover, a generic illustration or AI art.
+`tests/guide-photos.test.ts` fails a guide without one.
+
 ## URL freeze, and no surprise navigation (owner, 2026-11-17; Grok growth report, items 5 and 9)
 
 - **Public URLs are frozen.** No mass path change (renaming a path pattern, moving a folder of pages, a new slug scheme) ships
