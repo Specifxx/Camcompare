@@ -183,7 +183,7 @@ export default function CameraView({ slug, market: m }: { slug: string; market: 
                 <OfficialLink p={c} />
               </p>
             </div>
-            <PriceBox offers={offers} history={history} launch={launchPrice(c, m)} market={m} pack={c.mount ? "body" : "fixed"} page={page} extra={c.mount ? " (body)" : ""} />
+            <PriceBox offers={offers} history={history} launch={launchPrice(c, m)} market={m} pack={c.mount ? "body" : "fixed"} page={page} extra={c.mount ? " (body)" : ""} name={name} />
             <CompareWith self={self} rivals={rivals} market={m} />
             <div className="flex flex-wrap gap-2">
               <PriceAlert slug={c.slug} kind="camera" market={m} newPrice={h.new?.price ?? null} usedPrice={h.used?.price ?? null} />
