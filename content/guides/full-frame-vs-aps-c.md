@@ -2,6 +2,7 @@
 title: Full frame vs APS-C: what you actually gain
 description: Full frame vs APS-C compared on light, depth of field, lens size and cost, telephoto reach, used prices and which mounts each camera brand offers.
 updated: 2026-10-17
+hero: sony-a7c-ii
 ---
 
 Full frame is often presented as the upgrade every serious photographer should make, and APS-C as the budget compromise. The reality is more balanced: a full-frame sensor gives you real advantages in light and background blur, while APS-C gives you reach and smaller, often cheaper lenses. This guide sets out what changes between the two, with real examples, so you can decide which matters for what you shoot.

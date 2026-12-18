@@ -2,6 +2,7 @@
 title: Grey market cameras and lenses explained
 description: What a grey import is, why it costs less, what happens to the warranty, how to spot one, and how the US, UK, EU, Australia and Singapore differ.
 updated: 2026-10-17
+hero: canon-eos-r6-mark-iii
 ---
 
 A grey-market camera is a genuine product sold outside the maker's official channel for your country. It is usually cheaper, and it is usually the same camera. The difference is what happens when something goes wrong, and that depends on the brand, the seller and where you live.

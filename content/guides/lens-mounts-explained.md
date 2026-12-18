@@ -2,6 +2,7 @@
 title: Lens mounts explained
 description: What a lens mount is, how today's mirrorless and older DSLR mounts differ, what adapting lenses can and cannot do, and why the mount matters most.
 updated: 2026-10-17
+hero: nikon-z5-ii
 ---
 
 The lens mount is where the lens locks onto the camera. It decides which lenses fit, which adapters work and which second-hand lenses you can use. You will probably replace the body within a few years, but the mount shapes what you can buy for much longer.

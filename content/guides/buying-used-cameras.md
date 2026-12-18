@@ -2,6 +2,7 @@
 title: How to buy a used camera or lens safely
 description: Dealers or marketplaces, what to check on a used body or lens, and your rights in the US, UK, EU, Australia and Singapore.
 updated: 2026-10-17
+hero: nikon-d750
 ---
 
 A used camera or lens can cost far less than a new one and take exactly the same pictures. It can also arrive with a tired shutter, a hazy lens or no easy way to get your money back. This guide covers where to buy, what to check, and how returns, warranties and payment protection work in the US, UK, EU, Australia and Singapore.

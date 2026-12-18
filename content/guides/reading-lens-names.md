@@ -2,6 +2,7 @@
 title: How to read a lens name
 description: What the numbers and letters in a lens name mean: focal length, aperture, sensor coverage, stabilisation, focus motors and series marks.
 updated: 2026-10-17
+hero: fujifilm-x-t5
 ---
 
 A lens name such as "FE 24-70mm F2.8 GM II" or "17-70mm F/2.8 Di III-A VC RXD" packs most of what you need to know into a line of numbers and codes. Once you can read it, you can tell whether a lens fits your sensor, how much light it gathers and roughly where it sits in a maker's range.

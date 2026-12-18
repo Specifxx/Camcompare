@@ -2,6 +2,7 @@
 title: Camera sensor sizes explained
 description: Medium format to 1-inch and smaller, with typical dimensions, what sensor size changes and what it does not, and how to choose a format.
 updated: 2026-10-17
+hero: fujifilm-x100vi
 ---
 
 Sensor size shapes a camera system more than most specs: it affects how big the lenses are, how easily you can blur a background and how clean your pictures look in dim light. It does not decide everything, though, and a bigger sensor is not automatically the right choice.
