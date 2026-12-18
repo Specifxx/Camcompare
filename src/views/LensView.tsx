@@ -142,7 +142,7 @@ export default function LensView({ slug, market: m }: { slug: string; market: Ma
             <div className="max-md:order-last">
               <KeySpecs l={l} />
             </div>
-            <PriceBox offers={offers} history={history} launch={launchPrice(l, m)} market={m} pack="lens" page={page} />
+            <PriceBox offers={offers} history={history} launch={launchPrice(l, m)} market={m} pack="lens" page={page} name={name} />
             <CompareWith self={self} rivals={rivals} market={m} />
             <div className="flex flex-wrap gap-2">
               <PriceAlert slug={l.slug} kind="lens" market={m} newPrice={h.new?.price ?? null} usedPrice={h.used?.price ?? null} />
