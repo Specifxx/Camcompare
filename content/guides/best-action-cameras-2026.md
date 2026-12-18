@@ -4,7 +4,7 @@ description: DJI Osmo Action 6, GoPro Hero 13 Black, GoPro Mission 1 Pro and Ins
 date: 2026-10-30
 updated: 2026-10-30
 kind: blog
-hero: dji-osmo-action-6
+hero: dji-osmo-action-5-pro
 ---
 
 An action camera is the one you can drop, dunk and strap to a helmet. In 2026 the big three (DJI, GoPro and Insta360) are closer than ever, and the differences are in sensor size, waterproofing and whether you want a 360 camera instead. Here is how they compare, with today's prices.
