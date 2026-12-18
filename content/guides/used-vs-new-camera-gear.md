@@ -2,6 +2,7 @@
 title: Used or new camera gear? When each one saves you more
 description: When a used camera or lens saves the most and when new is worth it, with depreciation, successor launches, warranties, promotions and refurbished.
 updated: 2026-10-17
+hero: nikon-z5
 ---
 
 Buying used is often the cheapest way into a camera system, but it is not always the best deal. Sometimes a maker's promotion, a warranty or a fresh battery makes new the better buy for little extra. This guide explains how camera and lens prices tend to behave, so you can tell which situation you are in before you pay.

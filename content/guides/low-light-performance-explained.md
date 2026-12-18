@@ -2,6 +2,7 @@
 title: How to judge a camera's low-light performance
 description: Why a camera's ISO range says little about low light, and what does matter: sensor size, read noise, dynamic range, stabilisation and fast lenses.
 updated: 2026-10-17
+hero: sony-a7-v
 ---
 
 Almost every camera spec sheet quotes a huge maximum ISO, and almost none of those numbers tells you how clean a photo taken in a dim room will look. Low-light performance comes from how much light reaches the sensor and how little noise the camera adds while reading it. This guide explains what to look at instead, and how to use the free measurements and test images that let you compare cameras fairly.

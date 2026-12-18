@@ -2,6 +2,7 @@
 title: The first lens to buy after your kit lens
 description: Why a fast prime such as a 50mm f/1.8 is the usual first upgrade, which focal length suits what you shoot, crop-sensor equivalents and buying used.
 updated: 2026-10-17
+hero: nikon-z50-ii
 ---
 
 The zoom that comes with most cameras is a sensible starting point, but it is built to be small and cheap, not bright. For many photographers, the single biggest step up in image quality comes from adding one inexpensive fast prime lens rather than a new body. This guide explains why, which focal length to pick for what you shoot, and how to buy one well.

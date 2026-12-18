@@ -2,6 +2,7 @@
 title: When camera and lens prices drop
 description: How maker promotions, successor launches, sale seasons and used stock move camera and lens prices, and how to read our price history.
 updated: 2026-10-17
+hero: canon-eos-r50
 ---
 
 Camera and lens prices often move in steps rather than drifting down smoothly: when a maker runs a promotion, when a newer model arrives, or when a sale season starts. Knowing those patterns, and checking a product's price history before you buy, helps you avoid paying more than you need to.
