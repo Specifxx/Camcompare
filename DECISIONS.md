@@ -2809,3 +2809,10 @@ by the programmes each site has (here eBay; never Amazon in a pop-up). The share
 AdRouteGate. Tiles are built per market at build (`lib/takeover-tiles.ts`, static `/takeover-tiles/<market>`, like the deals card):
 the most-listed products with our photo, the import's own new eBay listing (its price) else a tagged search; customid
 `cc-takeover-ebay_<market>-<slug>`. Singapore has no eBay programme, so no pop-up there. Off: `SITE_TAKEOVER_ON = false`.
+
+## 2026-12-18: Ad placement impressions (boxes and cases programme, W1)
+
+No placement here sent an impression, so no click rate per placement could be worked out. `lib/ad-seen.ts` (the same file in every
+repo of the programme) watches every element with `data-ad` or `data-place` and sends ONE `ad_seen` {k: placement, w: 5} per page
+view when it is half in view, from 1 page view in 5 (Vercel bills per event; a reader multiplies by w). `AdSeenTracker` in the
+layout starts it on each page view. Hidden placements never count. Rift Compare's placement table reads it beside buy_click.
