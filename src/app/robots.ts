@@ -14,9 +14,10 @@ import { abs } from "@/lib/site";
 // AhrefsBot and SemrushBot stay allowed.
 const QUERY_ALLOWS = ["/_next/", "/*opengraph-image", "/*twitter-image", "/icon", "/apple-icon", "/*utm_source=share"];
 
+// Meta's AI crawler (meta-externalagent) is no longer blocked (owner's card, 2026-12-18, AEO review): it follows the "*" rules,
+// and the Vercel firewall still denies it /api/ and image optimisation. Meta AI cites sites it can read.
 const BLOCKED_BOTS = [
-  "Bytespider", "meta-externalagent", "Meta-ExternalAgent",
-  "MJ12bot", "DotBot", "PetalBot", "DataForSeoBot", "BLEXBot", "Barkrowler", "serpstatbot", "SeekportBot", "ImagesiftBot", "Timpibot",
+  "Bytespider", "MJ12bot", "DotBot", "PetalBot", "DataForSeoBot", "BLEXBot", "Barkrowler", "serpstatbot", "SeekportBot", "ImagesiftBot", "Timpibot",
 ];
 
 export default function robots(): MetadataRoute.Robots {
