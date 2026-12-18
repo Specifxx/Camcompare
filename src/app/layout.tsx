@@ -29,6 +29,7 @@ import { BOTTOM_NAV } from "@/lib/bottom-nav";
 import { AdRouteGate } from "@/components/AdRouteGate";
 import { SideRails } from "@/components/SideRails";
 import QuickViewHost from "@/components/QuickView";
+import { AdSeenTracker } from "@/components/AdSeenTracker";
 
 // Inter for text, Bricolage Grotesque for headings and big figures (the same
 // pair as Compare Empire), both self-hosted (OFL, from Fontsource) so a build
@@ -105,6 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AdRouteGate><PhoneDock /></AdRouteGate>
         <Reveal />
         <Analytics />
+        <AdSeenTracker />
         <ShareArrival />
         {ADSENSE && <Script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}`} crossOrigin="anonymous" strategy="lazyOnload" />}
         {/* The phone bottom nav (components/BottomNav.tsx, lib/bottom-nav.ts): browser only, phones only, BOTTOM_NAV is its switch. */}
