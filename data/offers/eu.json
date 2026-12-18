@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T22:07:02.831Z",
+ "generatedAt": "2026-12-18T05:25:26.768Z",
  "market": "eu",
  "currency": "EUR",
  "sources": {
@@ -7,55 +7,55 @@
    "status": "skipped",
    "offers": 0,
    "note": "Creators API EU credentials or www.amazon.de Associates tag not set",
-   "at": "2026-12-17T22:07:02.831Z"
+   "at": "2026-12-18T05:25:26.768Z"
   },
   "calumet-de": {
    "status": "skipped",
    "offers": 0,
    "note": "FEED_URL_CALUMET_DE not set",
-   "at": "2026-12-17T22:07:02.831Z"
+   "at": "2026-12-18T05:25:26.768Z"
   },
   "foto-erhardt": {
    "status": "skipped",
    "offers": 0,
    "note": "FEED_URL_FOTO_ERHARDT not set",
-   "at": "2026-12-17T22:07:02.831Z"
+   "at": "2026-12-18T05:25:26.768Z"
   },
   "cyberport": {
    "status": "skipped",
    "offers": 0,
    "note": "FEED_URL_CYBERPORT not set",
-   "at": "2026-12-17T22:07:02.831Z"
+   "at": "2026-12-18T05:25:26.768Z"
   },
   "mediamarkt-de": {
    "status": "skipped",
    "offers": 0,
    "note": "FEED_URL_MEDIAMARKT_DE not set",
-   "at": "2026-12-17T22:07:02.831Z"
+   "at": "2026-12-18T05:25:26.768Z"
   },
   "coolblue": {
    "status": "skipped",
    "offers": 0,
    "note": "FEED_URL_COOLBLUE not set",
-   "at": "2026-12-17T22:07:02.831Z"
+   "at": "2026-12-18T05:25:26.768Z"
   },
   "mpb-eu": {
    "status": "skipped",
    "offers": 0,
    "note": "FEED_URL_MPB_EU not set",
-   "at": "2026-12-17T22:07:02.831Z"
+   "at": "2026-12-18T05:25:26.768Z"
   },
   "ebay-de": {
    "status": "ok",
-   "offers": 159,
+   "offers": 163,
    "note": "55/1036 products searched",
-   "at": "2026-12-17T22:07:02.831Z"
+   "at": "2026-12-18T05:25:26.768Z"
   },
   "kamera-express": {
    "status": "skipped",
    "offers": 0,
    "note": "bot wall: products.json answers one page, then 403 (2026-11-05); never worked around",
-   "at": "2026-12-17T22:07:02.831Z"
+   "at": "2026-12-18T05:25:26.768Z"
   }
  },
  "offers": [
@@ -472,16 +472,32 @@
    "kind": "lens",
    "retailer": "ebay-de",
    "condition": "used",
+   "price": 19999,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/800994008121?_skw=canon+EF+24-105mm+f%2F3.5-5.6+IS+STM&hash=itemba7ef69c39%3Ag%3APf0AAeSw4yBrEEKB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Canon EF 24-105 mm IS STM Objektiv",
+   "seller": "*tigicams*",
+   "inStock": true,
+   "kit": false,
+   "mount": "canon-ef",
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|800994008121|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "canon-ef-24-105mm-f3-5-5-6-is-stm",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
    "price": 20619,
    "currency": "EUR",
    "url": "https://www.ebay.de/itm/117121452290?_skw=canon+EF+24-105mm+f%2F3.5-5.6+IS+STM&hash=item1b44fb8902%3Ag%3A6qcAAeSwQKxpzkT0&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Canon EF 24-105 mm F/3.5-5.6 IS STM Objektiv",
    "seller": "blonder-engel13",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "canon-ef",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|117121452290|0",
    "detail": "Price includes postage"
   },
@@ -490,36 +506,17 @@
    "kind": "lens",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 22519,
+   "price": 20999,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/257801425005?_skw=canon+EF+24-105mm+f%2F3.5-5.6+IS+STM&hash=item3c0629906d%3Ag%3ASwQAAeSwmIVq0kmg&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "*Neuwertig* Canon EF 24-105mm f/3.5-5.6 IS STM Zoomobjektiv wie Neu Topp ",
-   "seller": "xxxyildoxxx",
-   "inStock": false,
-   "stale": true,
+   "url": "https://www.ebay.de/itm/801023264539?_skw=canon+EF+24-105mm+f%2F3.5-5.6+IS+STM&hash=itemba80b5071b%3Ag%3ATAEAAeSwnkJrGWRm&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Canon EF 24-105 mm IS STM Objektiv",
+   "seller": "*tigicams*",
+   "inStock": true,
    "kit": false,
    "mount": "canon-ef",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|257801425005|0",
-   "detail": "Price includes postage"
-  },
-  {
-   "product": "canon-ef-24-105mm-f3-5-5-6-is-stm",
-   "kind": "lens",
-   "retailer": "ebay-de",
-   "condition": "used",
-   "price": 23749,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/227563613751?_skw=canon+EF+24-105mm+f%2F3.5-5.6+IS+STM&hash=item34fbd92e37%3Ag%3AtR0AAeSwbnlqzKvJ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Canon EF 24-105 mm F/3.5-5.6 IS STM Objektiv",
-   "seller": "thefly77",
-   "inStock": false,
-   "stale": true,
-   "kit": false,
-   "mount": "canon-ef",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|227563613751|0",
-   "detail": "Price includes postage"
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|801023264539|0",
+   "detail": "Free postage"
   },
   {
    "product": "canon-ef-24-105mm-f3-5-5-6-is-stm",
@@ -531,11 +528,10 @@
    "url": "https://www.ebay.de/itm/800570253842?_skw=canon+EF+24-105mm+f%2F3.5-5.6+IS+STM&hash=itemba65b4a212%3Ag%3AkjoAAeSwqStq-smR&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Canon EF 24-105 mm IS STM Objektiv",
    "seller": "*tigicams*",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "canon-ef",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|800570253842|0",
    "detail": "Free postage"
   },
@@ -549,11 +545,10 @@
    "url": "https://www.ebay.de/itm/396969043776?_skw=canon+EF+24-105mm+f%2F3.5-5.6+IS+STM&hash=item5c6d32e740%3Ag%3A1hQAAeSwQGtquVue&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "📷💥Canon EF 24-105 mm F/3.5-5.6 IS STM Objektiv💥📷",
    "seller": "oke-objektive-kameras-equipment",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "canon-ef",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|396969043776|0",
    "detail": "Free postage"
   },
@@ -1034,7 +1029,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-ef",
-   "seenAt": "2026-12-17T17:56:24.077Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|860094108796|0",
    "detail": "Price includes postage"
   },
@@ -1051,7 +1046,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-ef",
-   "seenAt": "2026-12-17T17:56:24.077Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|267870168276|0",
    "detail": "Free postage"
   },
@@ -1068,7 +1063,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-ef",
-   "seenAt": "2026-12-17T17:56:24.077Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|267870181620|0",
    "detail": "Free postage"
   },
@@ -1275,16 +1270,32 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 27315,
+   "price": 25500,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/227637227955?_skw=canon+EOS+7D+Mark+II&hash=item35003c71b3%3Ag%3AeAMAAeSw78xrC07r&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Canon EOS 7D Mark II DSLR-Kamera Body Schwarz 20,2 MP 3\" DS126461",
+   "seller": "sepra3007",
+   "inStock": true,
+   "kit": false,
+   "mount": "canon-ef",
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|227637227955|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "canon-eos-7d-mark-ii",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 30295,
    "currency": "EUR",
    "url": "https://www.ebay.de/itm/860094388415?_skw=canon+EOS+7D+Mark+II&hash=itemc8419ed8bf%3Ag%3AkSkAAeSwwDFq7Jmq&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Canon EOS 7D Mark II ca. 147.000 Ausl. Kamera",
    "seller": "calumet-photo-video",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "canon-ef",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|860094388415|0",
    "detail": "Price includes postage"
   },
@@ -1293,36 +1304,17 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 28499,
+   "price": 30900,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/198835193094?_skw=canon+EOS+7D+Mark+II&hash=item2e4b804506%3Ag%3ALwUAAeSw5BJrDWj8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Canon EOS 7D Mark II DSLR-Kamera",
-   "seller": "eliotel",
-   "inStock": false,
-   "stale": true,
+   "url": "https://www.ebay.de/itm/257759400186?_skw=canon+EOS+7D+Mark+II&hash=item3c03a850fa%3Ag%3AZdcAAeSwUydqsu0v&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Canon EOS 7D Mark II + Gut (293697)",
+   "seller": "fotopro24",
+   "inStock": true,
    "kit": false,
    "mount": "canon-ef",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|198835193094|0",
-   "detail": "Price includes postage"
-  },
-  {
-   "product": "canon-eos-7d-mark-ii",
-   "kind": "camera",
-   "retailer": "ebay-de",
-   "condition": "used",
-   "price": 30769,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/137975358998?_skw=canon+EOS+7D+Mark+II&hash=item201ff8e616%3Ag%3ALOoAAeSwfgxq6DjX&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Canon EOS 7D Mark II DSLR Body 20,2MP 3\" WLAN (W-E1) OVP",
-   "seller": "alastair09",
-   "inStock": false,
-   "stale": true,
-   "kit": false,
-   "mount": "canon-ef",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|137975358998|0",
-   "detail": "Price includes postage"
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|257759400186|0",
+   "detail": "Free postage"
   },
   {
    "product": "canon-eos-7d-mark-ii",
@@ -1334,11 +1326,10 @@
    "url": "https://www.ebay.de/itm/188584335919?_skw=canon+EOS+7D+Mark+II&hash=item2be8809a2f%3Ag%3Ay3YAAeSwz2tqRNAo&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Canon EOS 7D Mark II Body, sehr guter Zustand",
    "seller": "maxena-shop",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "canon-ef",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|188584335919|0",
    "detail": "Free postage"
   },
@@ -2872,7 +2863,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-rf",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|860196330011|0",
    "detail": "Price includes postage"
   },
@@ -2889,7 +2880,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-rf",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|880211937821|0",
    "detail": "Free postage"
   },
@@ -2903,13 +2894,12 @@
    "url": "https://www.ebay.de/itm/398330703252?_skw=canon+PowerShot+G1+X+Mark+III&hash=item5cbe5c2d94%3Ag%3AYPwAAeSwsFZqajEb&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Canon PowerShot G1 X Mark III APS-C Kamera im sehr guten Zustand OVP G1X",
    "seller": "tschintuu",
-   "inStock": false,
+   "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-14T19:18:26.145Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|398330703252|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "canon-powershot-g1-x-mark-iii",
@@ -2921,13 +2911,12 @@
    "url": "https://www.ebay.de/itm/880078059519?_skw=canon+PowerShot+G1+X+Mark+III&hash=itemcce8bd77ff%3Ag%3A0bUAAeSw7Yxq6Yl6&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Sehr gut! - Canon PowerShot G1 X Mark III APS-C Kamera OVP G1X M3 3 - Händler",
    "seller": "shop-steinert",
-   "inStock": false,
+   "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-14T19:18:26.145Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|880078059519|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "canon-powershot-g7-x-mark-iii",
@@ -2942,7 +2931,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|860223684665|0",
    "detail": "Free postage"
   },
@@ -2959,7 +2948,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|920251140460|0",
    "detail": "Price includes postage"
   },
@@ -2976,7 +2965,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|366866451759|0",
    "detail": "Price includes postage"
   },
@@ -2985,17 +2974,17 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 94519,
+   "price": 94900,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/398450945771?_skw=canon+PowerShot+G7+X+Mark+III&hash=item5cc586eeeb%3Ag%3AzW4AAeSwIjFqvnTX&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Canon PowerShot G7 X Mark III 20.1MP Kompaktkamera neuwertig Händler",
-   "seller": "kamerashop-21",
+   "url": "https://www.ebay.de/itm/880064293282?_skw=canon+PowerShot+G7+X+Mark+III&hash=itemcce7eb69a2%3Ag%3AGjAAAeSwR7pqmVF7&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "TOP Zustand! - Canon PowerShot G7 X Mark III G7X M3 3 Schwarz + XXL Zubehörpaket",
+   "seller": "shop-steinert",
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
-   "sourceId": "v1|398450945771|0",
-   "detail": "Price includes postage"
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|880064293282|0",
+   "detail": "Free postage"
   },
   {
    "product": "canon-powershot-g7-x-mark-iii",
@@ -3010,7 +2999,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|198870479977|0",
    "detail": "Price includes postage"
   },
@@ -3027,7 +3016,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|336875773584|0",
    "detail": "Price includes postage"
   },
@@ -3044,7 +3033,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|198746627003|0",
    "detail": "Free postage"
   },
@@ -3061,7 +3050,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|397674239452|0",
    "detail": "Price includes postage"
   },
@@ -3738,7 +3727,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-rf",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|880116217281|0",
    "detail": "Free postage"
   },
@@ -5009,7 +4998,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|920252972162|0",
    "detail": "Free postage"
   },
@@ -5026,7 +5015,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|206668266042|0",
    "detail": "Free postage"
   },
@@ -5043,7 +5032,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|377635317625|0",
    "detail": "Free postage"
   },
@@ -5060,7 +5049,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|128061407488|0",
    "detail": "Free postage"
   },
@@ -5077,7 +5066,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|318738021033|0",
    "detail": "Price includes postage"
   },
@@ -5094,7 +5083,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|257816626749|0",
    "detail": "Price includes postage"
   },
@@ -5111,7 +5100,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|880167858289|0",
    "detail": "Free postage"
   },
@@ -5128,7 +5117,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|801041979398|0",
    "detail": "Free postage"
   },
@@ -6092,12 +6081,12 @@
    "title": "TOP Zustand! - Fujifilm FUJINON GF 45mm F2.8 R WR Objektiv - 2023 Service - Händ",
    "seller": "shop-steinert",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "fujifilm-g",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|880165657994|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "fujifilm-gf-45mm-f2-8-r-wr",
@@ -6110,12 +6099,12 @@
    "title": "Fujifilm Fujinon GF45mm f/2.8 R WR Objektiv - geprüfte Händlerware",
    "seller": "bestseller97",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "fujifilm-g",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|227489716630|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "fujifilm-gf-55mm-f1-7-r-wr",
@@ -7018,7 +7007,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|257896939685|0",
    "detail": "Price includes postage"
   },
@@ -7035,7 +7024,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|800926307941|0",
    "detail": "Free postage"
   },
@@ -7052,7 +7041,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|800926343365|0",
    "detail": "Free postage"
   },
@@ -7069,7 +7058,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|227488482159|0",
    "detail": "Free postage"
   },
@@ -7086,7 +7075,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|880116211924|0",
    "detail": "Free postage"
   },
@@ -7103,7 +7092,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|358751620959|0",
    "detail": "Free postage"
   },
@@ -7120,7 +7109,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|407336876774|0",
    "detail": "Free postage"
   },
@@ -7795,7 +7784,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|237248039966|0",
    "detail": "Free postage"
   },
@@ -7812,7 +7801,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|336942236986|0",
    "detail": "Free postage"
   },
@@ -7829,7 +7818,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|227637124269|0",
    "detail": "Free postage"
   },
@@ -7846,7 +7835,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|198849114375|0",
    "detail": "Price includes postage"
   },
@@ -7863,7 +7852,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|398120320194|0",
    "detail": "Price includes postage"
   },
@@ -7880,7 +7869,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|117564531883|0",
    "detail": "Free postage"
   },
@@ -7897,7 +7886,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|900177937011|0",
    "detail": "Price includes postage"
   },
@@ -7914,7 +7903,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|137983318260|0",
    "detail": "Free postage"
   },
@@ -7931,7 +7920,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|920261747252|0",
    "detail": "Free postage"
   },
@@ -7948,7 +7937,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|128170831372|0",
    "detail": "Free postage"
   },
@@ -8070,12 +8059,12 @@
    "title": "Fujifilm Fujinon XC-15-45mm F/3,5-5,6 OIS PZ (schwarz) Objektiv Fuji",
    "seller": "khamous60",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "fujifilm-x",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|227601956630|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "fujifilm-xc-15-45mm-f3-5-5-6-ois-pz",
@@ -8088,12 +8077,12 @@
    "title": "Sehr gut!- Fujifilm Fujinon XC-15-45mm F/3,5-5,6 OIS PZ (schwarz) Objektiv Fuji",
    "seller": "shop-steinert",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "fujifilm-x",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|880052503906|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "fujifilm-xc-15-45mm-f3-5-5-6-ois-pz",
@@ -8106,12 +8095,12 @@
    "title": "Sehr gut!- Fujifilm Fujinon XC-15-45mm F/3,5-5,6 OIS PZ (schwarz) Objektiv Fuji",
    "seller": "shop-steinert",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "fujifilm-x",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|880101975421|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "fujifilm-xc-15-45mm-f3-5-5-6-ois-pz",
@@ -8124,12 +8113,12 @@
    "title": "Fujifilm Fujinon XC 15-45mm F3.5-5.6 OIS PZ Objektiv schwarz",
    "seller": "qcando",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "fujifilm-x",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|278437072263|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "fujifilm-xc-35mm-f2",
@@ -8288,7 +8277,7 @@
    "inStock": true,
    "kit": false,
    "mount": "fujifilm-x",
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|117559280059|0",
    "detail": "Free postage"
   },
@@ -8297,16 +8286,16 @@
    "kind": "lens",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 57628,
+   "price": 52595,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860094109447?_skw=fujifilm+XF+16-55mm+F2.8+R+LM+WR&hash=itemc8419a9707%3Ag%3Avy4AAeSwnfBrD-BP&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Fujifilm FUJINON XF 16-55mm F2.8 R LM WR gebraucht Zustand Gut",
-   "seller": "calumet-photo-video",
+   "url": "https://www.ebay.de/itm/960315945835?_skw=fujifilm+XF+16-55mm+F2.8+R+LM+WR&hash=itemdf974a736b%3Ag%3A7HAAAeSw%7EhtrIWhz&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Fuji Fujinon XF Nano-GI 16-55mm f2,8 R LM WR",
+   "seller": "foto.brell",
    "inStock": true,
    "kit": false,
    "mount": "fujifilm-x",
-   "seenAt": "2026-12-15T15:25:58.632Z",
-   "sourceId": "v1|860094109447|0",
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|960315945835|0",
    "detail": "Price includes postage"
   },
   {
@@ -8316,14 +8305,14 @@
    "condition": "used",
    "price": 57628,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860094109585?_skw=fujifilm+XF+16-55mm+F2.8+R+LM+WR&hash=itemc8419a9791%3Ag%3AyWEAAeSw6strD-BN&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "url": "https://www.ebay.de/itm/860094109099?_skw=fujifilm+XF+16-55mm+F2.8+R+LM+WR&hash=itemc8419a95ab%3Ag%3AticAAeSwauVrD-BR&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Fujifilm FUJINON XF 16-55mm F2.8 R LM WR gebraucht Zustand Gut",
    "seller": "calumet-photo-video",
    "inStock": true,
    "kit": false,
    "mount": "fujifilm-x",
-   "seenAt": "2026-12-15T15:25:58.632Z",
-   "sourceId": "v1|860094109585|0",
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|860094109099|0",
    "detail": "Price includes postage"
   },
   {
@@ -8339,7 +8328,7 @@
    "inStock": true,
    "kit": false,
    "mount": "fujifilm-x",
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|267838697671|0",
    "detail": "Free postage"
   },
@@ -8356,7 +8345,7 @@
    "inStock": true,
    "kit": false,
    "mount": "fujifilm-x",
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|377629903983|0",
    "detail": "Free postage"
   },
@@ -11240,7 +11229,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|880214005057|0",
    "detail": "Free postage"
   },
@@ -11257,7 +11246,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|257899334888|0",
    "detail": "Free postage"
   },
@@ -11274,7 +11263,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|287645514947|0",
    "detail": "Price includes postage"
   },
@@ -11291,7 +11280,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|168845499996|0",
    "detail": "Free postage"
   },
@@ -11308,7 +11297,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|800911468290|657712426140",
    "detail": "Free postage"
   },
@@ -11325,7 +11314,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|800245990304|657371790948",
    "detail": "Free postage"
   },
@@ -11342,7 +11331,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|800271838151|657384547462",
    "detail": "Free postage"
   },
@@ -11359,7 +11348,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|287772351426|0",
    "detail": "Price includes postage"
   },
@@ -11376,8 +11365,25 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|880178462396|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "insta360-luna-pro",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "new",
+   "price": 40466,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/168933502139?_skw=insta360+Luna+Pro&hash=item275538acbb%3Ag%3AVFYAAeSwvK9rJANO&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Insta360 Luna Pro 8K Cardan Kamera Standard Bundle Cosmic Black",
+   "seller": "avatel-gbr",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|168933502139|0",
    "detail": "Free postage"
   },
   {
@@ -11650,7 +11656,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|407385270805|0",
    "detail": "Free postage"
   },
@@ -11667,7 +11673,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|198861508091|0",
    "detail": "Free postage"
   },
@@ -13697,7 +13703,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|377626772930|0",
    "detail": "Free postage"
   },
@@ -13714,7 +13720,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|377626776635|0",
    "detail": "Free postage"
   },
@@ -13731,7 +13737,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|398451120360|0",
    "detail": "Free postage"
   },
@@ -13748,7 +13754,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|307326084865|0",
    "detail": "Free postage"
   },
@@ -13765,7 +13771,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|860094107985|0",
    "detail": "Price includes postage"
   },
@@ -15146,11 +15152,10 @@
    "url": "https://www.ebay.de/itm/257781541331?_skw=nikon+AF-S+NIKKOR+20mm+f%2F1.8G+ED&hash=item3c04fa29d3%3Ag%3AG5cAAeSw%7EOFqwlcQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Nikon AF-S Nikkor 20mm F/1.8 G ED ",
    "seller": "dusseldorferjung",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|257781541331|0",
    "detail": "Price includes postage"
   },
@@ -15164,11 +15169,10 @@
    "url": "https://www.ebay.de/itm/237165663586?_skw=nikon+AF-S+NIKKOR+20mm+f%2F1.8G+ED&hash=item37382cd562%3Ag%3A9aMAAeSwIEBq7LbV&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Nikon Nikkor AF-S 20mm f/1.8 G ED  SHP 311515",
    "seller": "shphoto-gmbh",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|237165663586|0",
    "detail": "Price includes postage"
   },
@@ -15321,52 +15325,15 @@
    "kind": "lens",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 84105,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860116022405?_skw=nikon+AF-S+NIKKOR+300mm+f%2F4E+PF+ED+VR&hash=itemc842e8f485%3Ag%3A1MEAAeSwvF5rAA8p&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Nikon AF-S NIKKOR 300mm F4E PF ED VR gebraucht Zustand Gut",
-   "seller": "calumet-photo-video",
-   "inStock": false,
-   "stale": true,
-   "kit": false,
-   "mount": "nikon-f",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|860116022405|0",
-   "detail": "Price includes postage"
-  },
-  {
-   "product": "nikon-af-s-300mm-f4e-pf-ed-vr",
-   "kind": "lens",
-   "retailer": "ebay-de",
-   "condition": "used",
-   "price": 84105,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860094302211?_skw=nikon+AF-S+NIKKOR+300mm+f%2F4E+PF+ED+VR&hash=itemc8419d8803%3Ag%3AolUAAeSwKGdrAA8z&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Nikon AF-S NIKKOR 300mm F4E PF ED VR gebraucht Zustand Gut",
-   "seller": "calumet-photo-video",
-   "inStock": false,
-   "stale": true,
-   "kit": false,
-   "mount": "nikon-f",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|860094302211|0",
-   "detail": "Price includes postage"
-  },
-  {
-   "product": "nikon-af-s-300mm-f4e-pf-ed-vr",
-   "kind": "lens",
-   "retailer": "ebay-de",
-   "condition": "used",
    "price": 90490,
    "currency": "EUR",
    "url": "https://www.ebay.de/itm/206524852499?_skw=nikon+AF-S+NIKKOR+300mm+f%2F4E+PF+ED+VR&hash=item3015d72913%3Ag%3ASK8AAeSw5RdqlDu5&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Nikon AF-S NIKKOR 300mm f/4E PF ED VR",
    "seller": "chen37b",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|206524852499|0",
    "detail": "Price includes postage"
   },
@@ -15581,7 +15548,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|237247625616|0",
    "detail": "Free postage"
   },
@@ -15598,7 +15565,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|227662095569|0",
    "detail": "Price includes postage"
   },
@@ -15615,7 +15582,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|227502768677|0",
    "detail": "Price includes postage"
   },
@@ -15632,7 +15599,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|336797325615|0",
    "detail": "Free postage"
   },
@@ -15649,7 +15616,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|178174320765|0",
    "detail": "Free postage"
   },
@@ -15666,7 +15633,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|358188398242|0",
    "detail": "Price includes postage"
   },
@@ -15683,7 +15650,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|397653428794|0",
    "detail": "Free postage"
   },
@@ -15700,7 +15667,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|820425603823|0",
    "detail": "Price includes postage"
   },
@@ -15717,7 +15684,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|920084591175|0",
    "detail": "Free postage"
   },
@@ -15734,7 +15701,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|237205175104|0",
    "detail": "Price includes postage"
   },
@@ -15751,7 +15718,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|257820241030|0",
    "detail": "Free postage"
   },
@@ -15966,7 +15933,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|860116051825|0",
    "detail": "Price includes postage"
   },
@@ -15983,7 +15950,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|198595730721|0",
    "detail": "Free postage"
   },
@@ -16000,7 +15967,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|257812515217|0",
    "detail": "Price includes postage"
   },
@@ -16143,7 +16110,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|860094307350|0",
    "detail": "Price includes postage"
   },
@@ -16160,7 +16127,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|206747835352|0",
    "detail": "Price includes postage"
   },
@@ -16169,17 +16136,17 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 39769,
+   "price": 39800,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/820417786325?_skw=nikon+D7200&hash=itembf04b5f1d5%3Ag%3AmbcAAeSwtFFrDT7p&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Nikon D 7200 - wenig genutzt - mit Objektiv",
-   "seller": "gubec76",
+   "url": "https://www.ebay.de/itm/206770843364?_skw=nikon+D7200&hash=item302480aee4%3Ag%3AZhgAAeSwpsxrIQdY&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Nikon D7200 Digitalkamera mit 27.800 Auslösungen Gewährleistung 1 Jahr",
+   "seller": "photoshop_de",
    "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-12-15T15:25:58.632Z",
-   "sourceId": "v1|820417786325|0",
-   "detail": "Price includes postage"
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|206770843364|0",
+   "detail": "Free postage"
   },
   {
    "product": "nikon-d7200",
@@ -16194,7 +16161,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|327498317703|0",
    "detail": "Price includes postage"
   },
@@ -16203,34 +16170,15 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 31977,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/358313600111?_skw=nikon+D750&hash=item536d27a46f%3Ag%3ATrEAAeSwIZNpsWKz&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Nikon D750 FX Spiegelreflexkamera Kamera NUR BODY #351 M",
-   "seller": "fichte-auktion",
-   "inStock": false,
-   "stale": true,
-   "kit": false,
-   "mount": "nikon-f",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|358313600111|0",
-   "detail": "Free postage"
-  },
-  {
-   "product": "nikon-d750",
-   "kind": "camera",
-   "retailer": "ebay-de",
-   "condition": "used",
-   "price": 32977,
+   "price": 26977,
    "currency": "EUR",
    "url": "https://www.ebay.de/itm/377025833330?_skw=nikon+D750&hash=item57c87da972%3Ag%3A-6UAAeSwPqFpsXky&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Nikon D750 FX Spiegelreflexkamera Kamera NUR BODY #355 M",
    "seller": "fichte-auktion",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|377025833330|0",
    "detail": "Free postage"
   },
@@ -16244,12 +16192,28 @@
    "url": "https://www.ebay.de/itm/256925918020?_skw=nikon+D750&hash=item3bd1fa6344%3Ag%3Az6YAAeSwX89oHnMQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Nikon D750 + 570 Tsd. Auslösungen + Zustand C (272232)",
    "seller": "fotopro24",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|256925918020|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "nikon-d750",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 35900,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/900167518642?_skw=nikon+D750&hash=itemd1962a49b2%3Ag%3Ay3AAAeSw9idrHoxe&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Nikon D750 Fx DSLR-Kamera 24.3MP Schwarz, Neuer Shutter, ShutterCount   5000",
+   "seller": "till-horizon",
+   "inStock": true,
+   "kit": false,
+   "mount": "nikon-f",
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|900167518642|0",
    "detail": "Free postage"
   },
   {
@@ -16262,30 +16226,11 @@
    "url": "https://www.ebay.de/itm/188706325492?_skw=nikon+D750&hash=item2befc603f4%3Ag%3A2kgAAeSwYlFqaGG8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Nikon D750 Body, sehr guter Zustand",
    "seller": "maxena-shop",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|188706325492|0",
-   "detail": "Free postage"
-  },
-  {
-   "product": "nikon-d750",
-   "kind": "camera",
-   "retailer": "ebay-de",
-   "condition": "open-box",
-   "price": 74999,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/920201045386?_skw=nikon+D750&hash=itemd64041a58a%3Ag%3ATOsAAeSw%7EPlrDWEW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Nikon D750 Gehäuse Ausstellungstück, ca. 980 Auslösungen #51809**",
-   "seller": "foto-mundus",
-   "inStock": false,
-   "stale": true,
-   "kit": false,
-   "mount": "nikon-f",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|920201045386|0",
    "detail": "Free postage"
   },
   {
@@ -17468,7 +17413,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-z",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|177394487794|0",
    "detail": "Free postage"
   },
@@ -18431,7 +18376,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-z",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|336867438621|0",
    "detail": "Free postage"
   },
@@ -18556,7 +18501,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-z",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|366501452126|0",
    "detail": "Price includes postage"
   },
@@ -19121,7 +19066,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|840184843979|0",
    "detail": "Price includes postage"
   },
@@ -19138,7 +19083,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-17T01:47:44.698Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|117555433530|0",
    "detail": "Price includes postage"
   },
@@ -19155,7 +19100,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-17T01:47:44.698Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|820412868452|0",
    "detail": "Free postage"
   },
@@ -19242,7 +19187,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|267172825771|0",
    "detail": "Price includes postage"
   },
@@ -19430,7 +19375,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|336943466569|0",
    "detail": "Free postage"
   },
@@ -19447,7 +19392,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|920246890074|0",
    "detail": "Free postage"
   },
@@ -19464,7 +19409,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|257853457754|0",
    "detail": "Free postage"
   },
@@ -19481,7 +19426,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|206628987718|0",
    "detail": "Price includes postage"
   },
@@ -19498,7 +19443,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|267848378335|0",
    "detail": "Free postage"
   },
@@ -19515,7 +19460,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|900098470265|0",
    "detail": "Free postage"
   },
@@ -19532,7 +19477,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|138007528606|0",
    "detail": "Price includes postage"
   },
@@ -20754,11 +20699,10 @@
    "url": "https://www.ebay.de/itm/358554650528?_skw=panasonic+Lumix+LX100&hash=item537b85c7a0%3Ag%3Ak5IAAeSwYOtqBXxA&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Panasonic DMW-VF1 Sucher - DMC-LX3, DMC-LX5, DMC-LX7, DMC-LX100 | used-photo",
    "seller": "used-photo",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|358554650528|0",
    "detail": "Free postage"
   },
@@ -20772,13 +20716,29 @@
    "url": "https://www.ebay.de/itm/128205905806?_skw=panasonic+Lumix+LX100&hash=item1dd9aadf8e%3Ag%3AbW4AAeSwfEhq%7Ey8-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Panasonic Lumix DMC-LX100, mit Aufsteck-Blitz, samt Zubehörpaket",
    "seller": "hallebimbam",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|128205905806|0",
    "detail": "Price includes postage"
+  },
+  {
+   "product": "panasonic-lumix-lx100",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 43099,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/206775647836?_skw=panasonic+Lumix+LX100&hash=item3024c9fe5c%3Ag%3A2LAAAeSwcnNqsn91&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Panasonic LUMIX DMC-LX100 Kompaktkamera 12.8MP 4K Wi-Fi f/1.7 Schwarz J077",
+   "seller": "nextkauf.de_duesseldorf",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|206775647836|0",
+   "detail": "Free postage"
   },
   {
    "product": "panasonic-lumix-lx100",
@@ -20790,30 +20750,11 @@
    "url": "https://www.ebay.de/itm/168888561289?_skw=panasonic+Lumix+LX100&hash=item27528aee89%3Ag%3AFVUAAeSwWsdqwexl&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Panasonix Lumix DMC LX100 inkl. Original Verpackung",
    "seller": "sunce_chai",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|168888561289|0",
-   "detail": "Price includes postage"
-  },
-  {
-   "product": "panasonic-lumix-lx100",
-   "kind": "camera",
-   "retailer": "ebay-de",
-   "condition": "used",
-   "price": 45550,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/128216323082?_skw=panasonic+Lumix+LX100&hash=item1dda49d40a%3Ag%3AvVMAAeSwmq1rBvMD&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Panasonic Lumix DMC-LX100 Schwarz – Leica 24–75 mm f/1.7–2.8, 4K",
-   "seller": "pianocell",
-   "inStock": false,
-   "stale": true,
-   "kit": false,
-   "mount": null,
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|128216323082|0",
    "detail": "Price includes postage"
   },
   {
@@ -21737,6 +21678,23 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
+   "price": 83399,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/407440383950?_skw=ricoh+GR+III&hash=item5edd56dfce%3Ag%3AlKUAAeSwsCxrJFxx&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Ricoh GR III  24 MP APS-C, OVP ",
+   "seller": "bringin2020",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|407440383950|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "ricoh-gr-iii",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "used",
    "price": 85619,
    "currency": "EUR",
    "url": "https://www.ebay.de/itm/117570124542?_skw=ricoh+GR+III&hash=item1b5fb9bafe%3Ag%3AWugAAeSwLu9rIWJe&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
@@ -21745,7 +21703,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|117570124542|0",
    "detail": "Price includes postage"
   },
@@ -21762,7 +21720,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|820187721597|0",
    "detail": "Price includes postage"
   },
@@ -21779,7 +21737,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|900157590866|0",
    "detail": "Price includes postage"
   },
@@ -21796,7 +21754,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|840228706047|0",
    "detail": "Free postage"
   },
@@ -21813,7 +21771,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|206725453841|0",
    "detail": "Price includes postage"
   },
@@ -21830,7 +21788,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|407429333135|0",
    "detail": "Price includes postage"
   },
@@ -21847,7 +21805,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|267864550890|0",
    "detail": "Free postage"
   },
@@ -22092,12 +22050,12 @@
    "title": "Samyang AF 35mm F1.4 FE für Sony E-Mount gebraucht Zustand: Akzeptabel",
    "seller": "calumet-photo-video",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|860196327741|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "samyang-af-35mm-f1-4-fe",
@@ -22110,12 +22068,12 @@
    "title": "Samyang AF 35mm F/1,4 FE Weitwinkelobjektiv",
    "seller": "mark587",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|167274353577|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "samyang-af-35mm-f1-4-fe",
@@ -22128,12 +22086,12 @@
    "title": "Samyang AF 35mm f/1.4 FE Full Frame Objektiv für Sony E-Mount I Firmware aktuell",
    "seller": "a.m.buedchenshop",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|327303514984|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "samyang-af-35mm-f1-4-fe",
@@ -22146,12 +22104,12 @@
    "title": "Samyang AF 35mm f/1.4 FE Full Frame Objektiv für Sony E-Mount I OVP",
    "seller": "a.m.buedchenshop",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|327031492671|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sigma-10-18mm-f2-8-dc-dn-contemporary",
@@ -22236,12 +22194,12 @@
    "title": "Sigma 14-24mm f/2.8 DG HSM Art für Nikon F Mount",
    "seller": "jolifanto1960",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "nikon-f",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|287767860419|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sigma-14-24mm-f2-8-dg-hsm-art",
@@ -22254,12 +22212,12 @@
    "title": "Sigma 14-24 mm f2,8 DG HSM ART Nikon F Mount Vollformat Guter Zustand OVP",
    "seller": "tschintuu",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "nikon-f",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|307196869690|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sigma-14-24mm-f2-8-dg-hsm-art",
@@ -22272,12 +22230,12 @@
    "title": "Sigma 14-24mm F/2.8 DG HSM Art für Nikon + GARANTIE* (#B13713)",
    "seller": "kameraclub-shop",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": null,
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|820377231534|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sigma-14-24mm-f2-8-dg-hsm-art",
@@ -22290,12 +22248,12 @@
    "title": "Sigma Art 14–24mm f/2.8 DG HSM Canon EF | Weitwinkel Objektiv – NEUWERTIG",
    "seller": "smm_protect",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "canon-ef",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|297847154088|595108381942",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sigma-14-24mm-f2-8-dg-hsm-art",
@@ -22308,12 +22266,12 @@
    "title": "Sigma AF 14-24mm / 2,8 DG HSM Art Demo (Canon EF) - Vom Fachhändler",
    "seller": "audiophil-foto",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "canon-ef",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|306456938739|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sigma-14mm-f1-4-dg-dn-art",
@@ -22338,18 +22296,34 @@
    "kind": "lens",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 76900,
+   "price": 61000,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/128184904312?_skw=sigma+150-600mm+F5-6.3+DG+OS+HSM+Contemporary&hash=item1dd86a6a78%3Ag%3AsRkAAeSwbNlq8cNs&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Sigma 150-600mm F5-6.3 DG OS HSM | Contemporary Objektiv für Canon",
-   "seller": "gamestation67",
-   "inStock": false,
-   "stale": true,
+   "url": "https://www.ebay.de/itm/336940920382?_skw=sigma+150-600mm+F5-6.3+DG+OS+HSM+Contemporary&hash=item4e733e6e3e%3Ag%3AfNYAAeSw1ahrHrVz&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sigma 150-600mm f5-6.3 DG OS HSM Contemporary",
+   "seller": "jo_cool!",
+   "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|128184904312|0",
-   "detail": "Free postage"
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|336940920382|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "sigma-150-600mm-f5-6-3-dg-os-hsm-contemporary",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 68669,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/267864254660?_skw=sigma+150-600mm+F5-6.3+DG+OS+HSM+Contemporary&hash=item3e5df428c4%3Ag%3AOpYAAeSwI7RrFBYM&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sigma 150–600 mm F5–6.3 DG OS HSM Contemporary für Nikon - sehr guter Zustand",
+   "seller": "live_20_2007",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|267864254660|0",
+   "detail": "Price includes postage"
   },
   {
    "product": "sigma-150-600mm-f5-6-3-dg-os-hsm-contemporary",
@@ -22361,11 +22335,10 @@
    "url": "https://www.ebay.de/itm/800904822826?_skw=sigma+150-600mm+F5-6.3+DG+OS+HSM+Contemporary&hash=itemba79a5c02a%3Ag%3AV84AAeSwQrtq9MXz&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Sigma 150-600mm F5-6.3 DG OS HSM Contemporary Canon EF Wildlife Telezoom MwSt.",
    "seller": "upcyclingkontor",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "canon-ef",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|800904822826|0",
    "detail": "Free postage"
   },
@@ -22373,18 +22346,34 @@
    "product": "sigma-150-600mm-f5-6-3-dg-os-hsm-contemporary",
    "kind": "lens",
    "retailer": "ebay-de",
-   "condition": "used",
-   "price": 78769,
+   "condition": "open-box",
+   "price": 90769,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/900107640098?_skw=sigma+150-600mm+F5-6.3+DG+OS+HSM+Contemporary&hash=itemd192989d22%3Ag%3AdDAAAeSw2CZrAIbx&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Sigma 150-600mm F5-6.3 DG OS HSM Contemporary für Nikon F-Mount gebraucht",
-   "seller": "caribdrive",
-   "inStock": false,
-   "stale": true,
+   "url": "https://www.ebay.de/itm/227644486068?_skw=sigma+150-600mm+F5-6.3+DG+OS+HSM+Contemporary&hash=item3500ab31b4%3Ag%3AzJgAAeSwp5NrESdp&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sigma 150-600mm F5-6.3 DG OS HSM Contemporary (Canon EF) – Neuwertig",
+   "seller": "yosuke07",
+   "inStock": true,
+   "kit": false,
+   "mount": "canon-ef",
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|227644486068|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "sigma-150-600mm-f5-6-3-dg-os-hsm-sports",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 135769,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/287795538690?_skw=sigma+150-600mm+F5-6.3+DG+OS+HSM+Sports&hash=item4301f36b02%3Ag%3A4-cAAeSw8KJq-DLg&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sigma 150–600 mm F5–6.3 DG OS HSM Sport Nikon F-Bajonett",
+   "seller": "andreasd",
+   "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|900107640098|0",
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|287795538690|0",
    "detail": "Price includes postage"
   },
   {
@@ -24487,36 +24476,34 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 32000,
+   "price": 35169,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/287764741099?_skw=sony+a7+II&hash=item43001d7beb%3Ag%3AbzkAAeSw3ItrCqYI&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Sony Alpha 7 II (ILCE-7M2) Vollformat Systemkamera Body - Sony A7II",
-   "seller": "miwi585",
-   "inStock": false,
-   "stale": true,
+   "url": "https://www.ebay.de/itm/257899556574?_skw=sony+a7+II&hash=item3c0c02eede%3Ag%3ATcMAAeSwUnJrIYhn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sony Alpha a7 II 24,3 MP Spiegellose Systemkamera - Schwarz (Nur Gehäuse)",
+   "seller": "chiaretto333",
+   "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|287764741099|0",
-   "detail": "Free postage"
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|257899556574|0",
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-a7-ii",
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 33269,
+   "price": 36999,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/327407720955?_skw=sony+a7+II&hash=item4c3b0559fb%3Ag%3AD0cAAeSw3ppq0iNr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Sony Alpha a7 II 24,3 MP Spiegellose Systemkamera - Schwarz (Nur Gehäuse)",
-   "seller": "flix-one",
-   "inStock": false,
-   "stale": true,
+   "url": "https://www.ebay.de/itm/307320086511?_skw=sony+a7+II&hash=item478db45fef%3Ag%3A9boAAeSwqeNrFDwM&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sony Alpha a7 II 24.3 MP Digitalkamera Systemkamera Body Gehäuse 26598 Auslöser ",
+   "seller": "windsua",
+   "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|327407720955|0",
-   "detail": "Price includes postage"
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|307320086511|0",
+   "detail": "Free postage"
   },
   {
    "product": "sony-a7-ii",
@@ -24528,11 +24515,10 @@
    "url": "https://www.ebay.de/itm/117502230705?_skw=sony+a7+II&hash=item1b5badc0b1%3Ag%3AoqsAAeSwZ1Bq6gd8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Sony Alpha 7 II (A7 II) – 20.240 Auslösungen",
    "seller": "maxinger15",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|117502230705|0",
    "detail": "Price includes postage"
   },
@@ -24541,16 +24527,15 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "refurbished",
-   "price": 42914,
+   "price": 49900,
    "currency": "EUR",
    "url": "https://www.ebay.de/itm/257772843669?_skw=sony+a7+II&hash=item3c04757295%3Ag%3AhlYAAeSwuw9qu4Kj&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Sony Alpha 7 II 24.3MP Systemkamera Gehäuse Body 11968 Auslösungen A7 II M2 V2",
    "seller": "supreme1337",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|257772843669|0",
    "detail": "Free postage"
   },
@@ -24559,18 +24544,17 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "open-box",
-   "price": 61049,
+   "price": 79900,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/336747473481?_skw=sony+a7+II&hash=item4e67b6aa49%3Ag%3AAnsAAeSw2Ztqg0s-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Sony A7II -  Kamera mit Objektive +Zubehörpaket ",
-   "seller": "gab_2479",
-   "inStock": false,
-   "stale": true,
+   "url": "https://www.ebay.de/itm/298711040741?_skw=sony+a7+II&hash=item458c90c2e5%3Ag%3AOs4AAeSwg4BqGwUy&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sony Alpha a7 II (ILCE-7M2) Vollformatkamera + Zubehörpaket – wie Neu  📸",
+   "seller": "mimizan79",
+   "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|336747473481|0",
-   "detail": "Price includes postage"
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|298711040741|0",
+   "detail": "Free postage"
   },
   {
    "product": "sony-a7-ii",
@@ -24582,31 +24566,12 @@
    "url": "https://www.ebay.de/itm/168615364137?_skw=sony+a7+II&hash=item2742424629%3Ag%3A7-MAAeSw65pqgC-O&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Sony Alpha 7 II Body (ILCE-7M2B) in versiegelter OVP (EU-Ware) - NAGELNEU!",
    "seller": "blu_eis",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|168615364137|0",
    "detail": "Free postage"
-  },
-  {
-   "product": "sony-a7-ii",
-   "kind": "camera",
-   "retailer": "ebay-de",
-   "condition": "open-box",
-   "price": 190669,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/298711040741?_skw=sony+a7+II&hash=item458c90c2e5%3Ag%3AOs4AAeSwg4BqGwUy&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Sony Alpha a7 II (ILCE-7M2) Vollformatkamera + Zubehörpaket – wie neu  📸",
-   "seller": "mimizan79",
-   "inStock": false,
-   "stale": true,
-   "kit": false,
-   "mount": "sony-e",
-   "seenAt": "2026-11-30T13:42:27.786Z",
-   "sourceId": "v1|298711040741|0",
-   "detail": "Price includes postage"
   },
   {
    "product": "sony-a7-iii",
@@ -25697,12 +25662,12 @@
    "title": "Sony 18-135mm F3.5-5.6 OSS E-Mount Objektiv Sony SEL18135 E Zoomobjektiv",
    "seller": "ghost.darig",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|407411334851|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-e-18-135mm-f3-5-5-6-oss",
@@ -25715,12 +25680,12 @@
    "title": "Sony SEL18135 18-135mm f/3,5-5,6 OSS E-mount Autofokus Zoomobjektiv",
    "seller": "tilok1990",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|237132614817|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-e-18-135mm-f3-5-5-6-oss",
@@ -25733,12 +25698,12 @@
    "title": "Sony SEL18135 E 18-135mm f/3,5-5,6 OSS E-mount Zoomobjektiv Ø55",
    "seller": "claudes-43",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|820477953334|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-e-18-135mm-f3-5-5-6-oss",
@@ -25751,12 +25716,12 @@
    "title": "SONY SEL 18135 18-135MM F3.5-5.6 OSS E-MOUNT SEL18135 Objektiv \"Neuwertig\"",
    "seller": "callmaker713",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|377478540310|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-e-18-200mm-f3-5-6-3-oss-le",
@@ -26729,12 +26694,12 @@
    "title": "SONY FE 24-105mm f/4.0 G OSS, SEL24105G, Sony E-Mount",
    "seller": "chen37b",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|206677472069|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-24-105mm-f4-g-oss",
@@ -26747,12 +26712,12 @@
    "title": "Sony FE 24-105mm f/4 G OSS Zoomobjektiv E-Mount mit Gegenlichtblende ALC-SH152",
    "seller": "fabfab2",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|147721484668|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-24-105mm-f4-g-oss",
@@ -26765,12 +26730,12 @@
    "title": "Sony FE 24-105mm f/4 G OSS Vollformatobjektiv - Schwarz super Zustand",
    "seller": "sabbelbiene",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|206530635061|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-24-105mm-f4-g-oss",
@@ -26783,12 +26748,12 @@
    "title": "SONY Zoomobjektiv FE 24-105mm F=4 G OSS SEL24105G E-Mount Vollformatobjektiv *",
    "seller": "a-z-shoppen",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|820149995367|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-24-105mm-f4-g-oss",
@@ -26801,12 +26766,12 @@
    "title": "Sony FE 24-105mm F4 G OSS Objektiv NEU",
    "seller": "siwgboeh",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|227655554130|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-24-105mm-f4-g-oss",
@@ -26819,12 +26784,12 @@
    "title": "Sony FE 24-105mm F4 G OSS E-Mount Objektiv",
    "seller": "video*game*source",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|357521797784|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-24-105mm-f4-g-oss",
@@ -26837,12 +26802,12 @@
    "title": "Sony FE 24-105mm f4 G OSS (SEL24105G) (Sony E-mount Anschluss) NEU",
    "seller": "tahir27688",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|384949126966|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sony-fe-24-240mm-f3-5-6-3-oss",
@@ -28322,6 +28287,23 @@
    "detail": "Free postage"
   },
   {
+   "product": "sony-fe-pz-28-135mm-f4-g-oss",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 144977,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/336937479491?_skw=sony+FE+PZ+28-135mm+F4+G+OSS&hash=item4e7309ed43%3Ag%3AdDIAAeSwgfVrGylq&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sony FE PZ 28-135mm F/4 G OSS (SELP28135G) Objektiv \"TOP\"",
+   "seller": "premium_discount_electronic",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|336937479491|0",
+   "detail": "Free postage"
+  },
+  {
    "product": "sony-fx2",
    "kind": "camera",
    "retailer": "ebay-de",
@@ -29015,11 +28997,10 @@
    "url": "https://www.ebay.de/itm/407298772054?_skw=sony+Vario-Tessar+T*+FE+16-35mm+F4+ZA+OSS&hash=item5ed4e60c56%3Ag%3A-GIAAeSw5hJq1Lk2&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Sony / Zeiss SEL-1635Z Vario-Tessar T FE 16-35mm F/4 ZA OSS Vollformat Objektiv",
    "seller": "team-foto",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|407298772054|0",
    "detail": "Price includes postage"
   },
@@ -29033,11 +29014,10 @@
    "url": "https://www.ebay.de/itm/205935540482?_skw=sony+Vario-Tessar+T*+FE+16-35mm+F4+ZA+OSS&hash=item2ff2b6f902%3Ag%3APQ0AAOSw15lkrQEk&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Sony SEL-1635Z Vario-Tessar T FE 16-35mm f/4 ZA OSS Vollformat Objektiv",
    "seller": "rafaelo331",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|205935540482|0",
    "detail": "Price includes postage"
   },
@@ -29051,11 +29031,10 @@
    "url": "https://www.ebay.de/itm/407343849586?_skw=sony+Vario-Tessar+T*+FE+16-35mm+F4+ZA+OSS&hash=item5ed795e072%3Ag%3AZWIAAeSwP75q7XqT&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Sony SEL-1635Z / Zeiss Vario-Tessar T FE 16-35mm F/4 ZA OSS Vollformat Objektiv",
    "seller": "team-foto",
-   "inStock": false,
-   "stale": true,
+   "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-11-30T13:42:27.786Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|407343849586|0",
    "detail": "Price includes postage"
   },
@@ -29072,7 +29051,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|117427250558|0",
    "detail": "Price includes postage"
   },
@@ -29089,7 +29068,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|801020059134|0",
    "detail": "Price includes postage"
   },
@@ -29106,7 +29085,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|327506270831|0",
    "detail": "Price includes postage"
   },
@@ -29123,7 +29102,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|327512807696|0",
    "detail": "Free postage"
   },
@@ -29140,7 +29119,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|227618867211|0",
    "detail": "Price includes postage"
   },
@@ -29157,7 +29136,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|189008025961|0",
    "detail": "Free postage"
   },
@@ -29174,7 +29153,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|880089037211|0",
    "detail": "Free postage"
   },
@@ -29191,7 +29170,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|377738488960|0",
    "detail": "Price includes postage"
   },
@@ -29208,7 +29187,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|188491557690|0",
    "detail": "Free postage"
   },
@@ -29225,7 +29204,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|860094307205|0",
    "detail": "Price includes postage"
   },
@@ -29242,7 +29221,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|287144193649|0",
    "detail": "Free postage"
   },
@@ -29259,7 +29238,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|227300332893|0",
    "detail": "Free postage"
   },
@@ -29276,7 +29255,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|227319645155|0",
    "detail": "Free postage"
   },
@@ -29525,12 +29504,12 @@
    "title": "Tamron 100-400mm f4,5-6,3 Di VC USD A035, Nikon AF",
    "seller": "chen37b",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": null,
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|206709990658|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "tamron-100-400mm-f4-5-6-3-di-vc-usd",
@@ -29543,12 +29522,12 @@
    "title": "Tamron 100-400mm F4.5-6.3 Di VC USD (A035) | Canon EF",
    "seller": "jed_wys",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "canon-ef",
    "seenAt": "2026-12-14T19:18:26.145Z",
    "sourceId": "v1|147721402159|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "tamron-11-20mm-f2-8-di-iii-a-rxd",
@@ -29767,7 +29746,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-rf",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|840065088745|0",
    "detail": "Free postage"
   },
@@ -29784,7 +29763,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-rf",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|257820167687|0",
    "detail": "Free postage"
   },
@@ -29801,7 +29780,7 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-17T22:07:02.831Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|257820089630|0",
    "detail": "Free postage"
   },
@@ -30729,6 +30708,23 @@
    "product": "tamron-sp-15-30mm-f2-8-di-vc-usd",
    "kind": "lens",
    "retailer": "ebay-de",
+   "condition": "used",
+   "price": 32769,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/178218338520?_skw=tamron+SP+15-30mm+F%2F2.8+Di+VC+USD&hash=item297ea408d8%3Ag%3AcacAAeSwb5ZqLVk0&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Tamron SP 15-30 mm F/2.8 Di VC USD Objektiv für Canon EF",
+   "seller": "nikolgjorgjevsk-0",
+   "inStock": true,
+   "kit": false,
+   "mount": "canon-ef",
+   "seenAt": "2026-12-18T05:25:26.768Z",
+   "sourceId": "v1|178218338520|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "tamron-sp-15-30mm-f2-8-di-vc-usd",
+   "kind": "lens",
+   "retailer": "ebay-de",
    "condition": "open-box",
    "price": 35619,
    "currency": "EUR",
@@ -30738,25 +30734,8 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|336709122691|0",
-   "detail": "Price includes postage"
-  },
-  {
-   "product": "tamron-sp-15-30mm-f2-8-di-vc-usd",
-   "kind": "lens",
-   "retailer": "ebay-de",
-   "condition": "used",
-   "price": 35769,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/178218338520?_skw=tamron+SP+15-30mm+F%2F2.8+Di+VC+USD&hash=item297ea408d8%3Ag%3AcacAAeSwb5ZqLVk0&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Tamron SP 15-30 mm F/2.8 Di VC USD Objektiv für Canon EF",
-   "seller": "nikolgjorgjevsk-0",
-   "inStock": true,
-   "kit": false,
-   "mount": "canon-ef",
-   "seenAt": "2026-12-15T15:25:58.632Z",
-   "sourceId": "v1|178218338520|0",
    "detail": "Price includes postage"
   },
   {
@@ -30772,7 +30751,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-ef",
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|168436474554|0",
    "detail": "Price includes postage"
   },
@@ -30789,7 +30768,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|407289499569|0",
    "detail": "Price includes postage"
   },
@@ -30806,7 +30785,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-f",
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|206765369396|0",
    "detail": "Free postage"
   },
@@ -30823,7 +30802,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-15T15:25:58.632Z",
+   "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|354946621316|0",
    "detail": "Free postage"
   },
