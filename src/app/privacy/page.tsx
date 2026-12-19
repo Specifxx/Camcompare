@@ -20,6 +20,12 @@ export default function Privacy() {
         To delete your account and everything you posted, use the feedback form with the email you signed in with, or email{" "}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> from it.
       </p>
+      <h2 className="h-section pt-2">Premium accounts (optional)</h2>
+      <p>
+        If you sign in for Premium (emailed link; one account is shared across our sites that have Premium), your email address and plan are kept by our
+        shared sign-in and billing service, and payment is handled by Stripe. A sign-in token is kept in this browser&apos;s local storage; signing out on
+        /account removes it. CamCompare itself stores no address for it. This is separate from a community account.
+      </p>
       <h2 className="h-section pt-2">Price alerts</h2>
       <p>
         When you use &ldquo;Track this price&rdquo;, we keep your email address, the product, market and condition, your target price, and the last price

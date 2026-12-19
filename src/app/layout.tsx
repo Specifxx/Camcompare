@@ -5,6 +5,7 @@ import { ShareArrival } from "@/components/ShareArrival";
 import FeedbackButton from "@/components/FeedbackButton";
 import { RateCard } from "@/components/site-reviews/RateCard";
 import { DealsPopup } from "@/components/DealsPopup";
+import { NoPopupsForPremium } from "@/components/Premium";
 import { SiteTakeover } from "@/components/SiteTakeover";
 import Footer from "@/components/Footer";
 import GeoSuggest from "@/components/GeoSuggest";
@@ -99,11 +100,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Rate us (owner, 2026-11-03): the corner card, asking only after real use; RiftCompare keeps the ratings. */}
         <RateCard />
         {/* Black Friday and after: real Amazon and eBay products in a corner card, once a visit (owner, 2026-11-28). */}
-        <AdRouteGate><DealsPopup /></AdRouteGate>
+        <AdRouteGate><NoPopupsForPremium><DealsPopup /></NoPopupsForPremium></AdRouteGate>
         {/* The takeover pop-up (owner, 2026-12-16): eBay only, browser only (SiteTakeover.tsx, lib/takeover-kit.ts). */}
-        <AdRouteGate><SiteTakeover /></AdRouteGate>
+        <AdRouteGate><NoPopupsForPremium><SiteTakeover /></NoPopupsForPremium></AdRouteGate>
         {/* The eBay tiles in the phone dock below 1280px: browser only (components/PhoneDock.tsx). */}
-        <AdRouteGate><PhoneDock /></AdRouteGate>
+        <AdRouteGate><NoPopupsForPremium><PhoneDock /></NoPopupsForPremium></AdRouteGate>
         <Reveal />
         <Analytics />
         <AdSeenTracker />

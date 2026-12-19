@@ -22,6 +22,7 @@ import { groupLinks, isOnPath, type NavData, type NavGroup, type NavItem, type N
 import { SITE_NAME } from "@/lib/site";
 import MarketSwitcher from "./MarketSwitcher";
 import SearchBox from "./SearchBox";
+import { AccountHeaderLink } from "./Premium";
 import { CartHeaderLink } from "./cart/CartHeaderLink";
 
 const pill = (on: boolean) => `shrink-0 rounded-lg px-3 py-1.5 font-medium no-underline transition-colors hover:no-underline ${on ? "bg-accent-soft text-accent" : "text-muted hover:bg-raised hover:text-fg"}`;
@@ -208,6 +209,7 @@ export default function Header({ nav, sale = null }: { nav: NavData; sale?: { pa
           <SearchBox market={m} />
           <MarketSwitcher current={m} />
           {/* The cart list (components/cart, owner 2026-11-06): every width, with its count. */}
+          <AccountHeaderLink />
           <CartHeaderLink className="shrink-0 text-muted hover:text-fg" />
           <button type="button" aria-expanded={menu} aria-controls="phone-menu" data-bn-menu aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu(!menu)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-muted lg:hidden">
             <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
