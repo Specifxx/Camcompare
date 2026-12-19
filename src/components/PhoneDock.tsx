@@ -1,4 +1,5 @@
 "use client";
+import { ADS_ON } from "@/lib/traffic-gate";
 
 import OutboundLink from "./OutboundLink";
 import { AdDock, DockGate, DockTile, DOCK_LINK } from "./AdDock";
@@ -16,7 +17,7 @@ export function dockHref(href: string): string {
 }
 
 /** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
-export const PHONE_DOCK_ON = false;
+export const PHONE_DOCK_ON = (false) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export function PhoneDock() {
   if (!PHONE_DOCK_ON) return null;

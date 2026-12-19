@@ -4,8 +4,10 @@
 import AdSlot from "../AdSlot";
 import InlineAds from "../InlineAds";
 import { adsenseOn } from "@/lib/ads";
+import { ADS_ON } from "@/lib/traffic-gate";
 
 export default function AdOrPromo({ slot }: { slot: string | undefined }) {
+  if (!ADS_ON) return null; // traffic gate (owner, 19 Dec 2026)
   if (adsenseOn(slot)) return <AdSlot slot={slot} />;
   return <InlineAds />;
 }

@@ -63,3 +63,14 @@ module.exports = {
     ];
   },
 };
+
+// Traffic gate (owner, 19 Dec 2026): ads and pop-ups by consistent daily visitors, read once at build (traffic-gate.cjs).
+const { trafficGateEnv } = require("./traffic-gate.cjs");
+const trafficGateBase = module.exports;
+module.exports = async (...args) => {
+  const base = typeof trafficGateBase === "function" ? await trafficGateBase(...args) : trafficGateBase;
+  const env = await trafficGateEnv("cam");
+  return { ...base, env: { ...(base.env || {}), ...env } };
+};
+// Tests and scripts that read the config's fields directly (redirects, headers) still find them.
+if (typeof trafficGateBase === "object") Object.assign(module.exports, trafficGateBase);

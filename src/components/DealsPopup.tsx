@@ -1,4 +1,5 @@
 "use client";
+import { POPUPS_ON } from "@/lib/traffic-gate";
 // The deals card (owner, 2026-11-28: "for the other sites like Compare Empire, KaeYoung, ScentCompare with Black Friday, can we
 // have some eBay or Amazon pop-ups … with actual products"). It overrides the family's no-pop-up line on this site, on the
 // owner's explicit word, and keeps every rule a prompt here has:
@@ -56,7 +57,7 @@ function claimSlot(): boolean {
 // OFF (owner, 2026-12-03: "are the pop up ads getting any clicks? if not then get rid of them as they cause annoyance").
 // Measured 2-3 Dec: about 1 click per 100 visitors who saw a pop-up, and A$52 of tagged sales in 30 days, nearly all in the
 // Cyber Weekend sale. The sale bar and the in-page offers stay. Set true to bring the pop-up back.
-export const DEALS_POPUP_ON = false;
+export const DEALS_POPUP_ON = (false) && POPUPS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export function DealsPopup() {
   const region = useMarket(usePathname() ?? "/");
