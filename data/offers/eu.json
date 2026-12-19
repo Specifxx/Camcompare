@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T19:46:27.636Z",
+ "generatedAt": "2026-12-19T00:30:50.126Z",
  "market": "eu",
  "currency": "EUR",
  "sources": {
@@ -7,55 +7,55 @@
    "status": "skipped",
    "offers": 0,
    "note": "Creators API EU credentials or www.amazon.de Associates tag not set",
-   "at": "2026-12-18T19:46:27.636Z"
+   "at": "2026-12-19T00:30:50.126Z"
   },
   "calumet-de": {
    "status": "skipped",
    "offers": 0,
    "note": "FEED_URL_CALUMET_DE not set",
-   "at": "2026-12-18T19:46:27.636Z"
+   "at": "2026-12-19T00:30:50.126Z"
   },
   "foto-erhardt": {
    "status": "skipped",
    "offers": 0,
    "note": "FEED_URL_FOTO_ERHARDT not set",
-   "at": "2026-12-18T19:46:27.636Z"
+   "at": "2026-12-19T00:30:50.126Z"
   },
   "cyberport": {
    "status": "skipped",
    "offers": 0,
    "note": "FEED_URL_CYBERPORT not set",
-   "at": "2026-12-18T19:46:27.636Z"
+   "at": "2026-12-19T00:30:50.126Z"
   },
   "mediamarkt-de": {
    "status": "skipped",
    "offers": 0,
    "note": "FEED_URL_MEDIAMARKT_DE not set",
-   "at": "2026-12-18T19:46:27.636Z"
+   "at": "2026-12-19T00:30:50.126Z"
   },
   "coolblue": {
    "status": "skipped",
    "offers": 0,
    "note": "FEED_URL_COOLBLUE not set",
-   "at": "2026-12-18T19:46:27.636Z"
+   "at": "2026-12-19T00:30:50.126Z"
   },
   "mpb-eu": {
    "status": "skipped",
    "offers": 0,
    "note": "FEED_URL_MPB_EU not set",
-   "at": "2026-12-18T19:46:27.636Z"
+   "at": "2026-12-19T00:30:50.126Z"
   },
   "ebay-de": {
    "status": "ok",
-   "offers": 117,
+   "offers": 123,
    "note": "55/1036 products searched",
-   "at": "2026-12-18T19:46:27.636Z"
+   "at": "2026-12-19T00:30:50.126Z"
   },
   "kamera-express": {
    "status": "skipped",
    "offers": 0,
    "note": "bot wall: products.json answers one page, then 403 (2026-11-05); never worked around",
-   "at": "2026-12-18T19:46:27.636Z"
+   "at": "2026-12-19T00:30:50.126Z"
   }
  },
  "offers": [
@@ -444,12 +444,12 @@
    "title": "Canon EF 11-24mm f/4L USM",
    "seller": "toks5728",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "canon-ef",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|377719209578|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "canon-ef-11-24mm-f4l-usm",
@@ -462,12 +462,12 @@
    "title": "Gewährleistung! Canon EF 11-24mm f/4L USM Weitwinkelobjektiv - Schwarz",
    "seller": "shop-wr-photography",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "canon-ef",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|134780786380|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "canon-ef-24-105mm-f3-5-5-6-is-stm",
@@ -2324,13 +2324,13 @@
    "condition": "used",
    "price": 53748,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860137695644?_skw=canon+EOS+R50+V&hash=itemc84433a99c%3Ag%3AQyEAAeSwWmhrIUKv&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "url": "https://www.ebay.de/itm/860137695644?_skw=canon+EOS+R50+V&hash=itemc84433a99c%3Ag%3A%7EKUAAeSwgwVrJUTq&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Canon EOS R50 V ca. 6.000 Ausl. Kamera",
    "seller": "calumet-photo-video",
    "inStock": true,
    "kit": false,
    "mount": "canon-rf",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860137695644|0",
    "detail": "Price includes postage"
   },
@@ -2347,7 +2347,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-rf",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860236104557|0",
    "detail": "Price includes postage"
   },
@@ -2364,7 +2364,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-rf",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|298661398087|0",
    "detail": "Free postage"
   },
@@ -2381,7 +2381,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-rf",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|267809128084|0",
    "detail": "Price includes postage"
   },
@@ -3229,7 +3229,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|178315331067|0",
    "detail": "Free postage"
   },
@@ -3246,7 +3246,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|880079339171|0",
    "detail": "Free postage"
   },
@@ -3263,7 +3263,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|316700064385|0",
    "detail": "Free postage"
   },
@@ -3785,6 +3785,57 @@
    "detail": "Free postage"
   },
   {
+   "product": "canon-rf-200-800mm-f6-3-9-is-usm",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 175769,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/820405604533?_skw=canon+RF+200-800mm+F6.3-9+IS+USM&hash=itembf03fc10b5%3Ag%3Ajv4AAeSw8T9rCZo9&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Canon RF 200-800mm F6.3-9 IS USM Supertele Zoom Objektiv Vollformat für EOS OVP",
+   "seller": "thar_1926",
+   "inStock": true,
+   "kit": false,
+   "mount": "canon-rf",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|820405604533|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "canon-rf-200-800mm-f6-3-9-is-usm",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 189999,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/920160282669?_skw=canon+RF+200-800mm+F6.3-9+IS+USM&hash=itemd63dd3a82d%3Ag%3A7YsAAeSwgyFrG-H-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Canon RF 200-800mm F6.3-9 IS USM Retoure, Canon-Fachhändler #52191**",
+   "seller": "foto-mundus",
+   "inStock": true,
+   "kit": false,
+   "mount": "canon-rf",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|920160282669|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "canon-rf-200-800mm-f6-3-9-is-usm",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 212769,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/358636231396?_skw=canon+RF+200-800mm+F6.3-9+IS+USM&hash=item5380629ae4%3Ag%3AMRUAAeSw0lVp-vAV&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Canon RF 200-800mm F6.3-9 IS USM -WIE NEU-GEWÄHRLEISTUNG-VOM HÄNDLER",
+   "seller": "fototechnik_brueckner",
+   "inStock": true,
+   "kit": false,
+   "mount": "canon-rf",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|358636231396|0",
+   "detail": "Price includes postage"
+  },
+  {
    "product": "canon-rf-20mm-f1-4l-vcm",
    "kind": "lens",
    "retailer": "ebay-de",
@@ -3797,7 +3848,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-rf",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|327510173890|0",
    "detail": "Price includes postage"
   },
@@ -4741,7 +4792,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-rf",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|820491312308|0",
    "detail": "Free postage"
   },
@@ -4758,7 +4809,7 @@
    "inStock": true,
    "kit": false,
    "mount": "canon-rf",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|336870210987|0",
    "detail": "Price includes postage"
   },
@@ -5168,7 +5219,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|206135282628|0",
    "detail": "Free postage"
   },
@@ -5185,7 +5236,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|257895425067|0",
    "detail": "Free postage"
   },
@@ -5202,7 +5253,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|398191248961|0",
    "detail": "Free postage"
   },
@@ -6251,13 +6302,13 @@
    "condition": "used",
    "price": 406481,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860094109340?_skw=fujifilm+GFX100RF&hash=itemc8419a969c%3Ag%3AwnAAAeSwyLNrD-BO&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "url": "https://www.ebay.de/itm/860094109340?_skw=fujifilm+GFX100RF&hash=itemc8419a969c%3Ag%3A9p4AAeSwMGtrJUTi&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Fujifilm GFX100RF gebraucht Zustand: Sehr Gut",
    "seller": "calumet-photo-video",
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860094109340|0",
    "detail": "Price includes postage"
   },
@@ -6268,13 +6319,13 @@
    "condition": "used",
    "price": 406481,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860094303990?_skw=fujifilm+GFX100RF&hash=itemc8419d8ef6%3Ag%3AVx0AAeSwmRJrIUKt&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "url": "https://www.ebay.de/itm/860094303990?_skw=fujifilm+GFX100RF&hash=itemc8419d8ef6%3Ag%3A8bkAAeSwKCRrJUTn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Fujifilm GFX100RF (schwarz) ca. 0.700 Ausl. Kamera",
    "seller": "calumet-photo-video",
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860094303990|0",
    "detail": "Price includes postage"
   },
@@ -6285,13 +6336,13 @@
    "condition": "used",
    "price": 413395,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860160893737?_skw=fujifilm+GFX100RF&hash=itemc84595a329%3Ag%3ARJ4AAeSwIwxrIUKk&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "url": "https://www.ebay.de/itm/860160893737?_skw=fujifilm+GFX100RF&hash=itemc84595a329%3Ag%3A2gsAAeSwvnprJUTU&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Fujifilm GFX100RF silber gebraucht Zustand: Sehr Gut",
    "seller": "calumet-photo-video",
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860160893737|0",
    "detail": "Price includes postage"
   },
@@ -6308,7 +6359,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|206730262668|0",
    "detail": "Price includes postage"
   },
@@ -6325,7 +6376,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|178322498471|0",
    "detail": "Free postage"
   },
@@ -6342,7 +6393,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|920013190649|0",
    "detail": "Price includes postage"
   },
@@ -6693,7 +6744,7 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 115669,
+   "price": 105669,
    "currency": "EUR",
    "url": "https://www.ebay.de/itm/407435944382?_skw=fujifilm+X-E5&hash=item5edd1321be%3Ag%3ARO0AAeSw%7ECdrIarc&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Fujifilm X-E5 Body – nur 4.109 Auslösungen – OVP",
@@ -6701,7 +6752,7 @@
    "inStock": true,
    "kit": false,
    "mount": "fujifilm-x",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|407435944382|0",
    "detail": "Price includes postage"
   },
@@ -6712,13 +6763,13 @@
    "condition": "used",
    "price": 118738,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860148299140?_skw=fujifilm+X-E5&hash=itemc844d57584%3Ag%3AGS0AAeSwRelrD-BR&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "url": "https://www.ebay.de/itm/860148299140?_skw=fujifilm+X-E5&hash=itemc844d57584%3Ag%3AAKwAAeSwc%7EdrJUTl&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Fujifilm X-E5 schwarz gebraucht Zustand: Sehr Gut",
    "seller": "calumet-photo-video",
    "inStock": true,
    "kit": false,
    "mount": "fujifilm-x",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860148299140|0",
    "detail": "Price includes postage"
   },
@@ -6727,17 +6778,17 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 123999,
+   "price": 118738,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/327507554598?_skw=fujifilm+X-E5&hash=item4c40f8b126%3Ag%3AYowAAeSwL4ZrJSok&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Fujifilm X-E5 schwarz Gehäuse wie neu, ca. 6900 Auslösungen #52143**",
-   "seller": "foto-mundus",
+   "url": "https://www.ebay.de/itm/860244574452?_skw=fujifilm+X-E5&hash=itemc84a9280f4%3Ag%3A1LwAAeSwC5RrJUT9&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Fujifilm X-E5 schwarz gebraucht Zustand: Sehr Gut",
+   "seller": "calumet-photo-video",
    "inStock": true,
    "kit": false,
    "mount": "fujifilm-x",
-   "seenAt": "2026-12-18T12:47:35.742Z",
-   "sourceId": "v1|327507554598|0",
-   "detail": "Free postage"
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|860244574452|0",
+   "detail": "Price includes postage"
   },
   {
    "product": "fujifilm-x-e5",
@@ -6752,25 +6803,8 @@
    "inStock": true,
    "kit": false,
    "mount": "fujifilm-x",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|336893007655|0",
-   "detail": "Free postage"
-  },
-  {
-   "product": "fujifilm-x-e5",
-   "kind": "camera",
-   "retailer": "ebay-de",
-   "condition": "open-box",
-   "price": 128999,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/327514404216?_skw=fujifilm+X-E5&hash=item4c41613578%3Ag%3ARz4AAeSwxlBrJSoy&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Fujifilm X-E5 silber Gehäuse Ausstellungsstück, ca. 430 Auslösungen #52396**",
-   "seller": "foto-mundus",
-   "inStock": true,
-   "kit": false,
-   "mount": "fujifilm-x",
-   "seenAt": "2026-12-18T12:47:35.742Z",
-   "sourceId": "v1|327514404216|0",
    "detail": "Free postage"
   },
   {
@@ -6786,7 +6820,7 @@
    "inStock": true,
    "kit": false,
    "mount": "fujifilm-x",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|406716682625|0",
    "detail": "Free postage"
   },
@@ -8418,12 +8452,12 @@
    "title": "Prime-Objektiv Fujifilm Fujinon Super EBC XF16mmF1,4 R WR Nano GI neuwertig",
    "seller": "minlzhan0",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "fujifilm-x",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|188546350153|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "fujifilm-xf-16mm-f1-4-r-wr",
@@ -8436,12 +8470,12 @@
    "title": "Fujifilm Fujinon XF 16mm F/1.4 R WR + GARANTIE* (#B13789)",
    "seller": "kameraclub-shop",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "fujifilm-x",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|820467372817|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "fujifilm-xf-16mm-f1-4-r-wr",
@@ -8454,12 +8488,12 @@
    "title": "Fujifilm FUJINON XF 16mm F1.4 R WR gebraucht Zustand Gut",
    "seller": "calumet-photo-video",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "fujifilm-x",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|860094109298|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "fujifilm-xf-16mm-f1-4-r-wr",
@@ -8472,12 +8506,12 @@
    "title": "FUJIFILM Fujinon  asph. Nano-GI  XF 16mm F1.4 R  WR  Aussteller *Fotofachhändler",
    "seller": "foto-petzold",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "fujifilm-x",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|206053228638|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "fujifilm-xf-18-135mm-f3-5-5-6-r-lm-ois-wr",
@@ -8701,25 +8735,8 @@
    "inStock": true,
    "kit": false,
    "mount": "fujifilm-x",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|407433615566|0",
-   "detail": "Free postage"
-  },
-  {
-   "product": "fujifilm-xf-23mm-f2-8-r-wr",
-   "kind": "lens",
-   "retailer": "ebay-de",
-   "condition": "new",
-   "price": 39900,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/178183082631?_skw=fujifilm+XF+23mm+F2.8+R+WR&hash=item297c8a1287%3Ag%3AkpgAAeSwc-hrFeD%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Fujifilm XF 23mm f/2.8 R WR Schwarz Pancake Objektiv Festbrennweite X-Mount NEU",
-   "seller": "foto-wichern",
-   "inStock": true,
-   "kit": false,
-   "mount": "fujifilm-x",
-   "seenAt": "2026-12-18T12:47:35.742Z",
-   "sourceId": "v1|178183082631|0",
    "detail": "Free postage"
   },
   {
@@ -8735,7 +8752,7 @@
    "inStock": true,
    "kit": false,
    "mount": "fujifilm-x",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|127590706814|0",
    "detail": "Free postage"
   },
@@ -10028,7 +10045,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|336924372792|0",
    "detail": "Free postage"
   },
@@ -10045,7 +10062,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|377548998295|0",
    "detail": "Free postage"
   },
@@ -10062,8 +10079,25 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|168870562515|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "gopro-hero12-black",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "open-box",
+   "price": 29519,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/168929346690?_skw=gopro+HERO12+Black&hash=item2754f94482%3Ag%3Ab6IAAeSwd7drIXkk&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "GoPro HERO 12 Black Action-Kamera plus set",
+   "seller": "kinlde0",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|168929346690|0",
    "detail": "Price includes postage"
   },
   {
@@ -10079,7 +10113,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|800560821901|0",
    "detail": "Price includes postage"
   },
@@ -10096,7 +10130,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|398139961023|0",
    "detail": "Free postage"
   },
@@ -10105,15 +10139,15 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "new",
-   "price": 39700,
+   "price": 38700,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/880191844967?_skw=gopro+HERO12+Black&hash=itemccef85b267%3Ag%3Au0oAAeSwkD1rIlrx&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "GoPro HERO12 Black Action Kamera #2204139",
+   "url": "https://www.ebay.de/itm/880191844967?_skw=gopro+HERO12+Black&hash=itemccef85b267%3Ag%3AR2UAAeSw2h1rJPyT&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "GoPro HERO12 Black Action Kamera #15090077",
    "seller": "expert_ecommerce",
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|880191844967|0",
    "detail": "Free postage"
   },
@@ -10130,7 +10164,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|397892699541|0",
    "detail": "Price includes postage"
   },
@@ -10955,26 +10989,9 @@
    "inStock": true,
    "kit": false,
    "mount": "hasselblad-xcd",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|318758591299|0",
    "detail": "Price includes postage"
-  },
-  {
-   "product": "hasselblad-x2d-ii-100c",
-   "kind": "camera",
-   "retailer": "ebay-de",
-   "condition": "open-box",
-   "price": 679999,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/920257850815?_skw=hasselblad+Hasselblad+X2D+II+100C&hash=itemd643a46dbf%3Ag%3A67kAAeSwPo1rISey&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Hasselblad X2D II 100C Ausstellungsstück #52271**",
-   "seller": "foto-mundus",
-   "inStock": true,
-   "kit": false,
-   "mount": "hasselblad-xcd",
-   "seenAt": "2026-12-16T19:28:55.350Z",
-   "sourceId": "v1|920257850815|0",
-   "detail": "Free postage"
   },
   {
    "product": "hasselblad-x2d-ii-100c",
@@ -10989,9 +11006,128 @@
    "inStock": true,
    "kit": false,
    "mount": "hasselblad-xcd",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|920257850811|0",
    "detail": "Free postage"
+  },
+  {
+   "product": "insta360-ace-pro",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "open-box",
+   "price": 5899,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/407414683667?_skw=insta360+Ace+Pro&hash=item5edbceb813%3Ag%3AjfoAAeSwjDxrFT0w&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Praktischer Käfig für Insta360 Ace Pro - Vielseitig und benutzerfreundlich",
+   "seller": "kaufeinschnell",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|407414683667|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "insta360-ace-pro",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 18000,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/147721146780?_skw=insta360+Ace+Pro&hash=item2264ddd19c%3Ag%3AWdgAAeSwNWtrGVeh&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Insta360 Ace Pro Action-Kamera 48 MP 2,4 Zoll Wi‑Fi Bluetooth USB‑C Schwarz",
+   "seller": "endurobiker666",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|147721146780|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "insta360-ace-pro",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 18699,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/257890614909?_skw=insta360+Ace+Pro&hash=item3c0b7a7e7d%3Ag%3AYs8AAeSw%7EvdrGEHB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Leica Insta360 Ace Pro 8K Action Cam, 4K, wie NEU, im Originalkarton",
+   "seller": "michael210763",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|257890614909|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "insta360-ace-pro",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 18900,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/880108677308?_skw=insta360+Ace+Pro&hash=itemccea90a8bc%3Ag%3AvmsAAeSwW5Nq4fay&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Insta 360 Ace Pro Action Cam schwarz guter Zustand XXYY",
+   "seller": "leihhaus-gelsenkirchen",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|880108677308|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "insta360-ace-pro",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "new",
+   "price": 19395,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/168914219342?_skw=insta360+Ace+Pro&hash=item275412714e%3Ag%3AAq0AAeSw2Qxqz-Vv&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Insta360 Ace Pro Actionkamera mit Leica Entwickelt 4K Video Standard Bundle ",
+   "seller": "myfortunecookie",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|168914219342|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "insta360-ace-pro",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "new",
+   "price": 20499,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/880177141300?_skw=insta360+Ace+Pro&hash=itemcceea55634%3Ag%3ASJAAAeSwLYhrJPyi&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Insta360 Ace Pro Action Kamera #40847599",
+   "seller": "expert_ecommerce",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|880177141300|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "insta360-ace-pro",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "new",
+   "price": 23519,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/800734348497?_skw=insta360+Ace+Pro&hash=itemba6f7c84d1%3Ag%3AsWMAAeSwTgRqu%7Eaa&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Insta360 Ace Pro 8K Leica Actioncam NEU OVP ",
+   "seller": "mathpathee0",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|800734348497|0",
+   "detail": "Price includes postage"
   },
   {
    "product": "insta360-ace-pro-2",
@@ -14136,7 +14272,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|900151018236|0",
    "detail": "Price includes postage"
   },
@@ -14153,7 +14289,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|117528508898|0",
    "detail": "Price includes postage"
   },
@@ -14170,7 +14306,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|198750033687|0",
    "detail": "Free postage"
   },
@@ -14257,6 +14393,57 @@
    "mount": "sony-e",
    "seenAt": "2026-12-18T19:46:27.636Z",
    "sourceId": "v1|257016303447|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "meike-50mm-f1-8",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "new",
+   "price": 19990,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/267324756902?_skw=meike+Meike+50mm+F1.8&hash=item3e3dcc13a6%3Ag%3A9VgAAeSwDFZqjZg0&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Meike 50mm F1.8 AF STM Vollformat Objektiv AF Festbrennweite Portrait für Sony E",
+   "seller": "ayex",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|267324756902|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "meike-50mm-f1-8",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "new",
+   "price": 19990,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/257016264390?_skw=meike+Meike+50mm+F1.8&hash=item3bd75cf6c6%3Ag%3AZVAAAeSw4C1qjZl1&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Meike 50mm F1.8 AF STM Vollformat Objektiv Festbrennweite Portrait für Nikon Z",
+   "seller": "ayex",
+   "inStock": true,
+   "kit": false,
+   "mount": "nikon-z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|257016264390|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "meike-50mm-f1-8",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "new",
+   "price": 19990,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/267324757006?_skw=meike+Meike+50mm+F1.8&hash=item3e3dcc140e%3Ag%3AQcUAAeSwcXFqkWGr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Meike 50mm F1.8 AF STM Vollformat Objektiv Festbrennweite Portrait Panasonic L",
+   "seller": "ayex",
+   "inStock": true,
+   "kit": false,
+   "mount": null,
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|267324757006|0",
    "detail": "Free postage"
   },
   {
@@ -15460,7 +15647,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|237247625616|0",
    "detail": "Free postage"
   },
@@ -15477,7 +15664,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|227662095569|0",
    "detail": "Price includes postage"
   },
@@ -15494,7 +15681,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|227502768677|0",
    "detail": "Price includes postage"
   },
@@ -15511,7 +15698,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|336797325615|0",
    "detail": "Free postage"
   },
@@ -15528,7 +15715,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|178174320765|0",
    "detail": "Free postage"
   },
@@ -15545,7 +15732,7 @@
    "inStock": true,
    "kit": false,
    "mount": null,
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|358188398242|0",
    "detail": "Price includes postage"
   },
@@ -17133,8 +17320,93 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-z",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|358763104280|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "nikon-z-28-400mm-f4-8-vr",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 93769,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/138016105941?_skw=nikon+NIKKOR+Z+28-400mm+f%2F4-8+VR&hash=item202266a5d5%3Ag%3AbEEAAeSwc99rJEDz&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Nikon NIKKOR Z 28-400mm f/4-8 VR, Garantie bis Mai 2029, OVP, aus 1. Hand",
+   "seller": "desta22",
+   "inStock": true,
+   "kit": false,
+   "mount": "nikon-z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|138016105941|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "nikon-z-28-400mm-f4-8-vr",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "open-box",
+   "price": 95769,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/189000172909?_skw=nikon+NIKKOR+Z+28-400mm+f%2F4-8+VR&hash=item2c0149c56d%3Ag%3ApiAAAeSwy0lqnunL&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Nikon NIKKOR Z 28-400mm f/4-8 VR Autofokus Nikon Z 77mm Geli OVP",
+   "seller": "thobra_7466",
+   "inStock": true,
+   "kit": false,
+   "mount": "nikon-z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|189000172909|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "nikon-z-28-400mm-f4-8-vr",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 101699,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/267875183755?_skw=nikon+NIKKOR+Z+28-400mm+f%2F4-8+VR&hash=item3e5e9aec8b%3Ag%3AGrAAAeSwDlFrJBXB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Nikon NIKKOR Z 28-400mm F4-8 VR gebraucht ",
+   "seller": "vaenne_maennchen",
+   "inStock": true,
+   "kit": false,
+   "mount": "nikon-z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|267875183755|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "nikon-z-28-400mm-f4-8-vr",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 107190,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/237067204160?_skw=nikon+NIKKOR+Z+28-400mm+f%2F4-8+VR&hash=item37324e7640%3Ag%3AkzIAAeSwWCxqzhOK&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "NIKON Telezoom Objektiv 28-400mm f/4-8 VR Z-Bajonett + Gegenlichtblende B-WARE",
+   "seller": "favorio",
+   "inStock": true,
+   "kit": false,
+   "mount": "nikon-z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|237067204160|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "nikon-z-28-400mm-f4-8-vr",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "new",
+   "price": 119949,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/267786936896?_skw=nikon+NIKKOR+Z+28-400mm+f%2F4-8+VR&hash=item3e59586240%3Ag%3AYGMAAeSwPpxqHHc2&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Nikon Nikkor Z 28-400mm F/4-8 VR Objektiv",
+   "seller": "video*game*source",
+   "inStock": true,
+   "kit": false,
+   "mount": "nikon-z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|267786936896|0",
    "detail": "Price includes postage"
   },
   {
@@ -17303,7 +17575,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-z",
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|177394487794|0",
    "detail": "Free postage"
   },
@@ -18129,7 +18401,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-z",
-   "seenAt": "2026-12-18T19:46:27.636Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|137983318277|0",
    "detail": "Free postage"
   },
@@ -18146,7 +18418,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-z",
-   "seenAt": "2026-12-18T19:46:27.636Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860244574123|0",
    "detail": "Price includes postage"
   },
@@ -18163,7 +18435,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-z",
-   "seenAt": "2026-12-18T19:46:27.636Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860244575576|0",
    "detail": "Price includes postage"
   },
@@ -18180,7 +18452,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-z",
-   "seenAt": "2026-12-18T19:46:27.636Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|336794049174|0",
    "detail": "Free postage"
   },
@@ -18197,7 +18469,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-z",
-   "seenAt": "2026-12-18T19:46:27.636Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|307340214155|0",
    "detail": "Price includes postage"
   },
@@ -18214,7 +18486,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-z",
-   "seenAt": "2026-12-18T19:46:27.636Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|307340214154|0",
    "detail": "Price includes postage"
   },
@@ -18231,7 +18503,7 @@
    "inStock": true,
    "kit": false,
    "mount": "nikon-z",
-   "seenAt": "2026-12-18T19:46:27.636Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860236101191|0",
    "detail": "Price includes postage"
   },
@@ -19054,7 +19326,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|407381074469|0",
    "detail": "Price includes postage"
   },
@@ -19127,6 +19399,23 @@
    "seenAt": "2026-12-18T05:25:26.768Z",
    "sourceId": "v1|267172825771|0",
    "detail": "Price includes postage"
+  },
+  {
+   "product": "om-system-m-zuiko-digital-ed-150-600mm-f5-0-6-3-is",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 229900,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/205243673960?_skw=OM+System+M.Zuiko+Digital+ED+150-600mm+F5.0-6.3+IS&hash=item2fc979ed68%3Ag%3ArIgAAOSw9Rxnk4ex&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "OM System M.Zuiko Digital ED 150-600mm F5.0-6.3 IS",
+   "seller": "fotoheibel",
+   "inStock": true,
+   "kit": false,
+   "mount": "micro-four-thirds",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|205243673960|0",
+   "detail": "Free postage"
   },
   {
    "product": "om-system-m-zuiko-digital-ed-20mm-f1-4-pro",
@@ -19317,21 +19606,55 @@
    "detail": "Free postage"
   },
   {
-   "product": "om-system-om-3",
+   "product": "om-system-om-1-mark-ii",
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
-   "price": 149999,
+   "price": 189999,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/336943466569?_skw=OM+System+OM-3&hash=item4e73654849%3Ag%3AbHwAAeSw7AprIUq0&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "OM SYSTEM OM-3 Gehäuse silber wie neu, nur ca. 990 Auslösungen #52282**",
+   "url": "https://www.ebay.de/itm/920257386630?_skw=OM+System+OM-1+Mark+II&hash=itemd6439d5886%3Ag%3AGH0AAeSwDzhrJPIx&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "OM SYSTEM OM-1 Mark II Gehäuse Retoure, nur ca. 1330 Auslösungen #52237**",
    "seller": "foto-mundus",
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-18T05:25:26.768Z",
-   "sourceId": "v1|336943466569|0",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|920257386630|0",
    "detail": "Free postage"
+  },
+  {
+   "product": "om-system-om-1-mark-ii",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "open-box",
+   "price": 194999,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/327508012822?_skw=OM+System+OM-1+Mark+II&hash=item4c40ffaf16%3Ag%3AIIEAAeSwSwxrH%7E4Q&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "OM SYSTEM OM-1 Mark II Gehäuse NEU #52239",
+   "seller": "foto-mundus",
+   "inStock": true,
+   "kit": false,
+   "mount": "micro-four-thirds",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|327508012822|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "om-system-om-1-mark-ii",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "open-box",
+   "price": 211905,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/860137692933?_skw=OM+System+OM-1+Mark+II&hash=itemc844339f05%3Ag%3A1dAAAeSwVuNrGSQc&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "OM System OM-1 Mark II neuwertiger Rückläufer, 2 Jahre Garantie",
+   "seller": "calumet-photo-video",
+   "inStock": true,
+   "kit": false,
+   "mount": "micro-four-thirds",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|860137692933|0",
+   "detail": "Price includes postage"
   },
   {
    "product": "om-system-om-3",
@@ -19340,13 +19663,13 @@
    "condition": "open-box",
    "price": 152999,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/920246890074?_skw=OM+System+OM-3&hash=itemd642fd2e5a%3Ag%3APTcAAeSwXf9rHR3r&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "url": "https://www.ebay.de/itm/920246890074?_skw=OM+System+OM-3&hash=itemd642fd2e5a%3Ag%3AGT0AAeSwQx9rJPIM&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "OM SYSTEM OM-3 Gehäuse Ausstellungsstück, nur ca. 670 Auslösungen #52175**",
    "seller": "foto-mundus",
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|920246890074|0",
    "detail": "Free postage"
   },
@@ -19363,7 +19686,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|257853457754|0",
    "detail": "Free postage"
   },
@@ -19380,7 +19703,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|206628987718|0",
    "detail": "Price includes postage"
   },
@@ -19397,7 +19720,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|267848378335|0",
    "detail": "Free postage"
   },
@@ -19414,7 +19737,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|900098470265|0",
    "detail": "Free postage"
   },
@@ -19431,7 +19754,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-18T05:25:26.768Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|138007528606|0",
    "detail": "Price includes postage"
   },
@@ -19448,7 +19771,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|820467391764|0",
    "detail": "Free postage"
   },
@@ -19459,13 +19782,13 @@
    "condition": "used",
    "price": 94134,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860094108605?_skw=OM+System+OM-5+Mark+II&hash=itemc8419a93bd%3Ag%3AdQYAAeSwQt5rIUKx&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "url": "https://www.ebay.de/itm/860094108605?_skw=OM+System+OM-5+Mark+II&hash=itemc8419a93bd%3Ag%3A9-kAAeSwW7FrJUTp&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "OM System OM-5 Mark II (silber) ca. 3.000 Ausl. Kamera",
    "seller": "calumet-photo-video",
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860094108605|0",
    "detail": "Price includes postage"
   },
@@ -19482,7 +19805,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860196326332|0",
    "detail": "Price includes postage"
   },
@@ -19499,7 +19822,7 @@
    "inStock": true,
    "kit": false,
    "mount": "micro-four-thirds",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|206737813336|0",
    "detail": "Price includes postage"
   },
@@ -19942,12 +20265,12 @@
    "title": "Panasonic LUMIX G 42,5mm f/1,7 ASPH POWER O.I.S. AF m43 H-HS043",
    "seller": "sadest",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "micro-four-thirds",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|880127638184|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "panasonic-lumix-g-macro-30mm-f2-8-asph-mega-o-i-s",
@@ -19960,12 +20283,12 @@
    "title": "Panasonic LUMIX G MACRO 30mm F2.8 ASPH MEGA O.I.S. Schwarze Linse H-HS030",
    "seller": "miarbelle",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "micro-four-thirds",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|820462565316|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "panasonic-lumix-g-macro-30mm-f2-8-asph-mega-o-i-s",
@@ -19978,12 +20301,12 @@
    "title": "Panasonic Lumix G Macro 30mm F2.8 Mega O.I.S. Asph. Objektiv Top In Ovp",
    "seller": "seevetalpicker",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "micro-four-thirds",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|820078158632|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "panasonic-lumix-g-macro-30mm-f2-8-asph-mega-o-i-s",
@@ -19996,12 +20319,12 @@
    "title": "Panasonic Lumix G Macro 30mm F2.8 Mega O.I.S. Asph. Objektiv",
    "seller": "video*game*source",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "micro-four-thirds",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|357947917305|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "panasonic-lumix-g-macro-30mm-f2-8-asph-mega-o-i-s",
@@ -20014,12 +20337,12 @@
    "title": "Panasonic LUMIX G MACRO 30 mm / F2.8 ASPH. / MEGA O.I.S. Neuware vom Fachhändler",
    "seller": "fotoheibel",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "micro-four-thirds",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|206500088130|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "panasonic-lumix-g9",
@@ -20885,7 +21208,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|327510949652|0",
    "detail": "Free postage"
   },
@@ -20902,7 +21225,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|336836500727|0",
    "detail": "Free postage"
   },
@@ -21299,7 +21622,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|206771107703|0",
    "detail": "Price includes postage"
   },
@@ -21316,7 +21639,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|920127603349|0",
    "detail": "Free postage"
   },
@@ -21333,7 +21656,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860151527983|0",
    "detail": "Free postage"
   },
@@ -21350,7 +21673,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860217980675|0",
    "detail": "Price includes postage"
   },
@@ -22455,7 +22778,7 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|336676940142|0",
    "detail": "Price includes postage"
   },
@@ -23149,6 +23472,91 @@
    "detail": "Free postage"
   },
   {
+   "product": "sigma-500mm-f5-6-dg-dn-os-sports",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "open-box",
+   "price": 224999,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/377694937991?_skw=sigma+500mm+F5.6+DG+DN+OS+Sports&hash=item57f05f6387%3Ag%3AOpkAAeSwpfhqlrxz&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sigma 500mm F5.6 DG DN OS Sports Sony E Objektiv Supertele Kundenretoure MwSt",
+   "seller": "hajdishop",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|377694937991|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "sigma-500mm-f5-6-dg-dn-os-sports",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 269900,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/940047451781?_skw=sigma+500mm+F5.6+DG+DN+OS+Sports&hash=itemdadf31c685%3Ag%3AgykAAeSwqK9q4aUL&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sigma 500mm F5.6 DG DN OS Sports Sony E Vollformat Tele Festbrennweite Objektiv",
+   "seller": "fairdeals24",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|940047451781|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "sigma-50mm-f1-2-dg-dn-art",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 104900,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/880212595009?_skw=sigma+50mm+F1.2+DG+DN+Art&hash=itemccf0c25141%3Ag%3ADt4AAeSw63trIvs4&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sehr guter Zustand!- Sigma 50mm F/1,2 DG DN Art Leica L-Mount Objektiv - Händler",
+   "seller": "shop-steinert",
+   "inStock": true,
+   "kit": false,
+   "mount": "l-mount",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|880212595009|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "sigma-50mm-f1-2-dg-dn-art",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 110669,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/880197741138?_skw=sigma+50mm+F1.2+DG+DN+Art&hash=itemccefdfaa52%3Ag%3Ao4MAAeSwiE5rG%7Ehn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sigma 50mm F1.2 DG DN ART Objektiv für Sony E-Mount NEUwertig + OVP + 2J.GEWÄHR!",
+   "seller": "black-audioline",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|880197741138|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "sigma-50mm-f1-2-dg-dn-art",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 120590,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/128092558321?_skw=sigma+50mm+F1.2+DG+DN+Art&hash=item1dd2e953f1%3Ag%3ARUwAAeSwFjhqsk1Z&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "SIGMA ART 50MM F1.2 DG DN FÜR LEICA L-MOUNT, NEUWERTIGER ZUSTAND",
+   "seller": "fotowoeltje",
+   "inStock": true,
+   "kit": false,
+   "mount": "l-mount",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|128092558321|0",
+   "detail": "Price includes postage"
+  },
+  {
    "product": "sigma-50mm-f1-4-dg-dn-art",
    "kind": "lens",
    "retailer": "ebay-de",
@@ -23481,6 +23889,23 @@
    "detail": "Price includes postage"
   },
   {
+   "product": "sigma-70-200mm-f2-8-dg-dn-os-sports",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "open-box",
+   "price": 139999,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/327509778474?_skw=sigma+70-200mm+F2.8+DG+DN+OS+Sports&hash=item4c411aa02a%3Ag%3A%7EgMAAeSwb1trIXvf&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sigma Sports 70-200mm 2.8 DG DN OS für L-Mount Einzelstück #51314**",
+   "seller": "foto-mundus",
+   "inStock": true,
+   "kit": false,
+   "mount": "l-mount",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|327509778474|0",
+   "detail": "Free postage"
+  },
+  {
    "product": "sigma-70-200mm-f2-8-dg-os-hsm-sports",
    "kind": "lens",
    "retailer": "ebay-de",
@@ -23691,7 +24116,7 @@
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|880088885258|0",
    "detail": "Free postage"
   },
@@ -23702,13 +24127,13 @@
    "condition": "used",
    "price": 184698,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860094301543?_skw=sigma+Sigma+BF&hash=itemc8419d8567%3Ag%3A27YAAeSwH5FrAA8t&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "url": "https://www.ebay.de/itm/860094301543?_skw=sigma+Sigma+BF&hash=itemc8419d8567%3Ag%3A%7EIEAAeSw3glrJUTc&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Sigma BF silber gebraucht Zustand: Wie Neu",
    "seller": "calumet-photo-video",
    "inStock": true,
    "kit": false,
    "mount": "l-mount",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860094301543|0",
    "detail": "Price includes postage"
   },
@@ -24954,6 +25379,23 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
+   "price": 215000,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/147730642821?_skw=sony+a7CR&hash=item22656eb785%3Ag%3AqJcAAeSw-H5rGt0Q&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sony Alpha a7CR 61 MP Schwarz 2.300 Auslösungen Systemkamera OVP",
+   "seller": "linus.torvald",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|147730642821|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "sony-a7cr",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "used",
    "price": 218619,
    "currency": "EUR",
    "url": "https://www.ebay.de/itm/237249983069?_skw=sony+a7CR&hash=item373d33725d%3Ag%3AVdUAAeSw05Nqx1ua&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
@@ -24962,26 +25404,9 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|237249983069|0",
    "detail": "Price includes postage"
-  },
-  {
-   "product": "sony-a7cr",
-   "kind": "camera",
-   "retailer": "ebay-de",
-   "condition": "used",
-   "price": 225000,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/147730642821?_skw=sony+a7CR&hash=item22656eb785%3Ag%3AqJcAAeSw-H5rGt0Q&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Sony Alpha a7CR 61 MP Schwarz 2.300 Auslösungen Systemkamera OVP",
-   "seller": "linus.torvald",
-   "inStock": true,
-   "kit": false,
-   "mount": "sony-e",
-   "seenAt": "2026-12-16T19:28:55.350Z",
-   "sourceId": "v1|147730642821|0",
-   "detail": "Free postage"
   },
   {
    "product": "sony-a7cr",
@@ -24996,9 +25421,43 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|227582896966|0",
    "detail": "Free postage"
+  },
+  {
+   "product": "sony-a7r-iii",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 83818,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/860244569838?_skw=sony+a7R+III&hash=itemc84a926eee%3Ag%3A-AIAAeSwfBVrJUTZ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sony Alpha 7R III (schwarz) Kamera",
+   "seller": "calumet-photo-video",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|860244569838|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "sony-a7r-iii",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 83818,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/860244575181?_skw=sony+a7R+III&hash=itemc84a9283cd%3Ag%3AmLAAAeSwyCZrJUUF&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sony Alpha 7R III (schwarz) Kamera",
+   "seller": "calumet-photo-video",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|860244575181|0",
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-a7r-iii",
@@ -25013,43 +25472,9 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|880209328288|0",
    "detail": "Price includes postage"
-  },
-  {
-   "product": "sony-a7r-iii",
-   "kind": "camera",
-   "retailer": "ebay-de",
-   "condition": "used",
-   "price": 94999,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/840051712867?_skw=sony+a7R+III&hash=itemc396fbe363%3Ag%3A3poAAeSwqTlq21wt&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Sony Alpha 7R III (ILCE-7RM3) - 42,4MP - Systemkamera - Body",
-   "seller": "mali24h",
-   "inStock": true,
-   "kit": false,
-   "mount": "sony-e",
-   "seenAt": "2026-12-16T19:28:55.350Z",
-   "sourceId": "v1|840051712867|0",
-   "detail": "Free postage"
-  },
-  {
-   "product": "sony-a7r-iii",
-   "kind": "camera",
-   "retailer": "ebay-de",
-   "condition": "used",
-   "price": 95000,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/257455910738?_skw=sony+a7R+III&hash=item3bf1916f52%3Ag%3ATW4AAeSwnxZp3SxO&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Sony Alpha A7 R III Sony A7 R Mark 3 - INKL 19% MwSt - NETTO 832€!",
-   "seller": "dr_house1088",
-   "inStock": true,
-   "kit": false,
-   "mount": "sony-e",
-   "seenAt": "2026-12-16T19:28:55.350Z",
-   "sourceId": "v1|257455910738|0",
-   "detail": "Free postage"
   },
   {
    "product": "sony-a7s",
@@ -25218,15 +25643,32 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "used",
+   "price": 177800,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/336946489158?_skw=sony+a9+II&hash=item4e73936746%3Ag%3AP-kAAeSwRwtrJAdD&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sony Alpha 9 II 24,2 MP Vollformat Systemkamera OVP",
+   "seller": "eschke",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|336946489158|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "sony-a9-ii",
+   "kind": "camera",
+   "retailer": "ebay-de",
+   "condition": "used",
    "price": 196395,
    "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860094303705?_skw=sony+a9+II&hash=itemc8419d8dd9%3Ag%3ALg8AAeSwJBtrIUKs&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "url": "https://www.ebay.de/itm/860094303705?_skw=sony+a9+II&hash=itemc8419d8dd9%3Ag%3A0ioAAeSw0XFrJUTm&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Sony Alpha 9 II (schwarz) ca. 200.800 Ausl. Kamera",
    "seller": "calumet-photo-video",
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|860094303705|0",
    "detail": "Price includes postage"
   },
@@ -25243,26 +25685,9 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|306682963373|0",
    "detail": "Free postage"
-  },
-  {
-   "product": "sony-a9-ii",
-   "kind": "camera",
-   "retailer": "ebay-de",
-   "condition": "used",
-   "price": 212395,
-   "currency": "EUR",
-   "url": "https://www.ebay.de/itm/860094307669?_skw=sony+a9+II&hash=itemc8419d9d55%3Ag%3A0DQAAeSw9yprD-BR&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
-   "title": "Sony Alpha 9 II (schwarz) ca. 21.000 Ausl. Kamera",
-   "seller": "calumet-photo-video",
-   "inStock": true,
-   "kit": false,
-   "mount": "sony-e",
-   "seenAt": "2026-12-16T19:28:55.350Z",
-   "sourceId": "v1|860094307669|0",
-   "detail": "Price includes postage"
   },
   {
    "product": "sony-a9-ii",
@@ -25277,7 +25702,7 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|377694935748|0",
    "detail": "Free postage"
   },
@@ -25294,7 +25719,7 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|168482304062|0",
    "detail": "Free postage"
   },
@@ -25303,7 +25728,7 @@
    "kind": "camera",
    "retailer": "ebay-de",
    "condition": "new",
-   "price": 349900,
+   "price": 329900,
    "currency": "EUR",
    "url": "https://www.ebay.de/itm/127303791655?_skw=sony+a9+II&hash=item1da3e5b427%3Ag%3AJu8AAeSw5-5omvXf&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
    "title": "Sony Alpha 9 II Gehäuse, schwarz A9 Mark II ILCE9M2.CEC Body",
@@ -25311,7 +25736,7 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-16T19:28:55.350Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|127303791655|0",
    "detail": "Free postage"
   },
@@ -25326,12 +25751,12 @@
    "title": "Sony Zeiss FE 35mm F1.4 ZA Distagon T* OVP für E-Mount in sehr gutem Zustand",
    "seller": "wickedrunner",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|188893851769|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-e-10-18mm-f4-oss",
@@ -26679,12 +27104,12 @@
    "title": "Sony FE 24-240mm f/3,5-6,3 OSS #1802734",
    "seller": "foto_franz_gmbh",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|860211709788|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sony-fe-24-240mm-f3-5-6-3-oss",
@@ -26697,12 +27122,12 @@
    "title": "Sony FE 24-240mm f/3,5-6,3 OSS ✅ LIKE NEW, SEL24240, E Mount",
    "seller": "35mmdealer",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|307279304811|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-24-240mm-f3-5-6-3-oss",
@@ -26715,12 +27140,12 @@
    "title": "Sony FE 24-240mm F3.5-6.3 OSS E-Mount Objektiv, 1 Jahr Gewährleistung",
    "seller": "semavision-photo-tech",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|137999771342|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sony-fe-24-240mm-f3-5-6-3-oss",
@@ -26733,12 +27158,12 @@
    "title": "Sony SEL24240 24-240mm f/3.5-6.3 FE OSS Zoom-Objektiv Tele Alpha Nex Refurbished",
    "seller": "supreme1337",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|257750492725|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sony-fe-24-240mm-f3-5-6-3-oss",
@@ -26751,12 +27176,12 @@
    "title": "Sony FE 24-240mm f/3.5-6.3 OSS SEL24240 Reisezoom Objektiv E-Mount Refurbished",
    "seller": "supreme1337",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|257843455631|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sony-fe-24-240mm-f3-5-6-3-oss",
@@ -26769,12 +27194,80 @@
    "title": "Sony FE 24-240mm F3.5-6.3 OSS E-Mount Objektiv",
    "seller": "video*game*source",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|357001481472|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "sony-fe-24-50mm-f2-8-g",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 79190,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/820360934149?_skw=sony+FE+24-50mm+F2.8+G&hash=itembf01527305%3Ag%3AOmgAAeSwUfNq-ucS&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sony FE 24-50mm F2.8 G Objektiv Sony E Vollformat Standardzoom Weitwinkel B-WARE",
+   "seller": "favorio",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|820360934149|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "sony-fe-24-50mm-f2-8-g",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 80000,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/860061964520?_skw=sony+FE+24-50mm+F2.8+G&hash=itemc83fb018e8%3Ag%3Ayr0AAeSwb7Nq1iPs&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sony FE 24-50 mm f/2,8 G #6348300",
+   "seller": "foto_franz_gmbh",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|860061964520|0",
+   "detail": "Free postage"
+  },
+  {
+   "product": "sony-fe-24-50mm-f2-8-g",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "used",
+   "price": 80618,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/860113885179?_skw=sony+FE+24-50mm+F2.8+G&hash=itemc842c857fb%3Ag%3AjR0AAeSwo1tq67IN&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sony FE 24-50mm F2.8 G (SEL2450G) | Neuwertig | OVP | Rechnung 06/2026",
+   "seller": "sihasl-5",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|860113885179|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "sony-fe-24-50mm-f2-8-g",
+   "kind": "lens",
+   "retailer": "ebay-de",
+   "condition": "new",
+   "price": 98698,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/358324521070?_skw=sony+FE+24-50mm+F2.8+G&hash=item536dce486e%3Ag%3A6h8AAeSwFxxps9vH&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Sony FE 24-50mm F2.8 G E-Mount Objektiv",
+   "seller": "video*game*source",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|358324521070|0",
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-24-70mm-f2-8-gm-ii",
@@ -27106,12 +27599,12 @@
    "title": "Sony FE SEL28F20 28mm f/2 Weitwinkelobjektiv Sony E-Mount 49mm inkl. OVP & Geli",
    "seller": "fabfabrud",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|227663166716|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-28mm-f2",
@@ -27124,12 +27617,12 @@
    "title": "Sony FE 28mm F2 gebraucht Zustand: Akzeptabel",
    "seller": "calumet-photo-video",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|860137698802|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-28mm-f2",
@@ -27142,12 +27635,12 @@
    "title": "Sony FE 28mm f/2 Weitwinkel-Objektiv Autofokus für Sony E-Mount",
    "seller": "8293thomas",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|900166806151|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-28mm-f2",
@@ -27160,12 +27653,12 @@
    "title": "✅ ✅ Sony Alpha SEL28F20 28 mm F/2.0 FE Objektiv✅  E-Mount ✅ ✅",
    "seller": "*tigicams*",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|388376379400|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sony-fe-28mm-f2",
@@ -27178,12 +27671,12 @@
    "title": "Sony SEL28F20 28mm F/2.0 FE für E-Mount",
    "seller": "*tigicams*",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|388557817191|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sony-fe-28mm-f2",
@@ -27196,12 +27689,12 @@
    "title": "✅ ✅ Sony Alpha SEL28F20 28 mm F/2.0 FE Objektiv✅  E-Mount ✅ ✅",
    "seller": "*tigicams*",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|388557839907|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sony-fe-28mm-f2",
@@ -27214,12 +27707,12 @@
    "title": "Sony SEL-28F20 Objektiv 28mm Festbrennweite, f/2 ASPH,Vollformat E-Mount NEU OVP",
    "seller": "nexxxtshop",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|284386202792|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-35mm-f1-4-gm",
@@ -27432,7 +27925,7 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|227636863163|0",
    "detail": "Free postage"
   },
@@ -27961,12 +28454,12 @@
    "title": "Sony FE 90 mm f 2.8 MACRO G OSS",
    "seller": "delight-rental-services",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|287756192816|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-90mm-f2-8-macro-g-oss",
@@ -27979,12 +28472,12 @@
    "title": "Sony FE 90 mm f 2.8 MACRO G OSS",
    "seller": "delight-rental-services",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|287756193290|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-90mm-f2-8-macro-g-oss",
@@ -27997,12 +28490,12 @@
    "title": "Sony FE 90mm f/2.8 Macro G OSS (SEL90M28G) – E-Mount Objektiv",
    "seller": "kostho2010",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|287793215965|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-90mm-f2-8-macro-g-oss",
@@ -28015,12 +28508,12 @@
    "title": "Sony SEL 90 mm F/2.8 Macro G OSS FE Objektiv für Sony schwarz Neu Rechnung",
    "seller": "electronic-store-nr.1",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|860221496719|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "sony-fe-90mm-f2-8-macro-g-oss",
@@ -28033,12 +28526,12 @@
    "title": "Sony FE 90mm F2.8 Macro G OSS SEL90M28G – NEU & unbenutzt – OVP",
    "seller": "hamburger61",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|407411180789|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-90mm-f2-8-macro-g-oss",
@@ -28051,12 +28544,12 @@
    "title": "Sony FE 90mm F2.8 Macro G OSS E-Mount Objektiv",
    "seller": "video*game*source",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|267302199132|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "sony-fe-pz-16-35mm-f4-g",
@@ -28122,7 +28615,7 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|206773504868|0",
    "detail": "Price includes postage"
   },
@@ -31498,6 +31991,23 @@
    "product": "viltrox-af-85mm-f1-4-pro",
    "kind": "lens",
    "retailer": "ebay-de",
+   "condition": "open-box",
+   "price": 40669,
+   "currency": "EUR",
+   "url": "https://www.ebay.de/itm/168936433581?_skw=viltrox+AF+85mm+F1.4+Pro&hash=item27556567ad%3Ag%3AtEwAAeSw5UBrHUZv&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339155912&customid=&toolid=10049",
+   "title": "Viltrox AF 85mm F1.4 Pro FE für Sony E-Mount OVP - Neu!",
+   "seller": "leuchtturmwaerter77",
+   "inStock": true,
+   "kit": false,
+   "mount": "sony-e",
+   "seenAt": "2026-12-19T00:30:50.126Z",
+   "sourceId": "v1|168936433581|0",
+   "detail": "Price includes postage"
+  },
+  {
+   "product": "viltrox-af-85mm-f1-4-pro",
+   "kind": "lens",
+   "retailer": "ebay-de",
    "condition": "used",
    "price": 41269,
    "currency": "EUR",
@@ -31507,7 +32017,7 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|920184530601|0",
    "detail": "Price includes postage"
   },
@@ -31524,7 +32034,7 @@
    "inStock": true,
    "kit": false,
    "mount": "sony-e",
-   "seenAt": "2026-12-18T12:47:35.742Z",
+   "seenAt": "2026-12-19T00:30:50.126Z",
    "sourceId": "v1|358762999088|0",
    "detail": "Free postage"
   },
@@ -31539,12 +32049,12 @@
    "title": "ZEISS Batis 2/25 Objektiv für Sony Vollformat-Systemkameras (E-Mount)",
    "seller": "cardoeh_0",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|800809631201|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "zeiss-batis-2-25",
@@ -31557,12 +32067,12 @@
    "title": "ZEISS Batis 2/25 Objektiv für Sony Vollformat-Systemkameras (E-Mount) - Schwarz",
    "seller": "drwheil",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|278329553688|0",
-   "detail": "Price includes postage",
-   "stale": true
+   "detail": "Price includes postage"
   },
   {
    "product": "zeiss-batis-2-25",
@@ -31575,12 +32085,12 @@
    "title": "ZEISS Batis 2/25 Sony E-Mount",
    "seller": "fotohauszachariasoutlet",
    "inStock": false,
+   "stale": true,
    "kit": false,
    "mount": "sony-e",
    "seenAt": "2026-12-15T15:25:58.632Z",
    "sourceId": "v1|358695473533|0",
-   "detail": "Free postage",
-   "stale": true
+   "detail": "Free postage"
   },
   {
    "product": "zeiss-batis-2-40-cf",
