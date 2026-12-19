@@ -1,4 +1,5 @@
 "use client";
+import { ADS_ON } from "@/lib/traffic-gate";
 
 // Ad cards in the gutters beside the page (owner, 2026-12-06: "embedded eBay ad listings on the left and right … cards that
 // blend into the background"). The same component as KaeYoung and Scent. It reads the visitor's market from /rails/<market>
@@ -13,7 +14,7 @@ const PER_SIDE = 2;
 /** A row with fewer live tiles than this is not drawn (lib/side-rails.ts MIN_TILES). */
 const MIN_TILES = 2;
 /** Side cards are a placement of their own: the tag says "side-", not "inline-", so clicks read apart in the reports. */
-export const SIDE_RAILS_ON = true;
+export const SIDE_RAILS_ON = (true) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 function sideHref(href: string, kind: "ebay" | "amazon"): string {
   return href.replace(`inline-${kind}`, `side-${kind}`);

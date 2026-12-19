@@ -1,4 +1,5 @@
 "use client";
+import { ADS_ON } from "@/lib/traffic-gate";
 
 import Link from "next/link";
 import OutboundLink from "./OutboundLink";
@@ -34,7 +35,7 @@ export function blockTiles(rails: Pick<Rails, "ebay" | "amazon">): BlockTile[] {
 const TILE = "group flex h-full flex-col rounded-lg border border-line bg-surface p-3 no-underline transition-colors hover:border-subtle hover:no-underline";
 
 /** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
-export const INLINE_ADS_ON = false;
+export const INLINE_ADS_ON = (false) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export default function InlineAds() {
   if (!INLINE_ADS_ON) return null;

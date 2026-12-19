@@ -1,4 +1,5 @@
 "use client";
+import { POPUPS_ON } from "@/lib/traffic-gate";
 // CamCompare's takeover pop-up (owner, 2026-12-16: "apply the optimal recommendation to all our other sites too", "All sites should
 // have popups", by the programmes each site has: here eBay, never Amazon in a pop-up). The rules are lib/takeover-kit.ts, shared
 // with the other sites. No Premium here. Tiles: /takeover-tiles/<market> (lib/takeover-tiles.ts, static, built per market).
@@ -7,7 +8,7 @@ import { TakeoverKit, type KitConfig, type KitTile } from "./TakeoverKit";
 import { useMarket } from "@/lib/market-client";
 
 // Off since 19 Dec 2026 (owner: "Tone it down"; the pop-up retention read found weak tile clicks here). Kit k3.
-export const SITE_TAKEOVER_ON = false;
+export const SITE_TAKEOVER_ON = (false) && POPUPS_ON; // traffic gate (owner, 19 Dec 2026)
 
 const all = new Map<string, string>();
 const loaded = new Map<string, Promise<KitTile[]>>();
