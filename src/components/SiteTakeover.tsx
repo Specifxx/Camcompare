@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { TakeoverKit, type KitConfig, type KitTile } from "./TakeoverKit";
 import { useMarket } from "@/lib/market-client";
 
-export const SITE_TAKEOVER_ON = true;
+// Off since 19 Dec 2026 (owner: "Tone it down"; the pop-up retention read found weak tile clicks here). Kit k3.
+export const SITE_TAKEOVER_ON = false;
 
 const all = new Map<string, string>();
 const loaded = new Map<string, Promise<KitTile[]>>();
