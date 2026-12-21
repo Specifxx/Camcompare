@@ -14,7 +14,8 @@ const PER_SIDE = 2;
 /** A row with fewer live tiles than this is not drawn (lib/side-rails.ts MIN_TILES). */
 const MIN_TILES = 2;
 /** Side cards are a placement of their own: the tag says "side-", not "inline-", so clicks read apart in the reports. */
-export const SIDE_RAILS_ON = (true) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
+// Side rails OFF (owner, 2026-12-21: "too much of us, repels people"; 6-20 Dec they earned A$128 tagged). Flip to true to restore.
+export const SIDE_RAILS_ON = (false) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 function sideHref(href: string, kind: "ebay" | "amazon"): string {
   return href.replace(`inline-${kind}`, `side-${kind}`);
