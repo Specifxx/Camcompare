@@ -2855,3 +2855,8 @@ flagship sites ... can have those pop-up ads." Flagships (RiftCompare, DexCompar
 After "I want all the intrusive stuff removed", the owner took our recommendation: the floating Feedback button is off
 (`FEEDBACK_FLOAT_ON = false`), so nothing floats over the page. Feedback stays inline: the footer's "Was this page useful?" line
 and the /feedback (or /contact) page.
+
+## 2026-12-22: Released the same day, on the owner's yes
+
+The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
+these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
