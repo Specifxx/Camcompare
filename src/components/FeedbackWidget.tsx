@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from "react";
 import { isFeedbackHiddenPath, rememberPage } from "@/lib/feedback-kinds";
 import FeedbackForm from "./FeedbackForm";
 
-export default function FeedbackWidget({ connected }: { connected: boolean }) {
+function FeedbackWidgetOn({ connected }: { connected: boolean }) {
   const pathname = usePathname() ?? "/";
   const hiddenHere = isFeedbackHiddenPath(pathname);
   const [open, setOpen] = useState(false);
@@ -163,4 +163,12 @@ export default function FeedbackWidget({ connected }: { connected: boolean }) {
       )}
     </div>
   );
+}
+
+// The floating Feedback button is OFF (owner, 2026-12-22: "I want all the intrusive stuff removed", then "make it better"):
+// nothing floats over the page. Feedback stays one tap away inline: the footer's "Was this page useful?" line and /feedback.
+export const FEEDBACK_FLOAT_ON: boolean = false;
+
+export default function FeedbackWidget({ connected }: { connected: boolean }) {
+  return FEEDBACK_FLOAT_ON ? <FeedbackWidgetOn connected={connected} /> : null;
 }
