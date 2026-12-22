@@ -1,5 +1,6 @@
 import DealVotes from "@/components/community/DealVotes";
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import AdOrPromo from "@/components/ebay/AdOrPromo";
 import { AD_SLOTS } from "@/lib/ads";
@@ -168,6 +169,8 @@ export default function DealsView({ market: m, blackFriday: bfPage = false, cybe
   const cur = MARKETS[m].currency;
   const { newDrops, usedDrops, savings, gaps, newBargains, usedBargains, empty } = deals(m);
   const updated = offersGeneratedAt(m);
+  // The seasonal sale pages in season: this page is their way in (crawl audit, 2026-12-22: only the sitemap led to them).
+  const inSeason = salesInSeason(CORE_SALES, new Date().toISOString().slice(0, 10)).filter((s) => s.slug !== sale);
   return (
     <div className="flex flex-col gap-10">
       <div>
@@ -176,7 +179,7 @@ export default function DealsView({ market: m, blackFriday: bfPage = false, cybe
           From our own record of the lowest in-stock price at each retailer: today against the launch RRP, the typical used price and a week ago. No sponsored placements.
           {updated ? ` Prices checked ${new Date(updated).toUTCString().slice(5, 16)}.` : ""}
         </p>
-        <p className="mt-1 text-sm"><Link href={marketPath(m, "/board")} prefetch={false}>Deals board (plain HTML)</Link></p>
+        <p className="mt-1 text-sm"><Link href={marketPath(m, "/board")} prefetch={false}>Deals board (plain HTML)</Link>{inSeason.map((s) => <Fragment key={s.slug}> · <Link href={marketPath(m, `/${s.slug}`)} prefetch={false}>{s.linkLabel}</Link></Fragment>)}</p>
       </div>
       {empty && (
         <p className="card p-6 text-sm text-muted">

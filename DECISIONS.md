@@ -2817,6 +2817,13 @@ repo of the programme) watches every element with `data-ad` or `data-place` and 
 view when it is half in view, from 1 page view in 5 (Vercel bills per event; a reader multiplies by w). `AdSeenTracker` in the
 layout starts it on each page view. Hidden placements never count. Rift Compare's placement table reads it beside buy_click.
 
+## 2026-12-22: Crawl audit: pages Google can read whole, and reach
+
+Bill: "I want fully optimised for crawling", and visitors first. From a crawl of the network's sites as phone and desktop Google.
+
+- **Long lists are sent once.** A list drawn by a server component goes out twice: as HTML, then again as React's data. Google reads only the first 2 MB (uncompressed) of a page. /used was 2.96 MB (US), and is now 1.67 MB. The rows are now a `"use client"` component fed plain values: the server still writes the same HTML, but the data is only the values. Keep long lists that way; `tests/used-guide.test.ts`.
+- **The seasonal pages have a way in.** /boxing-day, /january-sales and /lunar-new-year were in the sitemap with no followed link to them. The deals page links whichever is in season (`salesInSeason`), as one quiet text line.
+
 ## 2026-12-19: calmer pop-ups (owner)
 
 A visitor wrote that a site of ours was "really annoying … mandatory pop up ads, with countdown timers … avoid it". The owner: "make

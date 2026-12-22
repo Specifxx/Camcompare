@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ProductThumb from "@/components/ProductThumb";
 import QuickViewHost from "@/components/QuickView";
-import EbayText from "@/components/ebay/EbayText";
-import { quickViewAttrs } from "@/lib/quickview";
+import UsedTableRows from "@/components/UsedTableRows";
 import { brandName, displayName, historyFor, offersFor, offersGeneratedAt, productPath, publishedCameras, publishedLenses, type AnyProduct } from "@/lib/catalog";
 import { ebayLink } from "@/lib/ebay-links";
-import { price } from "@/lib/format";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { lowest } from "@/lib/offers";
 import { retailerQuery } from "@/lib/offer-rows";
@@ -60,7 +57,6 @@ export function usedMetadata(m: MarketCode): Metadata {
 }
 
 function Table({ rows, m, title, id }: { rows: UsedRow[]; m: MarketCode; title: string; id: string }) {
-  const cur = MARKETS[m].currency;
   if (!rows.length) return null;
   return (
     <section aria-labelledby={id}>
@@ -77,38 +73,23 @@ function Table({ rows, m, title, id }: { rows: UsedRow[]; m: MarketCode; title: 
             </tr>
           </thead>
           <tbody>
-            {rows.map(({ p, v, cheapest }) => {
-              const name = displayName(p.item, m);
-              const e = ebayLink(m, { query: retailerQuery(p, m), condition: "used" }, `used-${m}`, "used-ebay", "Used on eBay");
-              return (
-                <tr key={p.item.slug} className="border-t border-line align-middle">
-                  <td className="py-2 pr-3">
-                    <Link href={marketPath(m, productPath(p))} prefetch={false} {...quickViewAttrs(p.item.slug, m, name)} className="flex items-center gap-3 font-semibold">
-                      <ProductThumb slug={p.item.slug} alt={name} className="w-14 shrink-0" />
-                      <span>
-                        {name}
-                        <span className="block text-xs font-normal text-subtle">{brandName(p.item.brand)}</span>
-                      </span>
-                    </Link>
-                  </td>
-                  <td className="price py-2 pr-3 text-right font-bold">{price(v.value, cur)}</td>
-                  <td className="price py-2 pr-3 text-right text-muted">
-                    {price(v.low, cur)} to {price(v.high, cur)}
-                  </td>
-                  <td className="py-2 pr-3 text-right">
-                    {cheapest ? (
-                      <>
-                        <span className={`price font-semibold ${cheapest.price < v.value ? "text-buy" : ""}`}>{price(cheapest.price, cur)}</span>
-                        <span className="block text-xs text-subtle">{cheapest.store}</span>
-                      </>
-                    ) : (
-                      <span className="text-subtle">None in stock</span>
-                    )}
-                  </td>
-                  <td className="py-2 text-xs">{e && <EbayText link={e} product={p.item.slug} placement="used-ebay">{e.label}</EbayText>}</td>
-                </tr>
-              );
-            })}
+            <UsedTableRows
+              market={m}
+              rows={rows.map(({ p, v, cheapest }) => {
+                const e = ebayLink(m, { query: retailerQuery(p, m), condition: "used" }, `used-${m}`, "used-ebay", "Used on eBay");
+                return {
+                  slug: p.item.slug,
+                  path: productPath(p),
+                  name: displayName(p.item, m),
+                  brand: brandName(p.item.brand),
+                  typical: v.value,
+                  low: v.low,
+                  high: v.high,
+                  cheapest,
+                  ebay: e && { href: e.href, paid: e.paid, retailer: e.retailer },
+                };
+              })}
+            />
           </tbody>
         </table>
       </div>
