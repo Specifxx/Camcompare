@@ -4,7 +4,10 @@
 // catalog and offers files; no data source of its own.
 import type { Metadata } from "next";
 import Link from "next/link";
+import AnswerLine from "@/components/AnswerLine";
 import ProductCard from "@/components/ProductCard";
+import { mostWanted, wantedLine } from "@/lib/answer-lines";
+import { offersGeneratedAt } from "@/lib/catalog";
 import { digicamGroups, digicams, DIGICAM_OLD_BEFORE, olderDigicams, pricedIn } from "@/lib/curated";
 import { price } from "@/lib/format";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
@@ -33,6 +36,7 @@ export default function DigicamsView({ market: m }: { market: MarketCode }) {
     <div className="space-y-10">
       <header className="max-w-3xl">
         <h1 className="text-2xl font-extrabold tracking-tight">Digicams</h1>
+        <AnswerLine text={wantedLine(mostWanted(digicams(), m), m, offersGeneratedAt(m))} />
         <p className="mt-2 text-sm text-muted">
           Compact digital cameras with the lens built in: pocket point-and-shoots, the premium 1-inch classics and large-sensor street cameras. They&apos;re back, partly
           for the look: a flash-lit, slightly imperfect picture that doesn&apos;t look like a phone. Prices are today&apos;s cheapest at the stores we track in{" "}

@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { readBrands, readCameraFiles, readLensFiles, readMounts } from "./load";
 import type { Brand, Camera, Lens, LensCoverage, Mount, ProductKind, SensorFormat } from "./schema";
 import { readCredits, THUMBS_DIR, type ImageCredit } from "../images";
+import { plausibleUsedDay } from "../matching";
 import { readStorePhotos, type StorePhoto } from "../store-photos";
 import { MARKETS, type Currency, type MarketCode } from "../markets";
 import { readAmazonOffers, readHistory, readOffersFile, sortOffers, type HistoryPoint, type Offer } from "../offers";
@@ -68,8 +69,21 @@ function marketHistory(m: MarketCode): Map<string, HistoryPoint[]> {
   const c = load();
   if (c.history[m]) return c.history[m];
   const history = new Map<string, HistoryPoint[]>();
-  for (const d of readHistory(m)) for (const [slug, p] of Object.entries(d.prices)) if (c.bySlug.has(slug)) (history.get(slug) ?? history.set(slug, []).get(slug)!).push({ day: d.day, ...p });
+  for (const d of readHistory(m))
+    for (const [slug, p] of Object.entries(d.prices)) {
+      const known = c.bySlug.get(slug);
+      if (known) (history.get(slug) ?? history.set(slug, []).get(slug)!).push(honestDay({ day: d.day, ...p }, known, MARKETS[m].currency));
+    }
   return (c.history[m] = history);
+}
+
+/** The day without a used price that was an accessory's (matching.ts, plausibleUsedDay): its lowest, its middle, or both. */
+function honestDay(d: HistoryPoint, p: AnyProduct, currency: Currency): HistoryPoint {
+  if (p.kind !== "camera" || d.used === undefined) return d;
+  const ok = (minor: number) => plausibleUsedDay(p.item, d.day, minor, currency);
+  if (ok(d.used)) return d;
+  const { used: _, usedMid, usedN, ...rest } = d;
+  return usedMid !== undefined && ok(usedMid) ? { ...rest, usedMid, usedN } : rest;
 }
 
 export const publishedCameras = () => load().cameras;

@@ -2860,3 +2860,33 @@ and the /feedback (or /contact) page.
 
 The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
 these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
+
+## 2026-12-22: The first line answers, and an accessory is never the camera
+
+Bill, 22 Dec: "Im starting to realise how important AEO is so we need to focus" and "we need ai agents to come to our websites first
+before going directly to the merchant". Free ChatGPT answers from its own index: a page's title and about 200 characters from the
+heading on, not the meta description, and it opens no page. Ours held no price there.
+
+- **One sentence right under every h1** (`lib/answer-lines.ts`, `components/AnswerLine.tsx`): product, country, day of our last
+  check, price and store. A list page names the most WANTED product (the viral list, then what most stores have new), never the
+  lowest number on the page. On a list the next store must ask at most a fifth more (with no
+  second store, the launch price must be near); otherwise the page says nothing (the EU and Singapore deals pages today). eBay and Amazon are never "the store", a kit is never the body's
+  price, nothing is converted. The product page's older sentence in the price box said the same thing lower down and is gone.
+- **A compare page opens with its verdict** (`pairVerdict().short`: "Choose the EOS R6 Mark II for its native ISO … or the α7 IV for
+  its resolution and lower weight"). No price: the page is one for every market. The verdict now says strengths, not row labels
+  ("lower weight", not "weight (with battery)").
+- Titles, h1s and descriptions are unchanged (title freeze to 25 December). `tests/answer-lines.test.ts`.
+
+Reading those lines on the day's prices showed "cheapest" prices that were a cage, a battery, a viewfinder or a Zeiss "ZF" lens read as
+the camera. All 25,751 stored offers were read again with the old and the new matcher: 94 are now refused, each read by eye, and they set
+48 lowest prices (EU 30, US 9, UK 5, AU 4). Fujifilm X100V in Europe €249.99 (a teleconverter) → €1,199; Ricoh GR IIIx in the UK £113.92
+(a viewfinder) → £890.75; Leica SL2 in Europe €905.90 (a film Leicaflex) → €6,806.99; Nikon Zf in the US $685 (a Zeiss ZF lens) →
+$1,476.24.
+
+- **eBay.de is the EU's marketplace and the matcher knew no German.** "für" names what a thing fits: 27 of the 28 EU camera listings
+  that said it were accessories. The German nouns count only before "mit", "inkl.", "+" or a comma: what follows comes with the camera.
+- **Add-ons that carry the camera's name** ("GO 3S Action Pod", "X100F Tele Conversion Lens TCL-X100 II") are refused unless the
+  title said "camera" or "with" first. Rules only refuse; every title is in `tests/matching.test.ts`, with real cameras that must pass.
+- **History keeps a wrong price for 90 days** (the "typical used price" of a DJI Osmo Action 6 was €55.99), and `data/` is never
+  edited by hand. `plausibleUsedDay` leaves out, on reading, a used camera price under 33% of launch in its first four years, 29% to
+  six, 17% to eight. The lowest honest one that day asked 36%.

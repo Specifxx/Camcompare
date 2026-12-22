@@ -1,7 +1,10 @@
 // /cameras/type/<type> and /cameras/sensor/<sensor> (and each market's copy): see lib/hubs.ts.
 import type { Metadata } from "next";
 import Link from "next/link";
+import AnswerLine from "@/components/AnswerLine";
 import ProductCard from "@/components/ProductCard";
+import { camerasOf, mostWanted, wantedLine } from "@/lib/answer-lines";
+import { offersGeneratedAt } from "@/lib/catalog";
 import { price } from "@/lib/format";
 import { hubData, hubFacts, hubFor, hubPath, hubIndexable, hubsOf, liveHubs, HUB_INDEX_MIN, type HubKind } from "@/lib/hubs";
 import { breadcrumb, ldJson } from "@/lib/jsonld";
@@ -43,6 +46,7 @@ export default function HubView({ kind, hubKey, market: m }: { kind: HubKind; hu
     <div className="space-y-8">
       <header className="max-w-3xl">
         <h1 className="text-2xl font-extrabold tracking-tight">{name}: prices at {MARKETS[m].name} stores</h1>
+        <AnswerLine text={wantedLine(mostWanted(camerasOf(d.cameras), m), m, offersGeneratedAt(m))} />
         <p className="mt-2 text-sm text-muted">
           {h.blurb} {hubFacts(h, d, m)} Cheapest first, no paid placement. Want to filter by budget or brand?{" "}
           <Link href={marketPath(m, "/cameras")} prefetch={false}>

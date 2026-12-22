@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideThumb } from "@/components/GuideThumb";
 import ProductThumb from "@/components/ProductThumb";
+import AnswerLine from "@/components/AnswerLine";
 import QuickViewHost from "@/components/QuickView";
 import SearchBox from "@/components/SearchBox";
 import DealVotes from "@/components/community/DealVotes";
@@ -22,6 +23,7 @@ import { readDealLog, type DealEntry } from "@/lib/deal-log";
 import { isAmazonOffer } from "@/lib/offers";
 import { packKind } from "@/lib/offer-rows";
 import { price } from "@/lib/format";
+import { mostWanted, wantedLine } from "@/lib/answer-lines";
 import { digicams, gadgets } from "@/lib/curated";
 import { latestGuides } from "@/lib/guides";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
@@ -228,12 +230,13 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
         <h1 id="hero-title" className="mx-auto mt-5 max-w-3xl text-[2.35rem] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-6xl">
           Camera &amp; lens prices, compared. <span className="text-gradient">Best deals first.</span>
         </h1>
+        <AnswerLine text={wantedLine(mostWanted(cameras, m), m, generatedAt)} className="mx-auto mt-4 sm:text-base" />
         {/* On a phone the note and the market chips pushed every product below the first screen (2026-12-16, "clunky"); the
             header's market switcher stays, and the note shows from sm up. */}
         <div className="mx-auto mt-4 hidden max-w-xl justify-center text-[15px] sm:flex sm:text-base">
           <MakersNote board={board} place={PLACE[m]} />
         </div>
-        <p className="mt-3 text-xs text-subtle">
+        <p className="mt-3 hidden text-xs text-subtle sm:block">
           {all.length.toLocaleString("en-US")} cameras &amp; lenses · {storeCount} stores in {PLACE[m]} · prices in {cur}
         </p>
         <div className="mt-5 hidden sm:block">

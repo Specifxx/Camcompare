@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import AdOrPromo from "@/components/ebay/AdOrPromo";
+import AnswerLine from "@/components/AnswerLine";
 import { AD_SLOTS } from "@/lib/ads";
 import Browser from "@/components/Browser";
 import CatalogIndex from "@/components/CatalogIndex";
-import { brands, mounts, publishedCameras, publishedLenses } from "@/lib/catalog";
+import { mostWanted, wantedLine } from "@/lib/answer-lines";
+import { brands, mounts, offersGeneratedAt, publishedCameras, publishedLenses } from "@/lib/catalog";
 import { itemListLd, ldJson } from "@/lib/jsonld";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
@@ -26,6 +28,7 @@ export default function BrowseView({ kind, market: m }: { kind: "camera" | "lens
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(itemListLd(list.map((p) => ({ name: p.name, path: marketPath(m, `${path}/${p.slug}`) }))))} />
       <h1 className="mb-1 text-2xl font-extrabold tracking-tight">{kind === "camera" ? "Cameras" : "Lenses"}</h1>
+      <AnswerLine text={wantedLine(mostWanted(list, m), m, offersGeneratedAt(m))} className="mb-1" />
       <p className="mb-6 text-sm text-muted">
         {list.length} {kind === "camera" ? "cameras" : "lenses"}, prices for {MARKETS[m].name}. Tick up to four to compare them side by side.
       </p>

@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
 import AdOrPromo from "@/components/ebay/AdOrPromo";
+import AnswerLine from "@/components/AnswerLine";
 import { AD_SLOTS } from "@/lib/ads";
 import ProductThumb from "@/components/ProductThumb";
 import QuickViewHost from "@/components/QuickView";
 import { quickViewAttrs } from "@/lib/quickview";
 import { displayName, historyAll, historyFor, launchPrice, offersGeneratedAt, offersFor, product, publishedCameras, publishedLenses } from "@/lib/catalog";
+import { dealsLine, mostWanted } from "@/lib/answer-lines";
 import { price } from "@/lib/format";
 import { priceDrops, storeGaps, topBargains, usedSaving, type Bargain } from "@/lib/insights";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
@@ -169,12 +171,24 @@ export default function DealsView({ market: m, blackFriday: bfPage = false, cybe
   const cur = MARKETS[m].currency;
   const { newDrops, usedDrops, savings, gaps, newBargains, usedBargains, empty } = deals(m);
   const updated = offersGeneratedAt(m);
+  const line = <AnswerLine text={dealsLine(mostWanted([...publishedCameras(), ...publishedLenses()], m), m, updated)} />;
   // The seasonal sale pages in season: this page is their way in (crawl audit, 2026-12-22: only the sitemap led to them).
   const inSeason = salesInSeason(CORE_SALES, new Date().toISOString().slice(0, 10)).filter((s) => s.slug !== sale);
   return (
     <div className="flex flex-col gap-10">
       <div>
-        {sale ? <SaleHead m={m} slug={sale} /> : bfPage ? <BlackFridayHead m={m} /> : cmPage ? <CyberMondayHead m={m} /> : <h1 className="text-2xl font-extrabold tracking-tight">Camera deals in {MARKETS[m].name}</h1>}
+        {sale ? (
+          <SaleHead m={m} slug={sale} line={line} />
+        ) : bfPage ? (
+          <BlackFridayHead m={m} line={line} />
+        ) : cmPage ? (
+          <CyberMondayHead m={m} line={line} />
+        ) : (
+          <>
+            <h1 className="text-2xl font-extrabold tracking-tight">Camera deals in {MARKETS[m].name}</h1>
+            {line}
+          </>
+        )}
         <p className="mt-1 max-w-2xl text-sm text-muted">
           From our own record of the lowest in-stock price at each retailer: today against the launch RRP, the typical used price and a week ago. No sponsored placements.
           {updated ? ` Prices checked ${new Date(updated).toUTCString().slice(5, 16)}.` : ""}
@@ -290,13 +304,14 @@ function HolidayFaq({ m, event }: { m: MarketCode; event: "black-friday" | "cybe
   );
 }
 
-function CyberMondayHead({ m }: { m: MarketCode }) {
+function CyberMondayHead({ m, line }: { m: MarketCode; line: React.ReactNode }) {
   const today = new Date().toISOString().slice(0, 10);
   const y = seasonYear(today);
   const cm = cyberMonday(y);
   return (
     <>
       <h1 className="text-2xl font-extrabold tracking-tight">Cyber Monday camera deals in {MARKETS[m].name}, {y}</h1>
+      {line}
       <p className="mt-1 max-w-2xl text-sm text-muted">
         Cyber Monday is {longDate(cm)} {y}, the Monday after Black Friday ({longDate(blackFriday(y))}).{today < cm ? " Many retailers start their sales earlier." : ""} This page
         updates with every price check through the sales. We only see what a retailer asks when we read its prices, so check the price on its page before you buy.{" "}
@@ -306,13 +321,14 @@ function CyberMondayHead({ m }: { m: MarketCode }) {
   );
 }
 
-function BlackFridayHead({ m }: { m: MarketCode }) {
+function BlackFridayHead({ m, line }: { m: MarketCode; line: React.ReactNode }) {
   const today = new Date().toISOString().slice(0, 10);
   const y = seasonYear(today);
   const bf = blackFriday(y);
   return (
     <>
       <h1 className="text-2xl font-extrabold tracking-tight">Black Friday camera deals in {MARKETS[m].name}, {y}</h1>
+      {line}
       <p className="mt-1 max-w-2xl text-sm text-muted">
         Black Friday is {longDate(bf)} and Cyber Monday is {longDate(cyberMonday(y))} {y}.{today < bf ? " Many retailers start their sales earlier." : ""} This page
         updates with every price check through the sales. We only see what a retailer asks when we read its prices, so check the price on its page before you buy.{" "}
@@ -322,11 +338,12 @@ function BlackFridayHead({ m }: { m: MarketCode }) {
   );
 }
 
-function SaleHead({ m, slug }: { m: MarketCode; slug: SaleSlug }) {
+function SaleHead({ m, slug, line }: { m: MarketCode; slug: SaleSlug; line: React.ReactNode }) {
   const y = saleYear(slug, new Date().toISOString().slice(0, 10));
   return (
     <>
       <h1 className="text-2xl font-extrabold tracking-tight">{SALE_SEASONS[slug].name} camera deals in {MARKETS[m].name}, {y}</h1>
+      {line}
       <p className="mt-1 max-w-2xl text-sm text-muted">
         {saleIntro(slug, y, /^United /.test(MARKETS[m].name) ? `the ${MARKETS[m].name}` : MARKETS[m].name)} This page updates with every price check through the sales. We only see what a retailer asks when we read its
         prices, so check the price on its page before you buy.{" "}

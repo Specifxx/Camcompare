@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AdOrPromo from "@/components/ebay/AdOrPromo";
+import AnswerLine from "@/components/AnswerLine";
 import CameraAccessories from "@/components/CameraAccessories";
 import { AD_SLOTS } from "@/lib/ads";
 import OffersTable from "@/components/OffersTable";
@@ -35,6 +36,7 @@ import ReviewStars from "@/components/product/ReviewStars";
 import ThingsToKnow from "@/components/product/ThingsToKnow";
 import { galleryFor } from "@/lib/gallery";
 import { discussionLinks, videoLinks } from "@/lib/media-links";
+import { productLine } from "@/lib/answer-lines";
 import { headline, priceDescription, priceTitle } from "@/lib/price-rules";
 import { cameraThings } from "@/lib/things-to-know";
 import { usedValue } from "@/lib/value";
@@ -51,6 +53,7 @@ import {
   lensCropsOn,
   mount,
   offersFor,
+  offersGeneratedAt,
   pairSlug,
   product,
   rivalsOf,
@@ -173,6 +176,7 @@ export default function CameraView({ slug, market: m }: { slug: string; market: 
           <div className="flex min-w-0 flex-col gap-4">
             <div>
               <h1 className="text-2xl font-extrabold leading-tight tracking-[-0.03em] sm:text-4xl">{name}</h1>
+              <AnswerLine text={productLine(c, m, offersGeneratedAt(m))} />
               <p className="mt-1 text-sm text-muted">
                 {typeLabel(c.type)} · {mt ? <Link href={marketPath(m, `/mounts/${mt.slug}`)}>{mt.name}</Link> : isGadget(c.type) ? null : "Fixed lens"}{isGadget(c.type) ? "" : " ·"} Announced {longMonthYear(c.announced)}
                 {c.status === "discontinued" ? " · Discontinued (new stock may be limited)" : ""}
@@ -183,7 +187,7 @@ export default function CameraView({ slug, market: m }: { slug: string; market: 
                 <OfficialLink p={c} />
               </p>
             </div>
-            <PriceBox offers={offers} history={history} launch={launchPrice(c, m)} market={m} pack={c.mount ? "body" : "fixed"} page={page} extra={c.mount ? " (body)" : ""} name={name} />
+            <PriceBox offers={offers} history={history} launch={launchPrice(c, m)} market={m} pack={c.mount ? "body" : "fixed"} page={page} extra={c.mount ? " (body)" : ""} />
             <CompareWith self={self} rivals={rivals} market={m} />
             <div className="flex flex-wrap gap-2">
               <PriceAlert slug={c.slug} kind="camera" market={m} newPrice={h.new?.price ?? null} usedPrice={h.used?.price ?? null} />

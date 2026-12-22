@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AnswerLine from "@/components/AnswerLine";
 import ProductCard from "@/components/ProductCard";
-import { brandName, mount as getMount, mounts, publishedCameras, publishedLenses } from "@/lib/catalog";
+import { mostWanted, wantedLine } from "@/lib/answer-lines";
+import { brandName, mount as getMount, mounts, offersGeneratedAt, publishedCameras, publishedLenses } from "@/lib/catalog";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
 import { sensorLabel } from "@/lib/specs/definitions";
@@ -34,6 +36,7 @@ export default function MountView({ slug, market: m }: { slug: string; market: M
           <Link href={marketPath(m, "/mounts")}>Lens mounts</Link> / <span>{mt.name}</span>
         </nav>
         <h1 className="text-2xl font-extrabold tracking-tight">{mt.name}</h1>
+        <AnswerLine text={wantedLine(mostWanted(bodies.length ? bodies : lenses, m), m, offersGeneratedAt(m))} />
         <p className="mt-1 max-w-2xl text-sm text-muted">
           {mt.brand ? `${brandName(mt.brand)}'s` : "An alliance"} mount, introduced in {mt.introduced}, flange distance {mt.flangeMm} mm, for {mt.formats.map((f) => sensorLabel(f)).join(" and ")} sensors{mt.status === "legacy" ? "; no longer developed" : ""}. {bodies.length} bodies and {lenses.length} lenses here.
         </p>
