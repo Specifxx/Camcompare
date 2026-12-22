@@ -21,7 +21,7 @@ import PriceTraps from "@/components/PriceTraps";
 import { usedValue } from "@/lib/value";
 import { blackFriday, cyberMonday, holidayFaq, longDate, seasonYear } from "@/lib/black-friday";
 import { FamilyCluster } from "@/components/FamilyCluster";
-import { saleIntro, saleYear, SALE_SEASONS, type SaleSlug, saleIndexable } from "@/lib/sale-seasons";
+import { CORE_SALES, saleIntro, salesInSeason, saleYear, SALE_SEASONS, type SaleSlug, saleIndexable } from "@/lib/sale-seasons";
 
 /**
  * Today's top bargains in a market: new under its launch RRP, used under the
