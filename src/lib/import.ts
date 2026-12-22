@@ -49,7 +49,11 @@ export function mergeOffers(prev: OffersFile, results: Record<string, SourceResu
 // What a title-only re-match may refuse a stored offer for: the listing says
 // it is a part, an accessory or an edition we don't list. "No alias" and the
 // like are no evidence against an offer matched by its GTIN or part number.
-const RECHECK_REFUSALS = /^(parts\/broken|film camera|accessory|accessories only|lens accessory|drone part|glasses part|"[^"]+": an edition)/;
+// Every reason lib/matching.ts gives has to be on one side (tests/import.test.ts):
+// three new ones were missing here on 2026-12-22, and 60 cages, viewfinders and
+// batteries already stored stayed the lowest price of 30 cameras.
+export const RECHECK_REFUSALS =
+  /^(parts\/broken|film camera|accessory|accessories only|German accessory|add-on|a Zeiss lens|lens accessory|drone part|glasses part|"[^"]+": an edition)/;
 
 /**
  * Every offer, kept or fresh, read again by today's matcher (titles only): a

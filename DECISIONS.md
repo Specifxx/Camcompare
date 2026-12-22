@@ -2890,3 +2890,10 @@ $1,476.24.
 - **History keeps a wrong price for 90 days** (the "typical used price" of a DJI Osmo Action 6 was €55.99), and `data/` is never
   edited by hand. `plausibleUsedDay` leaves out, on reading, a used camera price under 33% of launch in its first four years, 29% to
   six, 17% to eight. The lowest honest one that day asked 36%.
+
+## 2026-12-22: The re-read of stored offers knows every reason the matcher refuses for
+
+The live check of the entry above found the X100V still at €249.99 after the evening's import. The new rules refused each accessory when a
+search found it again, but `recheckOffers` drops a stored offer only for the reasons in `RECHECK_REFUSALS`, and the three new ones ("German
+accessory", "add-on", "a Zeiss lens") were not in it. 60 stored offers stayed, and eBay offers never leave by themselves, so 30 lowest prices were
+wrong (EU 20, AU 4, US 3, UK 3). They are in it now, and a test reads `lib/matching.ts` and fails when a reason is on neither side.
