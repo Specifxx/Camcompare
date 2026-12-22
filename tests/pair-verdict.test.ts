@@ -11,7 +11,9 @@ test("every indexed camera pair gets a verdict built only from rows one side win
   for (const [a, b] of pairs) {
     const v = pairVerdict(a.item as Camera, b.item as Camera, SPEC_GROUPS);
     assert.ok(v.lines.length >= 1);
-    for (const l of v.lines) assert.doesNotMatch(l, /undefined|null|NaN|\$/);
+    for (const l of [...v.lines, v.short]) assert.doesNotMatch(l, /undefined|null|NaN|\$/);
+    // The line under the heading answers "which one?" with both names in it.
+    assert.ok(v.short.includes(a.item.shortName) && v.short.includes(b.item.shortName) && v.short.length < 260, v.short);
     assert.ok(!v.wins[0].some((w) => v.wins[1].includes(w)), `${a.item.slug}: a row cannot be won by both`);
   }
 });

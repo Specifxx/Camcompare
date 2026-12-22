@@ -32,7 +32,7 @@ const storeName = (o: Offer) => retailer(o.retailer)?.name ?? o.retailer;
  * "filled only when paid"): it is always the cheapest offer, chosen by price,
  * and "Paid link" still says when it earns.
  */
-export default function PriceBox({ offers, history, launch, market, pack, page, extra, name }: { offers: Offer[]; history: HistoryPoint[]; launch: { amount: number; currency: Currency } | null; market: MarketCode; pack: PackKind; page: string; extra?: string; name?: string }) {
+export default function PriceBox({ offers, history, launch, market, pack, page, extra }: { offers: Offer[]; history: HistoryPoint[]; launch: { amount: number; currency: Currency } | null; market: MarketCode; pack: PackKind; page: string; extra?: string }) {
   const cur = MARKETS[market].currency;
   const h = headline(offers, true);
   const lead = leadOffer(h);
@@ -95,23 +95,8 @@ export default function PriceBox({ offers, history, launch, market, pack, page, 
   // A paid offer of the same kind within 20% when the best one pays nothing (lib/paid-alternative.ts).
   const alt = paidAlternative(lead, offers, (x) => toRow(x, { page, placement: "hero_alt", pack }).paid);
   const altRow = alt && toRow(alt.offer, { page, placement: "hero_alt", pack });
-  // One quotable sentence for answer engines (AEO review, 2026-12-18): the cheapest NEW in-stock store price, never Amazon
-  // or eBay (owner: a marketplace is never "the cheapest"), the day of the import and how many stores sell it new.
-  const stores = offers.filter((x) => !x.retailer.startsWith("ebay") && !isAmazonOffer(x) && !x.stale);
-  const storeNew = headline(stores, false).new;
-  const newCount = new Set(stores.filter((x) => x.condition === "new" && x.inStock && !x.kit).map((x) => x.retailer)).size;
-  const checked = offersGeneratedAt(market);
-  const answer = name && storeNew ? (
-    <p data-answer="" className="text-sm text-muted">
-      Cheapest new {pack === "body" ? "body-only " : ""}price for {name} in {({ us: "the US", uk: "the UK", eu: "Europe", au: "Australia", sg: "Singapore" } as Record<string, string>)[market] ?? mkt}
-      {checked ? ` (checked ${new Date(checked).toLocaleDateString(market === "us" ? "en-US" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })})` : ""}:{" "}
-      <span className="price font-semibold text-fg">{price(storeNew.price, cur)}</span> at {storeName(storeNew)}
-      {newCount > 1 ? `, in stock new at ${newCount} stores` : ""}.
-    </p>
-  ) : null;
   return (
     <div className="card flex flex-col gap-3 p-4 sm:p-5">
-      {answer}
       {typical && lead.what === "new" && (
         // Not on a phone (CAM-3, 2026-11-10): the first screen keeps the price, the buy button, used and "Compare with".
         <p className="hidden text-sm sm:block">

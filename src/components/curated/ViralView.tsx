@@ -4,9 +4,11 @@
 // listing says so. Static, from the catalog and offers files.
 import type { Metadata } from "next";
 import Link from "next/link";
+import AnswerLine from "@/components/AnswerLine";
 import ProductCard from "@/components/ProductCard";
+import { wantedLine } from "@/lib/answer-lines";
 import { availabilityOf, pricedIn, readViral, viralCameras } from "@/lib/curated";
-import { offersFor } from "@/lib/catalog";
+import { offersFor, offersGeneratedAt } from "@/lib/catalog";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { retailer } from "@/lib/retailers";
 import { pageMeta } from "@/lib/seo";
@@ -35,6 +37,7 @@ export default function ViralView({ market: m }: { market: MarketCode }) {
     <div className="space-y-6">
       <header className="max-w-3xl">
         <h1 className="text-2xl font-extrabold tracking-tight">Viral cameras right now</h1>
+        <AnswerLine text={wantedLine(cams(), m, offersGeneratedAt(m))} />
         <p className="mt-2 text-sm text-muted">
           The cameras all over social feeds, and often hard to buy: the pocket street cameras, film-look compacts and vlogging and action cameras people are asking
           about. Today&apos;s cheapest new and used prices in {MARKETS[m].name}, and where stores list them as backordered. Picked by us, updated {updated}. More compacts:{" "}

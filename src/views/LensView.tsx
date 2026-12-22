@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AdOrPromo from "@/components/ebay/AdOrPromo";
+import AnswerLine from "@/components/AnswerLine";
 import { AD_SLOTS } from "@/lib/ads";
 import OffersTable from "@/components/OffersTable";
 import PriceBox from "@/components/PriceBox";
@@ -31,11 +32,12 @@ import ReviewStars from "@/components/product/ReviewStars";
 import ThingsToKnow from "@/components/product/ThingsToKnow";
 import { galleryFor } from "@/lib/gallery";
 import { discussionLinks, videoLinks } from "@/lib/media-links";
+import { productLine } from "@/lib/answer-lines";
 import { headline, priceDescription, priceTitle } from "@/lib/price-rules";
 import { lensThings } from "@/lib/things-to-know";
 import { usedValue } from "@/lib/value";
 import { lensHighlights } from "@/lib/highlights";
-import { brandName, camerasFor, displayName, displayShortName, historyFor, isIndexedPair, launchPrice, lens as getLens, mount, offersFor, pairSlug, product, rivalsOf } from "@/lib/catalog";
+import { brandName, camerasFor, displayName, displayShortName, historyFor, isIndexedPair, launchPrice, lens as getLens, mount, offersFor, offersGeneratedAt, pairSlug, product, rivalsOf } from "@/lib/catalog";
 import type { Lens } from "@/lib/catalog/schema";
 import { longMonthYear } from "@/lib/format";
 import { breadcrumb, ldJson, productLd } from "@/lib/jsonld";
@@ -123,6 +125,7 @@ export default function LensView({ slug, market: m }: { slug: string; market: Ma
           <div className="flex min-w-0 flex-col gap-4">
             <div>
               <h1 className="text-2xl font-extrabold leading-tight tracking-[-0.03em] sm:text-4xl">{name}</h1>
+              <AnswerLine text={productLine(l, m, offersGeneratedAt(m))} />
               <p className="mt-1 text-sm text-muted">
                 Lens for{" "}
                 {mountNames.map((mt, i) => (
@@ -142,7 +145,7 @@ export default function LensView({ slug, market: m }: { slug: string; market: Ma
             <div className="max-md:order-last">
               <KeySpecs l={l} />
             </div>
-            <PriceBox offers={offers} history={history} launch={launchPrice(l, m)} market={m} pack="lens" page={page} name={name} />
+            <PriceBox offers={offers} history={history} launch={launchPrice(l, m)} market={m} pack="lens" page={page} />
             <CompareWith self={self} rivals={rivals} market={m} />
             <div className="flex flex-wrap gap-2">
               <PriceAlert slug={l.slug} kind="lens" market={m} newPrice={h.new?.price ?? null} usedPrice={h.used?.price ?? null} />

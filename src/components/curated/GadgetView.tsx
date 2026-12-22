@@ -4,7 +4,10 @@
 // /digicams; each product's own page is a normal camera page.
 import type { Metadata } from "next";
 import Link from "next/link";
+import AnswerLine from "@/components/AnswerLine";
 import ProductCard from "@/components/ProductCard";
+import { mostWanted, wantedLine } from "@/lib/answer-lines";
+import { offersGeneratedAt } from "@/lib/catalog";
 import { gadgetGroups, gadgets, GADGET_PAGES, pricedIn, type GadgetType } from "@/lib/curated";
 import { ebayLink } from "@/lib/ebay-links";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
@@ -53,6 +56,7 @@ export default function GadgetView({ type: t, market: m }: { type: GadgetType; m
     <div className="space-y-10">
       <header className="max-w-3xl">
         <h1 className="text-2xl font-extrabold tracking-tight">{c.h1}</h1>
+        <AnswerLine text={wantedLine(mostWanted(gadgets(t), m), m, offersGeneratedAt(m))} />
         <p className="mt-2 text-sm text-muted">
           {c.intro} Prices are today&apos;s cheapest in {MARKETS[m].name}, new and used. To line two up, open one and press Compare, or use the{" "}
           <Link href={marketPath(m, `/cameras?type=${t}`)} prefetch={false} rel="nofollow">filterable list</Link>.

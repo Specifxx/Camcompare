@@ -3,8 +3,10 @@ import { brandPrices } from "@/lib/brand-prices";
 import { price } from "@/lib/format";
 import type { Metadata } from "next";
 import Link from "next/link";
+import AnswerLine from "@/components/AnswerLine";
 import ProductCard from "@/components/ProductCard";
-import { brand as getBrand, displayName, offersFor, brands, mounts, publishedCameras, publishedLenses } from "@/lib/catalog";
+import { mostWanted, wantedLine } from "@/lib/answer-lines";
+import { brand as getBrand, displayName, offersFor, offersGeneratedAt, brands, mounts, publishedCameras, publishedLenses } from "@/lib/catalog";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta, titleRoom } from "@/lib/seo";
 import { summarizeCamera, summarizeLens } from "@/lib/summary";
@@ -91,6 +93,7 @@ export default function BrandView({ slug, market: m }: { slug: string; market: M
           <Link href={marketPath(m, "/brands")}>Brands</Link> / <span>{b.name}</span>
         </nav>
         <h1 className="text-2xl font-extrabold tracking-tight">{b.name}</h1>
+        <AnswerLine text={wantedLine(mostWanted(cams.length ? cams : lenses, m), m, offersGeneratedAt(m))} />
         <p className="mt-1 text-sm text-muted">
           {[cams.length ? `${cams.length} cameras` : null, lenses.length ? `${lenses.length} lenses` : null].filter(Boolean).join(" and ")} · prices for {MARKETS[m].name}
           {b.sublines?.length ? ` · includes ${b.sublines.join(", ")}` : ""}

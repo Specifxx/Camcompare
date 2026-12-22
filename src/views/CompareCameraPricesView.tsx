@@ -7,7 +7,9 @@
 // cheapest-new, cheapest-used and highest-priced, all from live offers.
 import type { Metadata } from "next";
 import Link from "next/link";
+import AnswerLine from "@/components/AnswerLine";
 import ProductCard from "@/components/ProductCard";
+import { mostWanted, wantedLine } from "@/lib/answer-lines";
 import { brandName, offersFor, offersGeneratedAt, publishedCameras } from "@/lib/catalog";
 import { price } from "@/lib/format";
 import { TYPE_HUBS, hubPath } from "@/lib/hubs";
@@ -165,6 +167,7 @@ export default function CompareCameraPricesView({ market: m, brandSlug }: { mark
           <Link href={marketPath(m, "/")}>Home</Link> / <span>{heading}</span>
         </nav>
         <h1 className="text-2xl font-extrabold tracking-tight">{heading}</h1>
+        <AnswerLine text={wantedLine(mostWanted(publishedCameras().filter((c) => !brandSlug || c.brand === brandSlug), m), m, d.generatedAt)} />
         <p className="mt-1 text-sm text-muted">
           {d.pricedCount} cameras with a price today in {PLACE[m]}
           {brandSlug ? ` from ${d.brand}` : ""}, across {retailers}. Every camera below is listed cheapest first, new, open-box,

@@ -5,8 +5,10 @@
 // market are listed; a page is indexed with USE_INDEX_MIN of them. DECISIONS.md 2026-11-08.
 import type { Metadata } from "next";
 import Link from "next/link";
+import AnswerLine from "@/components/AnswerLine";
 import ProductCard from "@/components/ProductCard";
-import { publishedCameras } from "@/lib/catalog";
+import { camerasOf, picksLine } from "@/lib/answer-lines";
+import { offersGeneratedAt } from "@/lib/catalog";
 import { recommend, USES, type Use } from "@/lib/finder";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
@@ -54,6 +56,7 @@ export default function UseView({ use, market: m }: { use: Use; market: MarketCo
     <div className="space-y-10">
       <header className="max-w-3xl">
         <h1 className="text-2xl font-extrabold tracking-tight">Best cameras for {u.label.toLowerCase()}</h1>
+        <AnswerLine text={picksLine(u.label.toLowerCase(), camerasOf(top.map((x) => x.c)), m, offersGeneratedAt(m))} />
         <p className="mt-2 text-sm text-muted">
           {u.blurb} These are the cameras that meet the most of what {u.label.toLowerCase()} needs, by the maker&apos;s spec sheet: every pick shows the specs that earned it a place.
           No paid placement. Prices are today&apos;s cheapest at the stores we track in {MARKETS[m].name}, new or used. Want a budget or a size?{" "}

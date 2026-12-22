@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AnswerLine from "@/components/AnswerLine";
 import QuickViewHost from "@/components/QuickView";
 import UsedTableRows from "@/components/UsedTableRows";
+import { mostWanted, usedLine } from "@/lib/answer-lines";
 import { brandName, displayName, historyFor, offersFor, offersGeneratedAt, productPath, publishedCameras, publishedLenses, type AnyProduct } from "@/lib/catalog";
 import { ebayLink } from "@/lib/ebay-links";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
@@ -105,6 +107,7 @@ export default function UsedView({ market: m }: { market: MarketCode }) {
     <div className="flex flex-col gap-10">
       <div>
         <h1 className="text-2xl font-extrabold tracking-tight">Used camera and lens prices in {MARKETS[m].name}</h1>
+        <AnswerLine text={usedLine(mostWanted([...cameras, ...lenses].map((r) => r.p.item), m), m, updated)} />
         <p className="mt-1 max-w-2xl text-sm text-muted">
           What a used camera or lens is worth: the typical used asking price over the last 90 days at the used dealers we track, the usual range (most listings fall
           between the two figures) and today&apos;s cheapest used offer. Asking prices, not confirmed sales. Most-listed models first.

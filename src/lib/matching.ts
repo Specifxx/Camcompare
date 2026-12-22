@@ -97,7 +97,9 @@ const MOUNT_WORDS: [RegExp, string][] = [
 // included. Checked on the lowercased title. Never a bare spec word ("CMOS
 // sensor", "LCD display"): real titles list those.
 const PARTS =
-  /\b(for parts|parts only|not working|(doesn['’]?t|does not|don['’]?t|do not) work(ing|s)?|not functioning|defective|damaged|broken|as[- ]is|repair|replacement|untested|spares|faulty|box only|empty box|dummy|replica|manual only|rental|(image )?sensor (unit|assembly|board)|main ?board|logic board|flex cable|shutter (assembly|unit|block)|(lcd|display|screen) (assembly|module)|(lens|glass) (element|group)|element (glass|group)|parts?|ass['’]?y|assembly|pcb|optical unit|job lot|lot of \d+)\b/;
+  /\b(for parts|parts only|not working|(doesn['’]?t|does not|don['’]?t|do not) work(ing|s)?|not functioning|defective|damaged|broken|as[- ]is|repair|replacement|untested|spares|faulty|box only|empty box|dummy|replica|manual only|rental|(image )?sensor (unit|assembly|board)|main ?board|logic board|flex cable|shutter (assembly|unit|block)|(lcd|display|screen) (assembly|module)|(lens|glass) (element|group)|element (glass|group)|parts?|ass['’]?y|assembly|pcb|optical unit|job lot|lot of \d+|(case|charger|cable|pouch) only)\b|(?<!\b(no|any|without) )\bissue\b/;
+// The same on eBay.de, the EU market's only marketplace: a repair, a spare part, a drone sold alone with no battery or remote.
+const PARTS_DE = /\bdefekt|ersatzteil|\breparatur|\bbastler|\bumbau\b|umbau |umgebaut|\bersatzdrohne|\bnur drohne/;
 // Accessories sold "for" a camera: batteries, grips, cages… (camera listings only).
 const CAMERA_ACCESSORY =
   /\b(battery|batteries|charger|grip|cage|strap|case|bag|protector|skin|decal|cover|eyecup|eye cup|body cap|remote|cable|bracket|plate|hot ?shoe|microphone|gimbal|tripod|speedlite|flash unit|memory card|sd card|cfexpress card|motherboard|lcd screen|eyepiece|top handle|handle unit|(lens|media|light|display|filter) mods?|sensor cleaning|lens only|teleconverter|extension tube|viewfinder only|evf only|housing|mount adapter)\b/;
@@ -105,9 +107,26 @@ const FOR_PHRASE = /\b(for|fits|compatible with)\s+(the\s+)?(sony|canon|nikon|fu
 // Camera accessory makers: their name in a camera listing is the accessory,
 // unless something before it says it comes with the camera ("+ SmallRig UV
 // Filter"). "PolarPro Magflip Fujifilm X100VI (THE SET ThumbGrip…)".
-const ACCESSORY_MAKER = /\b(polarpro|smallrig|tilta|ulanzi|jjc|neewer|kiwifotos|pgytech|freewell|nisi|urth|lensmate|fotodiox|vello|leofoto|peak design|gariz|kase)\b/;
+const ACCESSORY_MAKER = /\b(polarpro|smallrig|tilta|ulanzi|jjc|neewer|kiwifotos|pgytech|freewell|nisi|urth|lensmate|fotodiox|vello|leofoto|peak design|gariz|kase|k&f|telesin|jintu|sea ?frogs|ikelite|aquatech)\b/;
 // A listing of a product's accessories alone: "… Creator Combo Accessories".
 const ACCESSORIES_ONLY = /\baccessor(y|ies)( only| set| pack| lot)?\W*$/;
+// An add-on that carries the camera's own name ("Insta360 GO 3S Action Pod", "Fujifilm X100F Tele Conversion Lens TCL-X100 II"):
+// refused unless the title said "camera" or "with" first ("GO 3S 4K Action Camera w/ Action Pod").
+const ADD_ON = /\b(action pod|quick reader|rope mount|file transmitter|filter set|(conversion|wide[- ]angle) lens|(optical|external|mini) viewfinder|[tw]cl-x\w*|gv-[123]|gt-2|wp-dc\w+|dmw-\w+)\b/;
+const SAID_CAMERA = /camera|kamera|\b\d+ ?gb\b/;
+// A Zeiss lens for Nikon F ("Carl Zeiss Distagon T* 25mm f/2.8 ZF") is not the Nikon Zf.
+const ZEISS_LENS = /^\W*(carl )?zeiss\b/;
+// German accessories. "für" (for) names what a thing fits: 27 of the 28 EU camera listings that said it on 2026-12-22 were a cage,
+// a dive housing, a leather case or a lens. The nouns count only before "mit", "inkl.", "+", a comma or a dash: what comes after
+// them comes with the camera.
+const FOR_DE = /(^|\s)(für|fuer|zur)\s(?!brille|einsteiger|anfänger|kinder)/;
+const ACCESSORY_DE =
+  /(unterwasser|tauch|schutz|uw-)gehäuse|schutzhülle|schutzrahmen|ledertasche|lederhülle|käfig|metallgriff|handgriff|fernbedienung|schnelllade|ladeger[äa]t|ladehub|objektivschutz|telekonverter|weitwinkel-?(konverter|vorsatz)|externer sucher|sucher okular|(?<!ohne )zubehör|(video-|enduro |ersatz)akku|\bakku \d/;
+const HEAD_END_DE = /\s(mit|inkl\.?|inklusive|und|samt)\s|\s?[+(,|]|\s[-–—]\s/;
+const headDe = (lower: string) => {
+  const at = lower.search(HEAD_END_DE);
+  return at > 0 ? lower.slice(0, at) : lower;
+};
 // A special or limited edition is a different product, priced apart (Ricoh GR
 // IV 30th Anniversary, Hasselblad X2D Earth Explorer, X-Pro2 Graphite
 // Edition): refused unless the catalog product's own name says it (Leica M10
@@ -158,7 +177,7 @@ const LENS_PART = /\b(lens hood|hood only|(lens|front|rear) caps?|tripod (mount 
 const ACCESSORY_BEFORE_DASH = /^[^-–—:|]*\b(filters?|filter (kit|holder|system)|nd|cpl|polari[sz]er|holder|hood|lens caps?|case|pouch|step[- ]up|cage|grip|battery|charger|strap|protector)\b[^-–—:|]*\s[-–—:|]\s/;
 const INCLUDED = /\bwith\b|\bw\/|\bincl|\band\b|[+&]/;
 // Film bodies share names with digital ones (Olympus OM-1, Canon EOS 5).
-const FILM = /\b(film|35mm slr|slr film|half[- ]frame)\b/;
+const FILM = /\b(film|35mm slr|slr film|half[- ]frame|leicaflex|f\.\s?zuiko|auto-[stw])\b/;
 // A zoom or prime named next to an interchangeable-lens body means a kit,
 // its lens prefix glued on or not ("with XC15-45mm", "RF-S18-45mm").
 const KIT = /\bkit\b|\bbundle\b|\bw\/\s*\d|\bwith\s+(an?\s+)?([\w-]+\s+){0,3}[a-z-]*\d{2,3}(-\d{2,3})?\s*mm|\b[a-z]{0,4}-?\d{2,3}-\d{2,3}\s*mm\b|\blens(es)? (kit|bundle)\b/;
@@ -179,7 +198,7 @@ const gadgetHead = (lower: string) => {
 };
 // A drone's parts, services and add-ons named in the head.
 const DRONE_PART =
-  /\b(propellers?|props|batter(y|ies)|charg(er|ers|ing)|filters?|nd ?\d+|cases?|bags?|backpacks?|guards?|landing (gear|pad)|lanyard|stickers?|skins?|covers?|caps?|spare|parts?|motors?|shells?|holders?|mounts?|adapters?|cables?|controllers?|remotes?|rc-n\d|goggles|care|refresh|insurance|plan|protection|screen protector|straps?|transceiver|lens(es)?|fly more kit|accessor(y|ies)|class|course|training|cinessd|ssd|monitor|crystalsky|reader|hub|module|arms?|gimbal (cover|lock|protector|clamp)|decals?|collection|sets?|polarpro|freewell|pgytech|sunnylife|startrc|skyreat)\b/;
+  /\b(propellers?|props|batter(y|ies)|charg(er|ers|ing)|filters?|nd ?\d+|cases?|bags?|backpacks?|guards?|landing (gear|pad)|lanyard|stickers?|skins?|covers?|caps?|spare|parts?|motors?|shells?|holders?|mounts?|adapters?|cables?|controllers?|remotes?|rc-n\d|goggles|care|refresh|insurance|plan|protection|screen protector|straps?|transceiver|lens(es)?|fly more kit|accessor(y|ies)|class|course|training|cinessd|ssd|monitor|crystalsky|reader|hub|module|arms?|gimbal (cover|lock|protector|clamp)|vision (center|sensor)|decals?|collection|sets?|polarpro|freewell|pgytech|sunnylife|startrc|skyreat)\b/;
 // What makes a drone listing more than the base pack: a combo or a bundle,
 // the pro screen remote, or extras added after the head. The base pack is
 // the drone with its standard remote (RC-N, RC 2) or the drone alone.
@@ -357,7 +376,7 @@ function aliasHits(words: string[], index: CatalogIndex): Hit[] {
 
 export function matchListing(listing: Listing, index: CatalogIndex, want?: ProductKind): MatchResult {
   const lower = listing.title.toLowerCase();
-  if (PARTS.test(lower)) return { product: null, reason: "parts/broken" };
+  if (PARTS.test(lower) || PARTS_DE.test(lower)) return { product: null, reason: "parts/broken" };
   if (FILM.test(lower)) return { product: null, reason: "film camera" };
 
   const finish = (p: Matchable, via: MatchVia): MatchResult => {
@@ -367,6 +386,7 @@ export function matchListing(listing: Listing, index: CatalogIndex, want?: Produ
       const ed = otherEdition(lower, p);
       if (ed) return { product: null, reason: `"${ed}": an edition we don't list` };
     }
+    if (p.kind === "camera" && (FOR_DE.test(lower) || ACCESSORY_DE.test(headDe(lower)))) return { product: null, reason: "German accessory" };
     if (p.kind === "camera" && (p.type === "drone" || p.type === "smart-glasses")) {
       const head = gadgetHead(lower);
       if (FOR_PHRASE.test(lower) || CAMERA_ACCESSORY.test(head)) return { product: null, reason: "accessory/part" };
@@ -383,6 +403,10 @@ export function matchListing(listing: Listing, index: CatalogIndex, want?: Produ
       if (FOR_PHRASE.test(lower)) return { product: null, reason: "accessory phrasing" };
       const maker = ACCESSORY_MAKER.exec(lower);
       if (maker && !INCLUDED.test(lower.slice(0, maker.index))) return { product: null, reason: "accessory maker" };
+      if (ZEISS_LENS.test(lower)) return { product: null, reason: "a Zeiss lens" };
+      const addOn = ADD_ON.exec(lower);
+      const before = lower.slice(0, addOn?.index ?? 0);
+      if (addOn && !INCLUDED.test(before) && !SAID_CAMERA.test(before)) return { product: null, reason: "add-on" };
       const only = ACCESSORIES_ONLY.exec(lower);
       if (only && !INCLUDED.test(lower.slice(0, only.index))) return { product: null, reason: "accessories only" };
       const bundle = isBundle(lower, !p.interchangeable);
@@ -479,6 +503,21 @@ export function plausiblePrice(p: Pick<Matchable, "launchPriceUsd" | "launchPric
   if (!launch) return via !== "title" && price > 30 * refRate(currency);
   const floor = condition === "new" ? 0.4 : 0.12;
   return price >= launch * floor && price <= launch * 2.5;
+}
+
+// The lowest honest share of the launch price for a used camera, by its age in years. A day under it is a cage, a battery or a
+// conversion lens read as the camera: refused above since 2026-12-22, but kept by the price history of the days before, where it
+// set the "typical used price" for 90 days (a DJI Osmo Action 6 at €55.99). Checked that day on every used listing left: the
+// lowest under four years old asked 36%. Cameras only: kit lenses really do sell this low.
+const USED_FLOOR_BY_AGE: [years: number, share: number][] = [[4, 0.33], [6, 0.29], [8, 0.17]];
+const YEAR_MS = 365.25 * 86400_000;
+
+/** Whether a used price (minor units) seen on `day` can be this camera's. */
+export function plausibleUsedDay(p: Pick<Camera, "announced" | "launchPriceUsd" | "launchPrices">, day: string, minor: number, currency: Currency): boolean {
+  const launch = launchIn(p, currency);
+  const age = (Date.parse(day) - Date.parse(p.announced)) / YEAR_MS;
+  const share = USED_FLOOR_BY_AGE.find(([years]) => age < years)?.[1];
+  return !launch || !share || minor / 100 >= launch * share;
 }
 
 // ---------------------------------------------------------------- kit lenses

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AnswerLine from "@/components/AnswerLine";
 import { FollowLink } from "@/components/ComparePrices";
 import CompareTable from "@/components/CompareTable";
 import PairPriceHistory from "@/components/PairPriceHistory";
@@ -48,6 +49,7 @@ export default function PairView({ pair }: { pair: string }) {
         <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
           {a.item.name} vs {b.item.name}
         </h1>
+        <AnswerLine text={verdict.short} />
         <p className="mt-1 text-sm text-muted">Every published spec side by side, with today&apos;s lowest prices for the market you&apos;ve chosen.</p>
       </div>
       {diffs.length > 0 && (

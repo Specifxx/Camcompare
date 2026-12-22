@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildIndex, compact, launchIn, matchListing, mountInTitle, plausiblePrice } from "../src/lib/matching";
+import { buildIndex, compact, launchIn, matchListing, mountInTitle, plausiblePrice, plausibleUsedDay } from "../src/lib/matching";
 import { CAMERAS, LENSES, cam, lensFix } from "./fixtures";
 
 const index = buildIndex(CAMERAS, LENSES);
@@ -446,4 +446,62 @@ test("combos, store bundles and creator kits are bundles, never the camera's own
   assert.equal(kit("Used Hasselblad 907x 50c with Original Box and all Accessories"), "hasselblad-907x-50c");
   assert.equal(kit("Nikon Coolpix P1100 Bridge Camera with Accessories Excellent Condition Used Once"), "nikon-coolpix-p1100");
   assert.equal(kit("Sony Alpha a7 IV Mirrorless Digital Camera Body"), "sony-a7-iv");
+});
+
+test("a cage, a dive housing or a conversion lens is never the camera, in German or in English (2026-12-22)", async () => {
+  const { readCameraFiles, readLensFiles } = await import("../src/lib/catalog/load");
+  const real = buildIndex(readCameraFiles().cameras, readLensFiles().lenses);
+  const s = (title: string) => matchListing({ title }, real).product?.slug ?? null;
+  // Real listings that stood as the camera itself that day; most were its lowest price.
+  for (const t of [
+    "Metall Käfig Aluminium Universal Zubehör für DJI Osmo Action 6 Schutzframe",
+    "TELESIN Metallgriff-Set für DJI Osmo Action 6 – Straßenfotografie-Griff",
+    "Fujifilm TCL-X100 II Telekonverter Objektiv Schwarz 1,4x 67mm für X100VI & X100V",
+    "Fujifilm WCL-X70 Objektivaufsatz Weitwinkel-Converter - Silber | Neuwertig",
+    "Vintage Ledertasche für FUJIFILM X Half, Passgenauer Schutz für Kamera",
+    "SeaFrogs Unterwassergehäuse Fujifilm X-T4 + Flat Port XF 16–55mm F2.8",
+    "Insta360 Ace Pro 2 Tauchgehäuse Wasserdicht bis 40 Meter",
+    "INSTA360 X5 Multifunktions-Schnellladecase",
+    "GoPro Hero 13 Black Akku 3 Stück + 3 Kanal Ladegerät | TOP-Zustand",
+    "DJI Mini 5 Pro Fernbedienung – neuwertig, mit Zubehör",
+    "DJI Mini 5 Pro Ersatzdrohne einzeln NUR DROHNE OHNE AKKU FERNSTEUERUNG LADEGERÄT",
+    "Reparatur Fujifilm X100F Sucher EVF Datumsbatterie Fokus Schalter Switch defekt",
+    "Canon EOS R7 R10 R50 Astroumbau Astromodifizierung Astrokamera H-Alpha",
+    "Ricoh GV-3 externer Sucher für GR IIIx  SHP 311560",
+    "Ricoh Gr3x Optical Viewfinder 40mm",
+    "Ricoh GV-2 Mini Viewfinder for GXR and GR III",
+    "GT-2 Tele Conversion Lens for use with Ricoh GR IIIx, boxed and brand new!",
+    "Fujifilm X100F Tele Conversion Lens TCL-X100 II Black [Excellent+ Cond.]",
+    "DJI Osmo Pocket 3 Official Wide-Angle Lens - 00302",
+    "Insta360 GO 3S Action Pod Black",
+    "Genuine GoPro HERO13 Black HB-Series ND Filter Set ND4 ND8 ND16 ND32 AENDF-001",
+    "K&F Concept Snap-on ND8&PL+ND16&PL+ND32&PL+ND64&PL Filters DJI Osmo Action 5 PRO",
+    "RAY-BAN META BLAYZER OPTICS - GEN 2 charger case only",
+    "DJI DRONE MINI 4 PRO VISION CENTER",
+    "ZEISS Macro-Planar T* 50mm f/2.0 ZF-I - Nikon F",
+    "Carl Zeiss Distagon T* 25mm f/2.8 ZF - Nikon F Neu & Rechnung",
+    "Leicaflex SL2 mot, OVP mit Anleitung, Top !",
+    "Olympus OM-1 SLR Camera MD F.Zuiko Lens 1:1.8 F=50mm Auto-S OM System Japan",
+    "Canon EOS 5D Mark IV 30.4MP Digital SLR Camera Body ISSUE",
+  ]) assert.equal(s(t), null, t);
+  // What comes WITH the camera leaves it the camera.
+  for (const [t, slug] of [
+    ["Ricoh GR IIIx + original Ricoh GV-3 Sucher – 492 Auslösungen!", "ricoh-gr-iiix"],
+    ["DJI Flip 4K  Drohne inklusive Akku Tasche Zubehör Rtf Fpv", "dji-flip"],
+    ["Insta360 ONE X2 Kamera ohne Zubehör Action Cam 18MP wasserdicht schwarz - Neu", "insta360-one-x2"],
+    ["Insta360 Luna Ultra 8K – Cosmic Black – umfangreiches Zubehör", "insta360-luna-ultra"],
+    ["Insta360 GO 3S 4K Waterproof Action Camera w/ Action Pod, Stabilisation, Black", "insta360-go-3s"],
+    ["FUJIFILM X Half Premium Compact Camera 2-in-1 Creative Mode 26 Creative Filters (Charcoal Silver)", "fujifilm-x-half"],
+    ["Sony ZV-1F 20.1MP 4K Video Vlog Compact Digital Camera Wide Angle Lens Tested US", "sony-zv-1f"],
+    ["Ray-Ban Meta Wayfarer Groß Gen 2 Braun für Brille & Sonnenbrille", "meta-ray-ban-meta-gen-2"],
+  ] as const) assert.equal(s(t), slug, t);
+});
+
+test("a used day far under what the camera ever sold for is left out of its history", () => {
+  const action = { announced: "2025-11-18", launchPriceUsd: 379, launchPrices: { EUR: 379 } };
+  assert.equal(plausibleUsedDay(action, "2026-12-01", 5_599, "EUR"), false);
+  assert.equal(plausibleUsedDay(action, "2026-12-01", 28_900, "EUR"), true);
+  // An old camera really sells for a seventh of its launch price, and a product with no launch price is not judged.
+  assert.equal(plausibleUsedDay({ announced: "2012-03-02", launchPriceUsd: 3499, launchPrices: undefined }, "2026-12-01", 45_535, "USD"), true);
+  assert.equal(plausibleUsedDay({ announced: "2025-11-18", launchPriceUsd: null, launchPrices: undefined }, "2026-12-01", 5_599, "EUR"), true);
 });
