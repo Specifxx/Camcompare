@@ -34,5 +34,7 @@ test("a market's used guide is in the sitemap only when it is indexable (ten or 
 test("the guide's eBay links are tagged used searches with a Paid link note", () => {
   const src = readFileSync("src/views/UsedView.tsx", "utf8");
   assert.match(src, /ebayLink\(m, \{ query: retailerQuery\(p, m\), condition: "used" \}, `used-\$\{m\}`, "used-ebay"/);
-  assert.match(src, /<EbayText /, "EbayText carries the Paid link tag");
+  // The rows are their own client component, so the long list is sent once (DECISIONS.md, "Long lists are sent once").
+  assert.match(readFileSync("src/components/UsedTableRows.tsx", "utf8"), /<EbayText /, "EbayText carries the Paid link tag");
+  assert.match(readFileSync("src/components/UsedTableRows.tsx", "utf8"), /^"use client";/);
 });
