@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { test } from "node:test";
 import { gzipSync } from "node:zlib";
 import { historyFor, mergeOffers } from "../src/lib/import";
@@ -296,6 +297,29 @@ test("the import re-reads every offer: parts and other editions go, bundles beco
     o("sony-a7-iv", "ILCE7M4/B"),
   ], real);
   assert.deepEqual(out.map((x) => [x.product, x.kit]), [["dji-osmo-pocket-3", true], ["ricoh-gr-iv", false], ["sony-a7-iv", false]]);
+});
+
+test("the re-read knows every reason the matcher refuses for: a stored accessory goes as soon as a rule names it (2026-12-22)", async () => {
+  const { recheckOffers, RECHECK_REFUSALS } = await import("../src/lib/import");
+  const { readCameraFiles, readLensFiles } = await import("../src/lib/catalog/load");
+  const real = buildIndex(readCameraFiles().cameras, readLensFiles().lenses);
+  const o = (product: string, title: string): Offer => ({ ...offer({ product, retailer: "ebay-de", condition: "used" }), title });
+  // Stored before the rules of that day, each the "cheapest" price of its camera.
+  assert.deepEqual(
+    recheckOffers([
+      o("fujifilm-x100v", "Fujifilm TCL-X100 II Telekonverter Objektiv Schwarz 1,4x 67mm für X100VI & X100V"),
+      o("ricoh-gr-iiix", "Ricoh Gr3x Optical Viewfinder 40mm"),
+      o("nikon-zf", "Zeiss Distagon 35mm f/2.0 ZF Classic Manual Focus Lens Nikon F Mount (AI-S)"),
+      o("dji-mini-4-pro", "3x Original DJI Mini 4 Pro Akku 2590mAh + 3er Ladehub 6/17/20 Zyklen MwSt"),
+      o("fujifilm-x100v", "Fujifilm X100V 26.1 MP Digitalkamera Schwarz"),
+    ], real).map((x) => x.title),
+    ["Fujifilm X100V 26.1 MP Digitalkamera Schwarz"],
+  );
+  // No evidence against an offer matched by its barcode or part number: the title was only hard to read.
+  const UNREADABLE = /^(is a |mount |no alias|brand not named|camera kit|ambiguous|generation |DMC- model|".*" after the name)/;
+  const reasons = [...fs.readFileSync("src/lib/matching.ts", "utf8").matchAll(/product: null, reason: ("[^"]+"|`[^`]+`)/g)].map((m) => m[1].slice(1, -1).replace(/\$\{[^}]*\}/g, "x"));
+  assert.ok(reasons.length >= 20, `${reasons.length} reasons found`);
+  for (const r of reasons) assert.notEqual(RECHECK_REFUSALS.test(r), UNREADABLE.test(r), `"${r}" is a refusal or an unreadable title, never both or neither`);
 });
 
 test("a camera offer far under its stores' median new price is dropped; lenses and kits are not", async () => {
