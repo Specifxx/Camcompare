@@ -8,7 +8,7 @@
 // previews it out of season, `?season=off` hides it.
 
 export const CHRISTMAS_FROM = 1101; // mmdd, inclusive
-export const CHRISTMAS_TO = 1226;
+export const CHRISTMAS_TO = 1223; // owner, 2026-12-23: Boxing Day sales take over from Christmas Eve
 
 // Festive layer (owner, 2026-11-12): the Christmas card on the home page, the 3px cranberry-and-pine hairline at the top and
 // the colour accents on the deals pill and the sale strip, all inside the window above. ONE off switch: set this to false
