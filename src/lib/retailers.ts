@@ -80,6 +80,8 @@ export type Retailer = {
   disabled?: string;
   /** schema.org data on the shop's own product pages (sources/structured.ts); a feed retailer's fallback until its feed exists. */
   structured?: StructuredConfig;
+  /** How this shop writes its second-hand stock when neither a tag nor a word says so: a title that matches is not new (condition.ts). */
+  usedTitle?: RegExp;
 };
 
 const enc = encodeURIComponent;
@@ -145,7 +147,9 @@ export const RETAILERS: Retailer[] = [
   dealer({ key: "moment", name: "Moment", market: "us", country: "US", site: "https://www.shopmoment.com", network: "impact", ...shop("https://www.shopmoment.com", { disabled: "products.json lists only Moment's own mobile lenses and bags, no catalog cameras or lenses (checked 2026-10-17)" }), searchUrl: (q) => `https://www.shopmoment.com/search?q=${enc(q)}` }),
   dealer({ key: "focus-camera", name: "Focus Camera", market: "us", country: "US", site: "https://focuscamera.com", network: null, ...shop("https://focuscamera.com") }),
   dealer({ key: "beach-camera", name: "Beach Camera", market: "us", country: "US", site: "https://www.beachcamera.com", network: null, ...shop("https://www.beachcamera.com") }),
-  dealer({ key: "camera-west", name: "Camera West", market: "us", country: "US", site: "https://camerawest.com", network: "direct", ...shop("https://camerawest.com"), conditions: ["new", "used"] }),
+  // Its second-hand gear is untagged and carries the serial number at the end, a shutter count or "Boxed": "Leica Q2 5385060",
+  // "Canon EOS RP 3k Act 022021001125" (2026-12-23: 125 of its 422 titles filed as new).
+  dealer({ key: "camera-west", name: "Camera West", market: "us", country: "US", site: "https://camerawest.com", network: "direct", ...shop("https://camerawest.com"), conditions: ["new", "used"], usedTitle: /(?:^|[\s,#(])(?=(?:[A-Z0-9]*\d){5})[A-Z0-9]{7,13}\)?\s*$|\b\d+(?:\.\d+)?k? ?act\b|\bactuations\b|\bboxed\b/i }),
   // Added 2026-10-17 after checking products.json, /meta.json (USD) and robots.txt.
   dealer({ key: "pictureline", name: "Pictureline", market: "us", country: "US", site: "https://www.pictureline.com", network: null, ...shop("https://www.pictureline.com"), conditions: ["new", "used", "open-box", "refurbished"] }),
   dealer({ key: "camera-wholesalers", name: "Camera Wholesalers", market: "us", country: "US", site: "https://www.camerawholesalers.com", network: null, ...shop("https://www.camerawholesalers.com"), conditions: ["new", "used"] }),

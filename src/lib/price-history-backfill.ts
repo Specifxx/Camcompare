@@ -15,6 +15,7 @@
 //   data/price-history-archive/<market>/<slug>.json
 // and always labelled as archived wherever it is shown.
 // Pure functions only (no fetches): tests/history-backfill.test.ts.
+import { honestCondition } from "./condition";
 import { matchListing, plausiblePrice, type CatalogIndex } from "./matching";
 import type { Currency } from "./markets";
 import type { ArchivePoint } from "./price-history-archive";
@@ -131,12 +132,13 @@ export function listingsFromHtml(html: string, pageUrl: string, r: Pick<Retailer
  * live matching. Refused: kits, another currency, out of stock (when the page
  * says so), conditions the store doesn't sell, implausible prices.
  */
-export function snapshotPrices(listings: ArchivedListing[], index: CatalogIndex, currency: Currency, r: Pick<Retailer, "conditions">): Map<string, { new?: number; used?: number }> {
+export function snapshotPrices(listings: ArchivedListing[], index: CatalogIndex, currency: Currency, r: Pick<Retailer, "conditions" | "usedTitle">): Map<string, { new?: number; used?: number }> {
   const out = new Map<string, { new?: number; used?: number }>();
   for (const raw of listings) {
     if (raw.currency !== currency || raw.inStock === false) continue;
     const title = decodeEntities(raw.title);
-    const condition = raw.condition === "new" ? storeCondition(shopifyCondition({ title }, ""), r.conditions) : raw.condition;
+    const filed = raw.condition === "new" ? storeCondition(shopifyCondition({ title }, ""), r.conditions) : raw.condition;
+    const condition = honestCondition(filed, title, r.usedTitle);
     const m = matchListing({ title, mpn: raw.mpn, gtin: raw.gtin }, index);
     if (!m.product || m.kit) continue;
     if (!r.conditions.includes(condition) || !plausiblePrice(m.product, condition, raw.price / 100, currency, m.via)) continue;
