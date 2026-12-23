@@ -54,7 +54,7 @@ export function mergeOffers(prev: OffersFile, results: Record<string, SourceResu
 // three new ones were missing here on 2026-12-22, and 60 cages, viewfinders and
 // batteries already stored stayed the lowest price of 30 cameras.
 export const RECHECK_REFUSALS =
-  /^(parts\/broken|film camera|accessory|accessories only|German accessory|add-on|a Zeiss lens|a lens, not the camera|an older camera|lens accessory|drone part|glasses part|"[^"]+": an edition)/;
+  /^(parts\/broken|film camera|accessory|accessories only|German accessory|add-on|a Zeiss lens|a lens, not the camera|an older camera|lens accessory|drone part|glasses part|a converted camera|"[^"]+": an edition|"air" after the name)/;
 
 /** Is `read` only a shorter form of this product's name (a shop's "14-140mm f/3.5-5.6 ASPH." for the II)? */
 function shorterName(read: Matchable, stored: Matchable): boolean {

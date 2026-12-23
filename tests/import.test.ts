@@ -333,6 +333,9 @@ test("the re-read drops an offer whose title names another product of ours, not 
     o("leica-sl3", "Leica SL3-P Body"),
     o("nikon-z5", "Nikon Z5 IIC Mirrorless Camera Body (Silver)"),
     o("dji-osmo-pocket", "DJI Osmo Pocket 4P Standard Combo"),
+    o("leica-q3", "Leica Q3 43MM APO"),
+    // Not one of ours, and cheaper: it was the X4's price in Australia and Singapore.
+    o("insta360-x4", "Insta360 X4 Air Standard Bundle"),
   ];
   assert.deepEqual(recheckOffers(other, real), []);
   // The shop left the "II" out: the part number it was matched by knows better than the title.

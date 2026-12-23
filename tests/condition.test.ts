@@ -22,8 +22,17 @@ test("a returned, displayed or refurbished one says so in its title", () => {
     // "Brand New" and opened all the same.
     "Canon Power Shot V1 22.30MP 3.10x Zoom Compact Digital Camera Brand New Open Box",
     "Nikon Nikkor Z 85mm f1.2 S Lens USA Warranty Open-Box / As-New",
+    "Fujifilm XF 400mm f4.5 R LM OIS WR Lens - Display",
+    // Ted's: "opened Box dealer stock that has been checked by Canon service".
+    "Canon RF 24-105mm F2.8L IS USM Z Lens - Repack Stock",
+    "Canon EOS RP Body - RePack - 5 Year Warranty",
   ]);
-  all("refurbished", ["Sigma 150-600mm f/5-6.3 DG OS HSM Sports Lens for Nikon (Refurbished)"]);
+  all("refurbished", [
+    "Sigma 150-600mm f/5-6.3 DG OS HSM Sports Lens for Nikon (Refurbished)",
+    "Canon RF16mm F2.8 STM (Renewed)",
+    "Nikon COOLPIX P950 Compact Digital Camera w/ 83x Optical Zoom Lens Pro Bundle -Renewed",
+    "DJI Flip Drone (DJI RC-N3) [Refur] - Excenllent  - [DJI Authorised Seller]",
+  ]);
 });
 
 test("a second-hand one says so in English or in German", () => {
@@ -39,6 +48,8 @@ test("a second-hand one says so in English or in German", () => {
     "Fujifilm Fujinon GF 20-35mm f4 R WR Lens - MINT & BOXED",
     "Fujifilm XC 15-45mm f/3.5-5.6 OIS PZ Lens A+ Condition Professionally Cleaned",
     "Fujifilm Fuji X-T3 Digital Camera Black (Body only) ABSOLUT NEUWERTIG",
+    "DEAD MINT Nikon NIKKOR Z MC105mm f2.8 VR S Macro Lens with Box",
+    "Leica Camera AG - APO-Summicron-M 35 f/2 ASPH. 11699 Prime Lens E39 - Immaculate",
   ]);
 });
 

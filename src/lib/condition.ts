@@ -5,14 +5,15 @@
 // One-way: a title only ever moves a listing off "new".
 import type { Condition } from "./retailers";
 
-const REFURBISHED = /\brefurb|generalüberholt/;
+const REFURBISHED = /\brefurb|\brefur\b|\brenewed\b|generalüberholt/;
 
-// The Ray-Ban Display's own name ends in the word: "Meta Ray-ban Display Model" is a new one.
+// The Ray-Ban Display's own name ends in the word: "Meta Ray-ban Display Model" is a new one. "Repack Stock" is Ted's: "opened Box
+// dealer stock that has been checked by Canon service".
 const OPENED =
-  /\bopen[- ]box\b|\bex[- ]?(shop |store )?(demo|display)\b|\(demo\)|\bdemo (unit|model)\b|(?<!ban )\bdisplay (unit|model|version)\b|\bb-?ware\b|\bb[- ](graded?|stock)\b|\bcustomer returns?\b|retoure\b|\brückläufer\b/;
+  /\bopen[- ]box\b|\bex[- ]?(shop |store )?(demo|display)\b|\(demo\)|\bdemo (unit|model)\b|(?<!ban )\bdisplay (unit|model|version)\b|\bb-?ware\b|\bb[- ](graded?|stock)\b|\bcustomer returns?\b|retoure\b|\brückläufer\b|\bre-?pack\b|\s[-–] display$/;
 
 const USED =
-  /(?<!\b(never|not|un)[ -])\bused\b|^s\/h\b|\bpre-?(owned|loved)\b|\b(second|2nd)[- ]?hand\b|\blike new\b|\b(near|top) mint\b|\[mint\]|\bmint (&|and) boxed\b|\b(excellent|good|great|a\+) condition\b|(?<!\b(nie|nicht) )\bgebraucht\b|\bwie neu\b|\bneuwertig|\btop-?zustand\b|\b[1-9][\d.,]*k? (auslösungen|bilder|actuations|clicks)\b/;
+  /(?<!\b(never|not|un)[ -])\bused\b|^s\/h\b|\bpre-?(owned|loved)\b|\b(second|2nd)[- ]?hand\b|\blike new\b|\b(near|top|dead) mint\b|\bimmaculate\b|\[mint\]|\bmint (&|and) boxed\b|\b(excellent|good|great|a\+) condition\b|(?<!\b(nie|nicht) )\bgebraucht\b|\bwie neu\b|\bneuwertig|\btop-?zustand\b|\b[1-9][\d.,]*k? (auslösungen|bilder|actuations|clicks)\b/;
 
 // "Never Used. Excellent Condition." is new; "Brand New Open Box" was opened all the same.
 const UNUSED = /\b(never|not) used\b|\bunused\b|\bbrand[- ]?new\b|\bsealed\b|\bunopened\b|\bunbenutzt\b|\bungebraucht\b|\bnagelneu\b|\bneuware\b/;

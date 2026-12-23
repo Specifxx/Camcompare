@@ -587,6 +587,47 @@ test("another lens, a spare part, a film camera or a broken one is never the pro
   ] as const) assert.equal(read(t).slug, slug, t);
 });
 
+test("an edition that never says so, a rebuilt camera, a smaller sister and a remote are not the product (2026-12-23)", async () => {
+  const { readCameraFiles, readLensFiles } = await import("../src/lib/catalog/load");
+  const real = buildIndex(readCameraFiles().cameras, readLensFiles().lenses);
+  const read = (title: string) => {
+    const m = matchListing({ title }, real);
+    return m.product ? { slug: m.product.slug, reason: null } : { slug: null, reason: m.reason };
+  };
+  for (const [reason, titles] of Object.entries({
+    '"safari": an edition we don\'t list': ["Leica M10-P Edition 'Safari'", "Leica M11-P Safari in Sealed Box Olive", "Leica 28mm f2 Summicron-M Asph Safari", "Leica 50mm f/1.4 Summilux-M ASPH Lens (Safari Green)"],
+    '"reporter": an edition we don\'t list': ["Leica SL2-S Reporter 24MP Full Frame Mirrorless Digital Camera 4K", "Leica Q2 Monochrom Reporter", "Leica SL3 Reporter + M-Adapter Kit"],
+    '"hdf": an edition we don\'t list': ["Ricoh GR IIIx HDF Digital Camera (USA Warranty)", "RICOH GR III HDF 24,79MP Full-HD 18,3mm Brennweite Kompaktkamera , NEU!"],
+    '"astro": an edition we don\'t list': ["OM SYSTEM OM-3 ASTRO Mirrorless Camera", "OM SYSTEM E-M1 Mark III Astro Kit Compact System Camera"],
+    '"100 years": an edition we don\'t list': ["Leica D-Lux 8 100 YEARS OF LEICA", "Leica Q2 Disney '100 Years of Wonder'"],
+    '"edition": an edition we don\'t list': ["Leica CL 'Edition Paul Smith'"],
+    '"lhsa": an edition we don\'t list': ['Leica APO-Summicron-M 50mm f/2 ASPH "LHSA Edition" - black paint finish'],
+    '"m 0.8": an edition we don\'t list': ["Leica M 0.8 Noctilux-M 50mm f/0.95 ASPH Cine Lens"],
+    "a converted camera": [
+      "Canon EOS 90D 32.5MP Digital SLR Camera Body with Full Spectrum Conversion",
+      "Sony A7-II FULL SPECTRUM/IR CONVERTED 24.2MP Camera - BODY ONLY - IMMACULATE",
+      "BACK-BONE GO PRO  H12PRO – MODIFIED HERO12 BLACK",
+      "Sony RX0 II Rx0m2 Camera Modified C-Mount Thread Cmount Mod Excellent",
+    ],
+    '"air" after the name: a model we don\'t list': ["Insta360 X4 Air Starter Bundle", "Insta360 X4 AIR Action Camera - Standard Bundle"],
+    "drone part or add-on": ["DJI RC 2, Remote Controller for Air 3/Mini 4 Pro, Next-Gen Processor, 20km O4 Tr"],
+    "a lens, not the camera": ["Used Nikon Z 70-200 F2.8 S (EX)"],
+  })) for (const t of titles) assert.deepEqual(read(t), { slug: null, reason }, t);
+  for (const [t, slug] of [
+    ["Insta360 X4 8K 360 Camera Standard Bundle", "insta360-x4"],
+    ["Ricoh GR IIIx Digital Camera", "ricoh-gr-iiix"],
+    ["Leica M11-P Black", "leica-m11-p"],
+    ["Leica Summicron-M 28mm f/2 ASPH", "leica-summicron-m-28-f2-asph"],
+    ["Sigma 14mm f/1.4 DG DN Art Astrofotografie Objektiv für Sony E", "sigma-14mm-f1-4-dg-dn-art"],
+    ["Nikon Z50 Body + Z 16-50 VR + Z 50-250 VR", "nikon-z50"],
+    ["DJI Mini 4 Pro with DJI RC-N2 Remote Controller", "dji-mini-4-pro"],
+    // The shorter name inside a longer one is another product of ours.
+    ["Leica Q3 43MM APO", "leica-q3-43"],
+    ["BLACKMAGIC PYXIS CINEMA CAMERA 6k (EF-MOUNT)", "blackmagic-pyxis-6k"],
+    ["Blackmagic Design Cinema Camera 6K", "blackmagic-cinema-camera-6k"],
+  ] as const) assert.equal(read(t).slug, slug, t);
+});
+
 test("a used day far under what the camera ever sold for is left out of its history", () => {
   const action = { announced: "2025-11-18", launchPriceUsd: 379, launchPrices: { EUR: 379 } };
   assert.equal(plausibleUsedDay(action, "2026-12-01", 5_599, "EUR"), false);

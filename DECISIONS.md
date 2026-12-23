@@ -2936,3 +2936,23 @@ f/1.8 in Australia A$185.02 (a "Professional Kit for" it) → A$331; Leica Q2 in
   to the next import. In the deal feed's memory, 25 deals that were such listings are taken out, or the home page would call them "Sold".
 - The archive reader (`lib/price-history-backfill.ts`) uses the same condition rule for what it finds from now on.
 - Undo: revert this commit; the next import reads the offers as before.
+
+## 2026-12-23: Editions that never say so, refurbished gear, and the archived chart prices
+
+The entry above left the prices read from web archives (`data/price-history-archive`) alone. 876 of their 6,194 price and shop pairs, all of
+Camera West's and every one under 70% of its product's median, were read again from the archived page itself: 140 were second-hand,
+opened or refurbished, 13 another product. The words that gave them away were then looked for in every title our offers ever held;
+159 titles change, each read by eye, none is newly accepted.
+
+- **An edition can go unsaid (`lib/matching.ts`):** Leica's Safari and Reporter, Ricoh's HDF, OM System's ASTRO, "100 Years of Leica",
+  "'Edition Paul Smith'", and lenses in Safari green, LHSA or rebuilt for cinema (M 0.8). They ask more or less than the standard one and
+  are often the only one in stock: Ricoh GR III in Europe, Leica SL2-S and Q2 in Singapore, OM-D E-M1 Mark III in Australia now show no such price.
+- **Also refused:** a converted or modified camera ("Full Spectrum", "IR Modified"), the Insta360 X4 Air (a smaller, cheaper camera
+  than the X4: it was the X4's price in Australia and Singapore), "Remote Controller for Air 3/Mini 4 Pro", and a zoom written without
+  its mm ("Nikon Z 70-200 F2.8 S" was the Z70). "Drone only" stays: it is a maker's own pack.
+- **Two names added to the catalogue:** "Q3 43mm" (it was read as the Q3) and "PYXIS Cinema Camera 6K" (as the Cinema Camera 6K).
+- **Refurbished or opened (`lib/condition.ts`):** "Renewed", "[Refur]", "- Display", and Ted's "RePack Stock", in its own words "opened Box
+  dealer stock that has been checked by Canon service". "Dead mint" and "Immaculate" are second-hand. "White box" stays new.
+- **The past, once more by the same method:** 1,184 product-days in 288 files, 53 charts, 264 "new" prices up and none down; in the
+  archive 348 points moved from `new` to `used` and 14 dropped in 83 files; one deal out of the feed. The other 5,318 archived pairs were not re-read.
+- Undo: revert this commit; the next import reads the offers as before.
