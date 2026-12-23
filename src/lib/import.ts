@@ -7,9 +7,10 @@ import path from "node:path";
 import { mergeAccessories, perGbHistory, type AccessoryRun } from "./accessories";
 import { readAccessoriesFile, writeAccessoriesFile, writeAccessoryHistory } from "./accessory-data";
 import type { Camera, Lens } from "./catalog/schema";
+import { honestCondition } from "./condition";
 import { MARKETS, type MarketCode } from "./markets";
 import { hasLicensedThumb } from "./images";
-import { buildIndex, matchListing, otherEdition, type CatalogIndex } from "./matching";
+import { buildIndex, matchListing, tokens, type CatalogIndex, type Matchable } from "./matching";
 import { writeStorePhotos } from "./store-photos";
 import { AMAZON_MAX_AGE_H, historyDir, isAmazonOffer, lowest, OFFER_MAX_AGE_H, offersFile, readOffersFile, type HistoryDay, type Offer, type OffersFile, type SourceRun } from "./offers";
 import { hostOf, loadDenylist } from "./denylist";
@@ -53,33 +54,37 @@ export function mergeOffers(prev: OffersFile, results: Record<string, SourceResu
 // three new ones were missing here on 2026-12-22, and 60 cages, viewfinders and
 // batteries already stored stayed the lowest price of 30 cameras.
 export const RECHECK_REFUSALS =
-  /^(parts\/broken|film camera|accessory|accessories only|German accessory|add-on|a Zeiss lens|lens accessory|drone part|glasses part|"[^"]+": an edition)/;
+  /^(parts\/broken|film camera|accessory|accessories only|German accessory|add-on|a Zeiss lens|a lens, not the camera|an older camera|lens accessory|drone part|glasses part|"[^"]+": an edition)/;
+
+/** Is `read` only a shorter form of this product's name (a shop's "14-140mm f/3.5-5.6 ASPH." for the II)? */
+function shorterName(read: Matchable, stored: Matchable): boolean {
+  const own = new Set(tokens([stored.shortName, ...stored.aliases].join(" ")));
+  return tokens(read.shortName).every((w) => own.has(w));
+}
 
 /**
  * Every offer, kept or fresh, read again by today's matcher (titles only): a
- * listing it now refuses as a part, an accessory or another edition goes, and
- * one that names an edition this product is not (filed before the edition had
- * its own page) goes too, and one it reads as a bundle of the same product
- * becomes a kit. One-way: it never adds an offer, moves
- * one to another product or un-kits one.
+ * listing it now refuses as a part, an accessory or another edition goes, one
+ * that names another product goes too, one it reads as a bundle of the same
+ * product becomes a kit, and one filed as new whose title says used, open box
+ * or refurbished is shown as that (lib/condition.ts). One-way: it never adds
+ * an offer, moves one to another product, un-kits one or calls one new.
  */
 export function recheckOffers(offers: Offer[], index: CatalogIndex): Offer[] {
   const out: Offer[] = [];
   for (const o of offers) {
     const m = matchListing({ title: o.title }, index, o.kind);
-    if (!m.product) {
-      if (!RECHECK_REFUSALS.test(m.reason)) out.push(o);
-      continue;
-    }
-    if (m.product.slug !== o.product) {
-      // The title names an edition of this product that is its own product (a
-      // "GR IV Monochrom" filed under the GR IV): not this one's price. Any
-      // other disagreement may be a GTIN match with a loose title: kept.
+    if (!m.product && RECHECK_REFUSALS.test(m.reason)) continue;
+    if (m.product && m.product.slug !== o.product) {
+      // A "GR IV Monochrom" filed under the GR IV, an "a7R IV" under the
+      // a7R VI: not this one's price. A shorter name of the same product is no
+      // disagreement: the barcode or part number it was matched by knows better.
       const stored = index.bySlug.get(o.product);
-      if (!stored || !otherEdition(o.title.toLowerCase(), stored)) out.push(o);
-      continue;
+      if (stored && !shorterName(m.product, stored)) continue;
     }
-    out.push(m.kit && !o.kit ? { ...o, kit: true } : o);
+    const kit = o.kit || (m.product !== null && m.product.slug === o.product && m.kit);
+    const condition = honestCondition(o.condition, o.title, retailer(o.retailer)?.usedTitle);
+    out.push(kit === o.kit && condition === o.condition ? o : { ...o, kit, condition });
   }
   return out;
 }

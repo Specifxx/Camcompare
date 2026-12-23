@@ -322,6 +322,40 @@ test("the re-read knows every reason the matcher refuses for: a stored accessory
   for (const r of reasons) assert.notEqual(RECHECK_REFUSALS.test(r), UNREADABLE.test(r), `"${r}" is a refusal or an unreadable title, never both or neither`);
 });
 
+test("the re-read drops an offer whose title names another product of ours, not one that only shortens the name (2026-12-23)", async () => {
+  const { recheckOffers } = await import("../src/lib/import");
+  const { readCameraFiles, readLensFiles } = await import("../src/lib/catalog/load");
+  const real = buildIndex(readCameraFiles().cameras, readLensFiles().lenses);
+  const o = (product: string, title: string, over: Partial<Offer> = {}): Offer => ({ ...offer({ product }), title, ...over });
+  // Filed by a barcode or by the matcher of the day; each stood as the camera's price, the a7R IV at $1,900 under the a7R VI.
+  const other = [
+    o("sony-a7r-vi", "Used Sony Alpha a7R IV Mirrorless Digital Camera Body (EX+)", { condition: "used" }),
+    o("leica-sl3", "Leica SL3-P Body"),
+    o("nikon-z5", "Nikon Z5 IIC Mirrorless Camera Body (Silver)"),
+    o("dji-osmo-pocket", "DJI Osmo Pocket 4P Standard Combo"),
+  ];
+  assert.deepEqual(recheckOffers(other, real), []);
+  // The shop left the "II" out: the part number it was matched by knows better than the title.
+  const lens = o("panasonic-lumix-g-vario-14-140mm-f3-5-5-6-ii-asph-power-o-i-s", "Panasonic LUMIX G Vario 14-140mm f/3.5-5.6 ASPH Lens", { kind: "lens" });
+  assert.ok(real.bySlug.has(lens.product));
+  assert.deepEqual(recheckOffers([lens], real), [lens]);
+});
+
+test("the re-read takes a second-hand or opened listing off \"new\", and never moves one to it (2026-12-23)", async () => {
+  const { recheckOffers } = await import("../src/lib/import");
+  const { readCameraFiles, readLensFiles } = await import("../src/lib/catalog/load");
+  const real = buildIndex(readCameraFiles().cameras, readLensFiles().lenses);
+  const read = (over: Partial<Offer>) => recheckOffers([offer(over)], real).map((x) => x.condition);
+  assert.deepEqual(read({ product: "tamron-17-28mm-f2-8-di-iii-rxd", kind: "lens", retailer: "ebay", title: "* USED * Tamron 17-28mm f/2.8 Di III RXD Ultra Wide Zoom Lens Sony E Mount" }), ["used"]);
+  assert.deepEqual(read({ product: "fujifilm-x-h2", retailer: "ebay", title: "Fujifilm X-H2 40.2 MP Mirrorless Camera (Display Model) - Black (Body Only)" }), ["open-box"]);
+  // Camera West writes a second-hand camera's serial number behind its name, and nothing else.
+  assert.deepEqual(read({ product: "leica-q2", retailer: "camera-west", title: "Leica Q2 5385060" }), ["used"]);
+  assert.deepEqual(read({ product: "leica-q2", retailer: "adorama", title: "Leica Q2 5385060" }), ["new"]);
+  assert.deepEqual(read({ product: "leica-q2", retailer: "camera-west", title: "Leica Q2" }), ["new"]);
+  // What a seller files as used stays used, whatever the title promises.
+  assert.deepEqual(read({ product: "leica-q2", retailer: "ebay", condition: "used", title: "Leica Q2 Digital Camera BRAND NEW SEALED" }), ["used"]);
+});
+
 test("a camera offer far under its stores' median new price is dropped; lenses and kits are not", async () => {
   const { dropPriceOutliers } = await import("../src/lib/import");
   const at = (price: number, over: Partial<Offer> = {}) => offer({ product: "fujifilm-x100vi", price, ...over });

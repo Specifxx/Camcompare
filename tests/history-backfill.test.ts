@@ -8,6 +8,7 @@ import { buildIndex } from "../src/lib/matching";
 import { mergeArchivedHistory, type ChartDay } from "../src/lib/offers";
 import { readArchiveFile, readArchiveMarket, writeArchiveFile } from "../src/lib/price-history-archive";
 import { decodeEntities, listingsFromHtml, listingsFromShopify, mergePoints, parseCdx, snapshotKind, snapshotPrices, surtPrefix, tsDay, waybackRawUrl } from "../src/lib/price-history-backfill";
+import { retailer } from "../src/lib/retailers";
 import { inRange, priceVerdict, seriesStats } from "../src/lib/value";
 import { convertAt, rowBest, type WorldRow } from "../src/lib/world-table";
 import { CAMERAS, LENSES } from "./fixtures";
@@ -28,6 +29,12 @@ test("archived products.json goes through the live matching: kits, accessories a
   };
   const prices = snapshotPrices(listingsFromShopify(body, "USD", shop), index, "USD", shop);
   assert.deepEqual(Object.fromEntries(prices), { "sony-a7-iv": { new: 229900, used: 165000 } });
+});
+
+test("an archived second-hand listing is a used price, however the shop's page filed it", () => {
+  const page = { products: ["Sony a7 IV, Boxed 5835195", "Sony a7 IV Body (Open Box)"].map((title, i) => ({ title, variants: [{ title: "Default Title", price: String(1799 + 100 * i), available: true }] })) };
+  const west = { ...shop, usedTitle: retailer("camera-west")!.usedTitle };
+  assert.deepEqual(Object.fromEntries(snapshotPrices(listingsFromShopify(page, "USD", west), index, "USD", west)), { "sony-a7-iv": { used: 179900 } });
 });
 
 test("a product .js body is in cents, a .json body in units", () => {

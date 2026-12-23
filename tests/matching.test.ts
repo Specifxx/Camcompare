@@ -497,6 +497,96 @@ test("a cage, a dive housing or a conversion lens is never the camera, in German
   ] as const) assert.equal(s(t), slug, t);
 });
 
+test("another lens, a spare part, a film camera or a broken one is never the product (2026-12-23)", async () => {
+  const { readCameraFiles, readLensFiles } = await import("../src/lib/catalog/load");
+  const real = buildIndex(readCameraFiles().cameras, readLensFiles().lenses);
+  const read = (title: string) => {
+    const m = matchListing({ title }, real);
+    return m.product ? { slug: m.product.slug, reason: null } : { slug: null, reason: m.reason };
+  };
+  // Real listings of 17 October to 23 December, each stored under the product its words name.
+  for (const [reason, titles] of Object.entries({
+    // "Z 50-250mm" is no Z50, "XF 10-24mm" no XF10, and a camera named behind a prime is what the prime fits.
+    "a lens, not the camera": [
+      "Fujifilm XF 10-24mm F4 WR R OIS Wide Angle Zoom Lens Boxed",
+      "Objektiv Fujifilm Fujinon XF 10-24 mm 1:4 R OIS WR deutsche Ware NEU + OVP",
+      "Nikon Z 50-250mm f4.5-6.3 DX VR",
+      "Nikon Z 70–200mm f/2.8 neuwertiger Zustand ",
+      "Samyang MF 14mm F2.8 RF Weitwinkel Objektiv Canon EOS R, wie neu, OVP",
+      "CANON EOS-M Mirrorless FIT 100 300mm 900mm Super Zoom lens for EF-M Mount  M50 +",
+      "NEW  UNUSED Nikon 85mm F2.0 Ai-s for F3 FM2 FE2 FM3A F2 F3T FE D750 D3",
+      "[20% OFF] Carl Zeiss Planar T* 85mm f/1.4 ZF Nikon F Manual Focus Excellent",
+    ],
+    "lens accessory": [
+      "Professional Kit for Canon RF 50mm f/1.8 STM Lens",
+      "Sony 21mm Ultra-Wide Conversion Lens for FE 28mm f/2 Lens SEL075UWC ",
+      "Sony VCL-ECF2 Fisheye Converter For SEL16F28 and SEL20F28",
+      "2X  OPTICAL CONVERTER FOR Tamron 18-400mm f/3.5-6.3 Di II VC HLD Lens FOR CANON",
+    ],
+    "an older camera of the same name": [
+      "Leica CL 35mm Rangefinder Camera  – Tested – Excellent",
+      "Leitz Leica CL - Body  #1395032-41",
+      "Leica CL",
+      "Summicron-C 1:2/40mm F2 Lens = Leica CL Mnolta CLE LEICA-M Voigtlander KONICA M",
+      "Olympus Pen F 150mm f/4 [Very Good - Refurbished]",
+      "Panasonic Lumix L10 with 14-50mm f3.8-5.6 Leica VarioElmar ASPH.",
+    ],
+    "accessory maker": ["Kondor Blue Panasonic LUMIX G9 II Base Rig Mark II Space Grey"],
+    "accessories only": ["NIKON COOLPIX P1000 77MM ULTIMATE HD 64GB ACCESSORY KIT FLASH/LENSES/BACKPACK"],
+    "add-on": [
+      "Canon EVF-DC2 Electronic Viewfinder – EOS M6 Mark II / M6 – Genuine Canon",
+      "DJI Pocket 2 Do-It-All Handle Black (Preowned)",
+      "Genuine OEM INSTA360 X6 POWER SELFIE STICK, Free Shipping",
+      "Olympus OM SYSTEM FCON-T02 Fisheye Converter for TG-7/TG-6 Tough Camera",
+      "Mint Sony HVL-F20M MI Shoe External Flash for Alpha SLT/NEX NEX-6 A6000",
+    ],
+    "German accessory": [
+      "DJI Mini 5 Pro Intelligent Flight Batterie Plus 3 Akkus 2788 mAh",
+      "Insta360 Ace Pro 2 Makro-Objektiv mit Fokusring 10-75 cm Filtergröße 45 mm",
+      "Originaler Batteriegriff Nikon D500 MB-D17 Hochformatgriff",
+    ],
+    "drone part or add-on": ["Genuine DJI Cellular Dongle 2 for Air 3/Mini 4 Pro/Matrice 4T - NO Mounting Kits"],
+    "glasses part or add-on": ["RayBan Meta Wayfarer Lens 53mm Polarized Gray Gen2 Or Gen1 +1 Free Crizal Cloth"],
+    "parts/broken": [
+      "Sony A6400 ILCE6400 CCD Sensor Baugruppe mit Schutzglas Neuwertig",
+      "Canon PowerShot V10 Vlogging Mother board",
+      "RARE Leica CL Hand Display Statue Only",
+      "Oakley Meta Vanguard Sunglasses Display Version(no functions)",
+      "Fujifilm X-T100 (Fault)",
+      "Leica Q3 43 Compact Digital Camera  (See fault below in description)",
+      "GoPro HERO9 Black Action Camera, hairline crack in rear screen",
+      "Nikon D7200 24.2MP DSLR Camera Body -- LCD Damage",
+      "Canon EOS 6D Mark II 26.2MP DSLR Camera - Bad USB Port - Very Good Condition",
+      "DJI Mini 3 Pro Drohne + DJI RC RM330 4K 48MP gebraucht Nicht entkoppelbar_0,84_5",
+      "Canon EF 24-70mm f/4L IS USM *Fungus*",
+      "Sony E 55-210mm f/4.5-6.3 OSS SEL55210 Telephoto Zoom Lens Optical Fault",
+    ],
+  })) for (const t of titles) assert.deepEqual(read(t), { slug: null, reason }, t);
+  // The same words on a camera or lens that is for sale leave it what it is.
+  for (const [t, slug] of [
+    ["Canon Rfs 18-55mm Lens 80D Black", "canon-eos-80d"],
+    ["Nikon 18-105mm Lens Dx Nikkor D7100 Black", "nikon-d7100"],
+    ["Sony Alpha A6600 Camera - 35mm f/1.7 Manual Focus Lens Low Shutter Count", "sony-a6600"],
+    ["Leica Q3 43", "leica-q3-43"],
+    ["Leica CL, silver anodized finish", "leica-cl"],
+    ["Leica CL Mirrorless Camera *USED*", "leica-cl"],
+    ["Leica M10 Monochrom 'Leitz Wetzlar'", "leica-m10-monochrom"],
+    ["Canon EOS R10 ohne Adapter ca. 3.000 Ausl. Kamera", "canon-eos-r10"],
+    ["Insta360 X5 8K 360° Kamera – Wie neu – 85cm Selfie Stick – OVP", "insta360-x5"],
+    ["INSTA360 X5 – 360° ACTIONKAMERA, Batteriegriff, SEHR GUTER ZUSTAND", "insta360-x5"],
+    ["GoPro HERO7 Black Action-Kamera Set: 3 Akkus, Zubehörpaket.", "gopro-hero7-black"],
+    ["DJI Pocket 2 Creator Combo | Wireless Mikrofon + Do-It-All Handle | Komplett Set", "dji-pocket-2"],
+    ["Sony a7 III 24.2MP Mirrorless Digital Camera. 2 Batts. Sony HVL-F32M Flash. Casa", "sony-a7-iii"],
+    ["Nikon Z7II Mirrorless Camera Body Full Frame FX-Format Bundle with Accessory Kit", "nikon-z7-ii"],
+    ["Oakley Meta HSTN Smart Glasses OW8002 Matte Black Clear Lens 51mm AI Eyewear", "meta-oakley-meta-hstn"],
+    ["Nikon D7500 DX-Format Digital SLR Camera Body Only, Touch Screen LCD, Black", "nikon-d7500"],
+    ["GOPRO MAX 360 5.6K Action Camera - BOX DAMAGE", "gopro-max"],
+    ["SIGMA for SONY 105mm f/1.4 DG HSM ART LENS - 105 mm 1:1.4 A - VERY GOOD", "sigma-105mm-f1-4-dg-hsm-art"],
+    ["Tamron For Sony A036 28-75mm F/2.8 Di Iii Rxd Zoom Sony Black", "tamron-28-75mm-f2-8-di-iii-rxd"],
+    ["Nikon NIKKOR Z Camera Lens 28-135mm f/4 PZ for in Black - 20127", "nikon-z-28-135mm-f4-pz"],
+  ] as const) assert.equal(read(t).slug, slug, t);
+});
+
 test("a used day far under what the camera ever sold for is left out of its history", () => {
   const action = { announced: "2025-11-18", launchPriceUsd: 379, launchPrices: { EUR: 379 } };
   assert.equal(plausibleUsedDay(action, "2026-12-01", 5_599, "EUR"), false);

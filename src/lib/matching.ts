@@ -15,6 +15,9 @@
 //    the same kind left standing means the listing is refused, not guessed;
 //  - a model followed by a generation mark the catalog doesn't have ("R6
 //    Mark III" when only the R6 exists) is refused, not read as the older one;
+//  - a focal length is not a model number ("Nikon Z 50-250mm" is not the Z 50,
+//    "XF 10-24mm" not the XF10), and a prime named before a camera is a lens
+//    made for it;
 //  - accessories, parts, film bodies and special editions are refused outright;
 //  - a combo, a store's accessory bundle or a card thrown in is a bundle
 //    (kit: true), never the camera's own price;
@@ -97,9 +100,16 @@ const MOUNT_WORDS: [RegExp, string][] = [
 // included. Checked on the lowercased title. Never a bare spec word ("CMOS
 // sensor", "LCD display"): real titles list those.
 const PARTS =
-  /\b(for parts|parts only|not working|(doesn['’]?t|does not|don['’]?t|do not) work(ing|s)?|not functioning|defective|damaged|broken|as[- ]is|repair|replacement|untested|spares|faulty|box only|empty box|dummy|replica|manual only|rental|(image )?sensor (unit|assembly|board)|main ?board|logic board|flex cable|shutter (assembly|unit|block)|(lcd|display|screen) (assembly|module)|(lens|glass) (element|group)|element (glass|group)|parts?|ass['’]?y|assembly|pcb|optical unit|job lot|lot of \d+|(case|charger|cable|pouch) only)\b|(?<!\b(no|any|without) )\bissue\b/;
+  /\b(for parts|parts only|not working|(doesn['’]?t|does not|don['’]?t|do not) work(ing|s)?|not functioning|defective|damaged|broken|as[- ]is|repair|replacement|untested|spares|faulty|box only|empty box|dummy|replica|manual only|rental|(image )?sensor (unit|assembly|board)|main ?board|logic board|flex cable|shutter (assembly|unit|block)|(lcd|display|screen) (assembly|module)|(lens|glass) (element|group)|element (glass|group)|parts?|ass['’]?y|assembly|pcb|optical unit|job lot|lot of \d+|(case|charger|cable|pouch) only|mother ?board|lense? unit|stabili[sz]er unit|statue|no functions?|non-?functional|bad (\w+ )?port|screen lcd good)\b|(?<!\b(no|any|without) )\bissue\b/;
+// A fault the title names, unless it says there is none ("no faults", "fungus free") or only the box or the finish has it.
+const FAULT = /\b(faults?|crack(s|ed)?|damage|fungus|mou?ld|risse?|gesprungen)\b(?![- ]free)/;
+const NO_FAULT = /\b(no|any|without|zero|box|packaging|cosmetic|keine?|ohne)\b[\w\s,/&]{0,24}$/;
+const faulty = (lower: string) => {
+  const at = lower.search(FAULT);
+  return at >= 0 && !NO_FAULT.test(lower.slice(0, at));
+};
 // The same on eBay.de, the EU market's only marketplace: a repair, a spare part, a drone sold alone with no battery or remote.
-const PARTS_DE = /\bdefekt|ersatzteil|\breparatur|\bbastler|\bumbau\b|umbau |umgebaut|\bersatzdrohne|\bnur drohne/;
+const PARTS_DE = /\bdefekt|ersatzteil|\breparatur|\bbastler|\bumbau\b|umbau |umgebaut|\bersatzdrohne|\bnur drohne|baugruppe|ohne funktion|nicht entkoppelbar|\bl(e|ie)st nicht/;
 // Accessories sold "for" a camera: batteries, grips, cages… (camera listings only).
 const CAMERA_ACCESSORY =
   /\b(battery|batteries|charger|grip|cage|strap|case|bag|protector|skin|decal|cover|eyecup|eye cup|body cap|remote|cable|bracket|plate|hot ?shoe|microphone|gimbal|tripod|speedlite|flash unit|memory card|sd card|cfexpress card|motherboard|lcd screen|eyepiece|top handle|handle unit|(lens|media|light|display|filter) mods?|sensor cleaning|lens only|teleconverter|extension tube|viewfinder only|evf only|housing|mount adapter)\b/;
@@ -107,13 +117,20 @@ const FOR_PHRASE = /\b(for|fits|compatible with)\s+(the\s+)?(sony|canon|nikon|fu
 // Camera accessory makers: their name in a camera listing is the accessory,
 // unless something before it says it comes with the camera ("+ SmallRig UV
 // Filter"). "PolarPro Magflip Fujifilm X100VI (THE SET ThumbGrip…)".
-const ACCESSORY_MAKER = /\b(polarpro|smallrig|tilta|ulanzi|jjc|neewer|kiwifotos|pgytech|freewell|nisi|urth|lensmate|fotodiox|vello|leofoto|peak design|gariz|kase|k&f|telesin|jintu|sea ?frogs|ikelite|aquatech)\b/;
+const ACCESSORY_MAKER = /\b(polarpro|smallrig|tilta|ulanzi|jjc|neewer|kiwifotos|pgytech|freewell|nisi|urth|lensmate|fotodiox|vello|leofoto|peak design|gariz|kase|k&f|telesin|jintu|sea ?frogs|ikelite|aquatech|kondor blue|soonsun|cameron sino)\b/;
 // A listing of a product's accessories alone: "… Creator Combo Accessories".
 const ACCESSORIES_ONLY = /\baccessor(y|ies)( only| set| pack| lot)?\W*$/;
 // An add-on that carries the camera's own name ("Insta360 GO 3S Action Pod", "Fujifilm X100F Tele Conversion Lens TCL-X100 II"):
 // refused unless the title said "camera" or "with" first ("GO 3S 4K Action Camera w/ Action Pod").
 const ADD_ON = /\b(action pod|quick reader|rope mount|file transmitter|filter set|(conversion|wide[- ]angle) lens|(optical|external|mini) viewfinder|[tw]cl-x\w*|gv-[123]|gt-2|wp-dc\w+|dmw-\w+)\b/;
 const SAID_CAMERA = /camera|kamera|\b\d+ ?gb\b/;
+// More of them, read on 2026-12-23 ("DJI Osmo Action Neck Mount", "Mint Sony HVL-F20M … Flash for … A6000", "DJI Pocket 2 Do-It-All
+// Handle"): refused unless "with", "+", "mit", "without" or "camera" came first ("Insta360 One X2 inkl. Invisible Selfie Stick").
+const MOUNTED = /\b(suction cup|(neck|car) mount|quick release|selfie stick|dome port|do-it-all handle|drop-in filter|circular filters?|(fisheye|tele|wide) converter|[ftw]con-\w+|evf-dc\d|hvl-\w+|sb-?\d{3,4}|speedlight|fitment)\b/;
+const COMES_WITH = /\bwith(out)?\b|\bw\/|\bin(c|k)l|\band\b|\bmit\b|\bund\b|[+&]/;
+// An accessory kit sold alone, whatever it adds up ("NIKON COOLPIX P1000 77MM ULTIMATE HD 64GB ACCESSORY KIT FLASH/LENSES/BACKPACK").
+const ACCESSORY_KIT = /\baccessory kit\b/;
+const SAYS_BODY = /camera|kamera|\bbody\b|gehäuse|\bkit\b|\bbundle\b|\bset\b|dslr|megapixel|\d ?mp\b|shutter|auslös|actuation/;
 // A Zeiss lens for Nikon F ("Carl Zeiss Distagon T* 25mm f/2.8 ZF") is not the Nikon Zf.
 const ZEISS_LENS = /^\W*(carl )?zeiss\b/;
 // German accessories. "für" (for) names what a thing fits: 27 of the 28 EU camera listings that said it on 2026-12-22 were a cage,
@@ -121,7 +138,7 @@ const ZEISS_LENS = /^\W*(carl )?zeiss\b/;
 // them comes with the camera.
 const FOR_DE = /(^|\s)(für|fuer|zur)\s(?!brille|einsteiger|anfänger|kinder)/;
 const ACCESSORY_DE =
-  /(unterwasser|tauch|schutz|uw-)gehäuse|schutzhülle|schutzrahmen|ledertasche|lederhülle|käfig|metallgriff|handgriff|fernbedienung|schnelllade|ladeger[äa]t|ladehub|objektivschutz|telekonverter|weitwinkel-?(konverter|vorsatz)|externer sucher|sucher okular|(?<!ohne )zubehör|(video-|enduro |ersatz)akku|\bakku \d/;
+  /(unterwasser|tauch|schutz|uw-)gehäuse|schutzhülle|schutzrahmen|ledertasche|lederhülle|käfig|metallgriff|handgriff|fernbedienung|schnelllade|ladeger[äa]t|ladehub|objektivschutz|telekonverter|weitwinkel-?(konverter|vorsatz)|externer sucher|sucher okular|(?<!ohne )zubehör|(video-|enduro |ersatz)akku|\bakku \d|^(?!.*(kamera|drohne|\bset\b)).*\bakku$|akkupack|makro-?objektiv|flight batterie|(batterie|hochformat|akku)griff|ladecase|tragetasche|funkmikrofon|kamera ?modul/;
 const HEAD_END_DE = /\s(mit|inkl\.?|inklusive|und|samt)\s|\s?[+(,|]|\s[-–—]\s/;
 const headDe = (lower: string) => {
   const at = lower.search(HEAD_END_DE);
@@ -178,6 +195,12 @@ const ACCESSORY_BEFORE_DASH = /^[^-–—:|]*\b(filters?|filter (kit|holder|syst
 const INCLUDED = /\bwith\b|\bw\/|\bincl|\band\b|[+&]/;
 // Film bodies share names with digital ones (Olympus OM-1, Canon EOS 5).
 const FILM = /\b(film|35mm slr|slr film|half[- ]frame|leicaflex|f\.\s?zuiko|auto-[stw])\b/;
+// So do the Leica CL (the one of 1973 is a rangefinder by Leitz and Minolta, its lens a Summicron-C; an eBay.de title of only "Leica
+// CL" was that one too, at €505) and the Olympus PEN F ("Olympus Pen F 150mm f/4" is a lens for the film one). The Lumix L10 of
+// 2007 was a DSLR sold with a 14-50mm; the one of 2026 has a fixed lens.
+const OLDER_FILM = /^\s*leica cl\s*$|\bleica cl\b.*\b(rangefinder|messsucher\w*|leitz|summicron[- ]c|minolta)\b|\b(leitz|summicron[- ]c)\b.*\bleica cl\b|\bpen[- ]?f \d{2,3} ?mm f[\/ ]?\d/;
+const OLDER_L10 = /\bl10\b.*\b14-(45|50) ?mm\b/;
+const olderNamesake = (lower: string) => OLDER_L10.test(lower) || (OLDER_FILM.test(lower) && !/digital|mirrorless|\bkit\b/.test(lower));
 // A zoom or prime named next to an interchangeable-lens body means a kit,
 // its lens prefix glued on or not ("with XC15-45mm", "RF-S18-45mm").
 const KIT = /\bkit\b|\bbundle\b|\bw\/\s*\d|\bwith\s+(an?\s+)?([\w-]+\s+){0,3}[a-z-]*\d{2,3}(-\d{2,3})?\s*mm|\b[a-z]{0,4}-?\d{2,3}-\d{2,3}\s*mm\b|\blens(es)? (kit|bundle)\b/;
@@ -198,7 +221,7 @@ const gadgetHead = (lower: string) => {
 };
 // A drone's parts, services and add-ons named in the head.
 const DRONE_PART =
-  /\b(propellers?|props|batter(y|ies)|charg(er|ers|ing)|filters?|nd ?\d+|cases?|bags?|backpacks?|guards?|landing (gear|pad)|lanyard|stickers?|skins?|covers?|caps?|spare|parts?|motors?|shells?|holders?|mounts?|adapters?|cables?|controllers?|remotes?|rc-n\d|goggles|care|refresh|insurance|plan|protection|screen protector|straps?|transceiver|lens(es)?|fly more kit|accessor(y|ies)|class|course|training|cinessd|ssd|monitor|crystalsky|reader|hub|module|arms?|gimbal (cover|lock|protector|clamp)|vision (center|sensor)|decals?|collection|sets?|polarpro|freewell|pgytech|sunnylife|startrc|skyreat)\b/;
+  /\b(propellers?|props|batter(y|ies)|charg(er|ers|ing)|filters?|nd ?\d+|cases?|bags?|backpacks?|guards?|landing (gear|pad)|lanyard|stickers?|skins?|covers?|caps?|spare|parts?|motors?|shells?|holders?|mounts?|adapters?|cables?|controllers?|remotes?|rc-n\d|goggles|care|refresh|insurance|plan|protection|screen protector|straps?|transceiver|lens(es)?|fly more kit|accessor(y|ies)|class|course|training|cinessd|ssd|monitor|crystalsky|reader|hub|module|arms?|gimbal (cover|lock|protector|clamp)|vision (center|sensor)|decals?|collection|sets?|polarpro|freewell|pgytech|sunnylife|startrc|skyreat|dongle|batterie)\b/;
 // What makes a drone listing more than the base pack: a combo or a bundle,
 // the pro screen remote, or extras added after the head. The base pack is
 // the drone with its standard remote (RC-N, RC 2) or the drone alone.
@@ -207,7 +230,7 @@ const DRONE_EXTRAS = /\b(case|bag|backpack|(micro)?sd(xc)?|memory|\d+ ?gb|batter
 const DRONE_VARIANT = /^(?:cine|classic|enterprise|thermal|multispectral|t|e|m)$/;
 const STANDARD_PACK = /\bstandard (bundle|package|pack)\b/;
 // Camera glasses' parts and add-ons named in the head.
-const GLASSES_PART = /\b(case|cases|charger|charging|cable|prescription|nose ?pads?|straps?|cords?|cleaning|cloth|protectors?|covers?|holders?|stand|clip-?on|chains?|skins?|stickers?|lens(es)? (only|replacement|inserts?)|temple|arms?)\b/;
+const GLASSES_PART = /\b(case|cases|charger|charging|cable|prescription|nose ?pads?|straps?|cords?|cleaning|cloth|protectors?|covers?|holders?|stand|clip-?on|chains?|skins?|stickers?|lens(es)? (only|replacement|inserts?)|(wayfarer|skyler|headliner) lens(es)?|temple|arms?)\b/;
 /** The generation a title names ("Gen 2", "(Gen 2)", "2nd Gen", "Gen2"), or null. */
 export function titleGeneration(lower: string): number | null {
   const m = /\bgen(?:eration)?\.?\s*(\d)\b|\b(\d)(?:st|nd|rd|th)[- ]?gen(?:eration)?\b/.exec(lower);
@@ -374,10 +397,70 @@ function aliasHits(words: string[], index: CatalogIndex): Hit[] {
   return hits.filter((h) => !hits.some((o) => o !== h && o.to - o.from > h.to - h.from && o.from <= h.from && o.to >= h.to));
 }
 
+// A focal length or a zoom range as a title writes it ("50-250mm", "28 mm").
+const FOCAL_LENGTH = /(?<!\d)\d{1,3}(?:\.\d)?(?:\s?[-–]\s?\d{2,3}(?:\.\d)?)?\s?mm\b/gi;
+
+/**
+ * Is the camera's name only ever the front of a focal length here? "Nikon Z
+ * 50-250mm" is not the Z 50, "XF 10-24mm" not the XF10. A name with a number
+ * of its own before it is one ("Leica Q3 43 mm").
+ */
+function onlyFocalLength(title: string, words: string[], p: Matchable): boolean {
+  const focal = new Set<number>();
+  for (const m of title.matchAll(FOCAL_LENGTH)) {
+    const before = title.slice(0, m.index);
+    focal.add(tokens(before).length - (/[a-z0-9]$/i.test(before) ? 1 : 0));
+  }
+  if (!focal.size) return false;
+  const keys = new Set(aliasKeys(p));
+  let read = false;
+  for (let i = 0; i < words.length; i++) {
+    let key = "";
+    for (let j = i; j < Math.min(words.length, i + MAX_ALIAS_TOKENS); j++) {
+      const model = key + words[j].replace(/\d+$/, "");
+      key += words[j];
+      if (!keys.has(key)) continue;
+      if (!focal.has(j) || /\d/.test(model)) return false;
+      read = true;
+    }
+  }
+  return read;
+}
+
+// "CANON EOS-M Mirrorless FIT 60 300mm … lens", "Canon EOS fit 135mm f3.5".
+const MADE_TO_FIT = /\bfit \d{2,3}([ -]\d{2,3})? ?mm\b/;
+
+/**
+ * A lens whose title names the camera it fits after it: "Samyang 12mm f/2.0
+ * NCS CS Lens … Sony E-Mount Black A6000". Only a prime, and only when nothing
+ * says camera: a zoom named first is often a pawn shop's kit ("Canon Rfs
+ * 18-55mm Lens 80D Black").
+ */
+function lensBeforeCamera(lower: string, words: string[], from: number): boolean {
+  if (SAYS_BODY.test(lower)) return false;
+  const before = words.slice(0, from);
+  const prime = before.some((w, i) => /^\d{2,3}mm$/.test(w) && !/^\d+$/.test(before[i - 1] ?? ""));
+  return prime && before.some((w) => /^f\d*$|lens$|lense$|objektiv$/.test(w));
+}
+
+/**
+ * A thing sold for a lens, the lens named after "for": "49mm ULTRA WIDE ANGLE
+ * MACRO HD 16K LENS FOR Sony FE 50mm f/1.8 Lens", "Professional Kit for Sony
+ * FE 12-24mm f/2.8 GM Lens", "Sony Ultra Wide Converter For SEL16F28". Not
+ * "SIGMA for SONY 105mm f/1.4": there the lens' own maker comes first.
+ */
+function madeForLens(before: string[], p: Matchable): boolean {
+  const at = Math.max(before.lastIndexOf("for"), before.lastIndexOf("fits"));
+  if (at < 0 || before.length - at > 3) return false;
+  const thing = before.slice(0, at);
+  return thing.at(-1) === "kit" || thing.some((w) => w === "converter" || w === "conversion") || !brandNamed(p, thing, thing.join(""));
+}
+
 export function matchListing(listing: Listing, index: CatalogIndex, want?: ProductKind): MatchResult {
   const lower = listing.title.toLowerCase();
-  if (PARTS.test(lower) || PARTS_DE.test(lower)) return { product: null, reason: "parts/broken" };
+  if (PARTS.test(lower) || PARTS_DE.test(lower) || faulty(lower)) return { product: null, reason: "parts/broken" };
   if (FILM.test(lower)) return { product: null, reason: "film camera" };
+  if (olderNamesake(lower)) return { product: null, reason: "an older camera of the same name" };
 
   const finish = (p: Matchable, via: MatchVia): MatchResult => {
     if (ACCESSORY_BEFORE_DASH.test(lower)) return { product: null, reason: "accessory named before the product" };
@@ -407,6 +490,10 @@ export function matchListing(listing: Listing, index: CatalogIndex, want?: Produ
       const addOn = ADD_ON.exec(lower);
       const before = lower.slice(0, addOn?.index ?? 0);
       if (addOn && !INCLUDED.test(before) && !SAID_CAMERA.test(before)) return { product: null, reason: "add-on" };
+      const mounted = lower.search(MOUNTED);
+      if (mounted >= 0 && !COMES_WITH.test(lower.slice(0, mounted)) && !SAID_CAMERA.test(lower.slice(0, mounted))) return { product: null, reason: "add-on" };
+      const loose = lower.search(ACCESSORY_KIT);
+      if (loose >= 0 && !COMES_WITH.test(lower.slice(0, loose)) && !SAYS_BODY.test(lower.slice(0, loose))) return { product: null, reason: "accessories only" };
       const only = ACCESSORIES_ONLY.exec(lower);
       if (only && !INCLUDED.test(lower.slice(0, only.index))) return { product: null, reason: "accessories only" };
       const bundle = isBundle(lower, !p.interchangeable);
@@ -470,6 +557,12 @@ export function matchListing(listing: Listing, index: CatalogIndex, want?: Produ
   // (2007) is not the Lumix L10 (2026).
   if (p.brand === "panasonic" && words[pick[0].from - 1] === "dmc" && !p.modelCodes.some((m) => compact(m).startsWith("dmc"))) return { product: null, reason: "DMC- model: an older Panasonic" };
   const next = words[pick[0].to + 1] ?? "";
+  if (p.kind === "camera" && want !== "lens") {
+    if (onlyFocalLength(listing.title, words, p) || MADE_TO_FIT.test(lower) || lensBeforeCamera(lower, words, pick[0].from)) return { product: null, reason: "a lens, not the camera" };
+    // "Gopro Max Lens Black": a fixed-lens camera's lens alone.
+    if (!p.interchangeable && /^lens(es)?$/.test(next)) return { product: null, reason: "accessory/part" };
+  }
+  if (p.kind === "lens" && want !== "camera" && madeForLens(words.slice(0, pick[0].from), p)) return { product: null, reason: "lens accessory" };
   // "Mavic 3 Pro Cine", "Mavic 3 Classic", "Mavic 3 Enterprise": other drones, priced far apart.
   if (p.type === "drone" && DRONE_VARIANT.test(next)) return { product: null, reason: `"${next}" after the name: a model we don't list` };
   if (GENERATION.test(next) || (p.kind === "camera" && BODY_VARIANT.test(next) && words[pick[0].to + 2] !== "mount")) return { product: null, reason: `"${next}" after the name: a model we don't list` };

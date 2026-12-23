@@ -2913,3 +2913,26 @@ convert to any money as none will be buying at this time", "We want to leverage 
 - Copy says only what is true: Boxing Day sales, our own prices today, TCGplayer's standing offer. No invented discount.
 - Undo: `if (d >= 24 && d <= 26)` back to `d === 26`, `OFFER_BAR_PHASES` back to the three sale days, the Christmas window back to
   26 December. Pinned by `tests/offer-calendar.test.ts` and the season tests.
+
+## 2026-12-23: Another lens, a rig or a broken camera is not the camera, and second-hand is not new
+
+The live check of the entries above found more. So every title our offers ever held (37,606, 17 October to 23 December, from this
+repo's own history) was read with the old and the new matcher and every line that changed was read by eye: 245 titles are now refused,
+203 leave "new", none is newly accepted. Today that is 121 stored offers gone, 159 moved and 102 lowest prices changed. Canon RF 50mm
+f/1.8 in Australia A$185.02 (a "Professional Kit for" it) → A$331; Leica Q2 in the US $3,695 (a second-hand one filed as new) → $5,795.
+
+- **Refused now (`lib/matching.ts`):** another lens that shares the name ("Voigtländer 50mm … for Nikon Z f", "only the focal length
+  fits"), a lens sold for a camera, rigs and spare parts from makers of such things, a camera said to be faulty, the older film camera
+  of the same name (Leica CL of 1973). Every rule has real titles in `tests/matching.test.ts`, with 20 real cameras and lenses beside
+  them that must stay. Rules only refuse.
+- **A title may take a listing off "new", never put it there (`lib/condition.ts`):** "* USED * Tamron …", "Open Box", "B graded
+  Stock", "Retoure, wie neu". Camera West tags none of its second-hand gear and writes the serial number, a shutter count or "Boxed" in the title:
+  that is its `usedTitle` in `lib/retailers.ts` (125 of the 203). eBay's sellers who say nothing stay as they filed it.
+- **The re-read of stored offers** also drops one whose title names another product of ours, unless that name is only a shorter form of
+  the product's own (a barcode or part number matched it and knows better).
+- **The past days are corrected too**, once, although `data/` is not edited by hand: a wrong "lowest in 90 days" would have stood until
+  March. Each day was derived again from the offers committed that day, and a price was changed only where the old rules
+  gave exactly the recorded one: 5,548 product-days in 259 files, 404 charts, 2,037 "new" prices up and none down. 23 December's file is left
+  to the next import. In the deal feed's memory, 25 deals that were such listings are taken out, or the home page would call them "Sold".
+- The archive reader (`lib/price-history-backfill.ts`) uses the same condition rule for what it finds from now on.
+- Undo: revert this commit; the next import reads the offers as before.
