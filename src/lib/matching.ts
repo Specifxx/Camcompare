@@ -148,8 +148,12 @@ const headDe = (lower: string) => {
 // IV 30th Anniversary, Hasselblad X2D Earth Explorer, X-Pro2 Graphite
 // Edition): refused unless the catalog product's own name says it (Leica M10
 // Monochrom, Insta360 ONE RS 1-Inch 360 Edition). "Standard Edition" is the
-// base product; "Creator Edition" is a bundle (below).
-const EDITION_WORDS = /\b(monochrome?|anniversary|commemorative)\b|\b([a-z0-9-]+) edition\b/g;
+// base product; "Creator Edition" is a bundle (below). Some never say
+// "edition": Leica's Safari and Reporter, Ricoh's HDF (a diffusion filter
+// built in), OM System's ASTRO; or say it first ("Leica CL 'Edition Paul Smith'").
+const EDITION_WORDS = /\b(monochrome?|anniversary|100 years|commemorative|safari|reporter|hdf|astro|(?<=[‘“"'])edition)\b|\b([a-z0-9-]+) edition\b/g;
+// A lens in an edition's paint, or rebuilt for cinema ("Leica M 0.8 Noctilux-M 50mm f/0.95 ASPH Cine Lens"), asks more than the lens.
+const LENS_EDITION = /\b(safari|lhsa|m 0\.8)\b/;
 const PLAIN_EDITION = new Set(["standard", "creator", "bundle", "international", "us", "usa", "global"]);
 // Not the camera alone: a combo, a store's accessory bundle, a creator kit,
 // a card or drive thrown in. Never the camera's own price (kit: true, shown as
@@ -165,6 +169,9 @@ const WITH_ACCESSORIES = /\bwith accessor(y|ies)\b/;
 const SECOND_HAND = /\b(used|mint|boxed|sealed|condition|excellent|exc\+*|euc|shutter count)\b/;
 // "Body + Lens Kit": the word "body" does not make it body only.
 const BODY_AND_LENS = /\bbody\s*(\+|&|and|with|w\/)\s*lens\b/;
+
+// Rebuilt for another use: "Sony A7-II FULL SPECTRUM/IR CONVERTED 24.2MP Camera", "BACK-BONE GO PRO H12PRO – MODIFIED HERO12 BLACK".
+const CONVERTED = /\bfull[- ]spectrum\b|\bconverted\b|\bmodified\b/;
 
 /** An edition word the title names that the product's own names don't, or null. */
 export function otherEdition(lower: string, p: Pick<Matchable, "shortName" | "aliases">): string | null {
@@ -222,6 +229,8 @@ const gadgetHead = (lower: string) => {
 // A drone's parts, services and add-ons named in the head.
 const DRONE_PART =
   /\b(propellers?|props|batter(y|ies)|charg(er|ers|ing)|filters?|nd ?\d+|cases?|bags?|backpacks?|guards?|landing (gear|pad)|lanyard|stickers?|skins?|covers?|caps?|spare|parts?|motors?|shells?|holders?|mounts?|adapters?|cables?|controllers?|remotes?|rc-n\d|goggles|care|refresh|insurance|plan|protection|screen protector|straps?|transceiver|lens(es)?|fly more kit|accessor(y|ies)|class|course|training|cinessd|ssd|monitor|crystalsky|reader|hub|module|arms?|gimbal (cover|lock|protector|clamp)|vision (center|sensor)|decals?|collection|sets?|polarpro|freewell|pgytech|sunnylife|startrc|skyreat|dongle|batterie)\b/;
+// The remote alone, the drones it flies named after it: "DJI RC 2, Remote Controller for Air 3/Mini 4 Pro".
+const CONTROLLER_FOR = /\bcontrollers? for\b/;
 // What makes a drone listing more than the base pack: a combo or a bundle,
 // the pro screen remote, or extras added after the head. The base pack is
 // the drone with its standard remote (RC-N, RC 2) or the drone alone.
@@ -377,8 +386,9 @@ type Hit = { p: Matchable; from: number; to: number };
 // generation ("ii", "Mark 3" → "iii") or, for bodies, a variant letter.
 const GENERATION = /^(?:ii|iii|iv|v|vi|vii|viii|ix)$/;
 // A digit with a letter or two is a newer model too ("Osmo Pocket 4P" after
-// "Osmo Pocket"), but not a video resolution ("R5 8K", "a7 IV 4K").
-const BODY_VARIANT = /^(?:\d|\d(?!k$)[a-z]{1,2}|s|r|c|pro|plus|max|mini|lite|ultra|se)$/;
+// "Osmo Pocket"), but not a video resolution ("R5 8K", "a7 IV 4K"). The
+// Insta360 X4 Air is a smaller, cheaper camera than the X4.
+const BODY_VARIANT = /^(?:\d|\d(?!k$)[a-z]{1,2}|s|r|c|pro|plus|max|mini|lite|ultra|se|air)$/;
 
 function aliasHits(words: string[], index: CatalogIndex): Hit[] {
   const found = new Map<string, Hit>();
@@ -397,8 +407,9 @@ function aliasHits(words: string[], index: CatalogIndex): Hit[] {
   return hits.filter((h) => !hits.some((o) => o !== h && o.to - o.from > h.to - h.from && o.from <= h.from && o.to >= h.to));
 }
 
-// A focal length or a zoom range as a title writes it ("50-250mm", "28 mm").
-const FOCAL_LENGTH = /(?<!\d)\d{1,3}(?:\.\d)?(?:\s?[-–]\s?\d{2,3}(?:\.\d)?)?\s?mm\b/gi;
+// A focal length or a zoom range as a title writes it ("50-250mm", "28 mm"),
+// the "mm" left out before an aperture ("Nikon Z 70-200 F2.8 S").
+const FOCAL_LENGTH = /(?<!\d)\d{1,3}(?:\.\d)?(?:(?:\s?[-–]\s?\d{2,3}(?:\.\d)?)?\s?mm\b|\s?[-–]\s?\d{2,3}(?=\s?f\/?\d))/gi;
 
 /**
  * Is the camera's name only ever the front of a focal length here? "Nikon Z
@@ -469,12 +480,13 @@ export function matchListing(listing: Listing, index: CatalogIndex, want?: Produ
       const ed = otherEdition(lower, p);
       if (ed) return { product: null, reason: `"${ed}": an edition we don't list` };
     }
+    if (p.kind === "camera" && CONVERTED.test(lower)) return { product: null, reason: "a converted camera" };
     if (p.kind === "camera" && (FOR_DE.test(lower) || ACCESSORY_DE.test(headDe(lower)))) return { product: null, reason: "German accessory" };
     if (p.kind === "camera" && (p.type === "drone" || p.type === "smart-glasses")) {
       const head = gadgetHead(lower);
       if (FOR_PHRASE.test(lower) || CAMERA_ACCESSORY.test(head)) return { product: null, reason: "accessory/part" };
       if (p.type === "drone") {
-        if (DRONE_PART.test(head)) return { product: null, reason: "drone part or add-on" };
+        if (DRONE_PART.test(head) || CONTROLLER_FOR.test(lower)) return { product: null, reason: "drone part or add-on" };
         const bundle = !STANDARD_PACK.test(lower) && (DRONE_BUNDLE.test(lower) || DRONE_EXTRAS.test(lower.slice(head.length)));
         return { product: p, kind: "camera", via, kit: bundle, mount: null };
       }
@@ -503,6 +515,8 @@ export function matchListing(listing: Listing, index: CatalogIndex, want?: Produ
     if (LENS_ACCESSORY.test(lower)) return { product: null, reason: "lens accessory" };
     const part = LENS_PART.exec(lower);
     if (part && !INCLUDED.test(lower.slice(0, part.index))) return { product: null, reason: "lens accessory" };
+    const edition = LENS_EDITION.exec(lower);
+    if (edition) return { product: null, reason: `"${edition[1]}": an edition we don't list` };
     const named = mountInTitle(lower);
     if (named && !p.mounts.includes(named)) return { product: null, reason: `mount ${named} is not a version of this lens` };
     return { product: p, kind: "lens", via, kit: false, mount: named ?? (p.mounts.length === 1 ? p.mounts[0] : null) };
