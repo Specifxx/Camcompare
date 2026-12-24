@@ -1,0 +1,79 @@
+{
+  "slug": "leica-q3-43-monochrom",
+  "brand": "leica",
+  "name": "Leica Q3 43 Monochrom",
+  "shortName": "Q3 43 Monochrom",
+  "aliases": [
+    "Leica Q3 43 Monochrom",
+    "Q3 43 Monochrom",
+    "Leica Q3 43 Monochrome",
+    "Q3 43 Monochrome",
+    "Leica Q3-43 Monochrom",
+    "Q3-43 Monochrom"
+  ],
+  "modelCodes": [],
+  "gtins": [],
+  "type": "compact",
+  "announced": "2026-12-03",
+  "launchPriceUsd": 8500,
+  "status": "current",
+  "predecessor": null,
+  "successor": null,
+  "rivals": [
+    "leica-q3-43",
+    "leica-q2-monochrom",
+    "ricoh-gr-iv-monochrome",
+    "leica-m11-monochrom"
+  ],
+  "mount": null,
+  "fixedLens": {
+    "focalMm": [
+      43
+    ],
+    "aperture": "f/2"
+  },
+  "specs": {
+    "sensorFormat": "full-frame",
+    "sensorType": "Monochrome BSI CMOS",
+    "megapixels": 60.3,
+    "isoMin": 100,
+    "isoMax": 200000,
+    "ibis": false,
+    "ibisStops": null,
+    "burstMechFps": 15,
+    "burstElecFps": null,
+    "shutterMaxMech": 2000,
+    "shutterMaxElec": 16000,
+    "afPoints": null,
+    "afSubjects": [
+      "human"
+    ],
+    "videoMaxRes": "8K",
+    "video4kMaxFps": 60,
+    "video10bit": true,
+    "rawVideoInternal": false,
+    "evfDotsM": 5.76,
+    "viewfinderType": "electronic",
+    "screenSizeIn": 3,
+    "screenDotsM": 1.84,
+    "screenType": "tilting",
+    "touchscreen": true,
+    "weightG": 794,
+    "dimensionsMm": [
+      130,
+      80.3,
+      97.6
+    ],
+    "weatherSealed": true,
+    "waterproofM": null,
+    "cardSlots": 1,
+    "cardTypes": "SD UHS-II",
+    "batteryShotsCipa": 350,
+    "usbC": true,
+    "micJack": false,
+    "headphoneJack": false,
+    "builtInFlash": false,
+    "wifi": true,
+    "bluetooth": true
+  }
+}
