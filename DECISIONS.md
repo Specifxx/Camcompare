@@ -2987,3 +2987,11 @@ should be quite a lot more expensive", "silver should start at our lowest price 
 - **What Silver means here:** no pop-ups, and the same membership on every one of our sites. Price alerts and My gear stay free, so no plan sells them.
 - **The header and the phone menu** carry the Premium drop-down with every tool. The cheapest price and every price row stay free. `/account` signs
   in and manages billing; the plans are on `/premium`, one page for every market.
+
+## 2026-12-25: The sitemap offers fewer, better pages with true dates (owner: "completely redesign the way we get SEO"; "make sure we redesign the other sites too")
+
+- **Pages for shops, partners and lawyers are not offered** (contact, creators, widgets, embed, advertise, list your store, legal), nor the Black
+  Friday and Cyber Monday pages outside 1 October to 7 December. They stay live, linked and allowed. One list: `lib/sitemap-rules.ts`,
+  `tests/sitemap-rules.test.ts`.
+- **Camera lists by type, sensor and use are offered to Google for the US only** (`LIST_MARKET`, `lib/hubs.ts`). The other four markets' copies are
+  the same cameras in the same words, and Google had shown none in 90 days: they stay live and linked, noindex, and out of hreflang.

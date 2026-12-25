@@ -13,12 +13,13 @@ import { recommend, USES, type Use } from "@/lib/finder";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
 import { summarizeCamera } from "@/lib/summary";
+import { LIST_MARKET } from "@/lib/hubs";
 import { USE_KEYS, USE_INDEX_MIN, picksForUse } from "@/lib/uses";
 
 export { USE_KEYS, USE_INDEX_MIN, picksForUse };
 
 export const isUse = (s: string): s is Use => s in USES;
-const indexableForUse = (use: Use) => (x: MarketCode) => picksForUse(use, x).top.length >= USE_INDEX_MIN;
+const indexableForUse = (use: Use) => (x: MarketCode) => x === LIST_MARKET && picksForUse(use, x).top.length >= USE_INDEX_MIN;
 
 export function metadataForUse(use: Use, m: MarketCode): Metadata {
   const u = USES[use];
@@ -28,7 +29,7 @@ export function metadataForUse(use: Use, m: MarketCode): Metadata {
     description: `${n} cameras for ${u.label.toLowerCase()} (${u.blurb.replace(/\.$/, "").toLowerCase()}), picked by the specs that matter, with today's new and used prices at the stores we track in ${MARKETS[m].name}.`,
     path: `/cameras-for/${use}`,
     market: m,
-    index: n >= USE_INDEX_MIN,
+    index: indexableForUse(use)(m),
     indexable: indexableForUse(use),
   });
 }

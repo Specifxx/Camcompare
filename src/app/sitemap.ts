@@ -7,7 +7,7 @@ import { MARKET_CODES, marketPath } from "@/lib/markets";
 import { guides } from "@/lib/guides";
 import { abs } from "@/lib/site";
 import { BOARDS } from "@/lib/community/rules";
-import { hubPath, liveHubs } from "@/lib/hubs";
+import { hubPath, LIST_MARKET, liveHubs } from "@/lib/hubs";
 import { digicams, gadgets, GADGET_PAGES, pricedIn, viralCameras } from "@/lib/curated";
 import { releasesIndexable } from "@/components/releases/ReleasesView";
 import { categorySummaries } from "@/lib/accessory-rows";
@@ -17,6 +17,7 @@ import { usedIndexable } from "@/views/UsedView";
 import { liveMounts } from "@/views/MountView";
 import { compareIndexable } from "@/views/CompareCameraPricesView";
 import { withoutOffSeasonSales } from "@/lib/sale-seasons";
+import { offeredToGoogle } from "@/lib/sitemap-rules";
 
 // Only pages that are indexed: every US product page, and a market's product
 // page once three stores there list it (lib/indexing.ts, the same rule as the noindex).
@@ -32,9 +33,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (releasesIndexable(m)) out.push({ url: abs(marketPath(m, "/releases")) });
     if (pricedIn(digicams(), m)) out.push({ url: abs(marketPath(m, "/digicams")) });
     // Cameras by use (components/curated/UseView.tsx): a page once it has USE_INDEX_MIN priced picks in the market.
-    for (const use of USE_KEYS) if (picksForUse(use, m).top.length >= USE_INDEX_MIN) out.push({ url: abs(marketPath(m, `/cameras-for/${use}`)) });
+    if (m === LIST_MARKET) for (const use of USE_KEYS) if (picksForUse(use, m).top.length >= USE_INDEX_MIN) out.push({ url: abs(marketPath(m, `/cameras-for/${use}`)) });
     // Camera hubs by type and sensor (lib/hubs.ts): once HUB_INDEX_MIN cameras are priced in the market.
-    for (const kind of ["type", "sensor"] as const) for (const h of liveHubs(kind, m)) out.push({ url: abs(marketPath(m, hubPath(h))) });
+    for (const kind of ["type", "sensor"] as const) if (m === LIST_MARKET) for (const h of liveHubs(kind, m)) out.push({ url: abs(marketPath(m, hubPath(h))) });
     if (pricedIn(viralCameras().map((v) => v.camera), m)) out.push({ url: abs(marketPath(m, "/viral-cameras")) });
     for (const t of ["drone", "smart-glasses"] as const) if (gadgets(t).length && pricedIn(gadgets(t), m)) out.push({ url: abs(marketPath(m, GADGET_PAGES[t].path)) });
     const acc = categorySummaries(m); // accessory pages only where that market has listings
@@ -56,5 +57,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   out.push({ url: abs("/world") }, ...[...new Set(pricedLines.map((l) => l.brand))].map((b) => ({ url: abs(`/world/${b}`) })), ...pricedLines.map((l) => ({ url: abs(`/world/${l.brand}/${l.slug}`) })));
   out.push({ url: abs("/community") }, ...BOARDS.map((b) => ({ url: abs(`/community/${b.slug}`) })));
   out.push({ url: abs("/stories") }, { url: abs("/requests") }, { url: abs("/collection") });
-  return out;
+  const today = new Date().toISOString().slice(0, 10);
+  return out.filter((e) => offeredToGoogle(new URL(e.url).pathname, today));
 }

@@ -58,9 +58,17 @@ export function hubData(h: Hub, m: MarketCode): HubData {
   return { cameras: cams, withNew: news.length, cheapest, medianNew: news.length ? median(news) : null, brands: new Set(cams.map((c) => c.brand)).size };
 }
 
-export const hubIndexable = (h: Hub, m: MarketCode) => hubData(h, m).cameras.length >= HUB_INDEX_MIN;
-/** Hubs a market lists (the navigation, the sitemap, hreflang). */
-export const liveHubs = (kind: HubKind, m: MarketCode) => hubsOf(kind).filter((h) => hubIndexable(h, m));
+/**
+ * The market whose camera lists (by type, by sensor, by use) are offered to Google. The other four markets' copies are the same
+ * cameras in the same words: Google had shown none of them in 90 days (2026-12-25), so they stay live and linked but out of it.
+ */
+export const LIST_MARKET: MarketCode = "us";
+/** Whether the page has enough cameras to be worth a link. */
+export const hubLive = (h: Hub, m: MarketCode) => hubData(h, m).cameras.length >= HUB_INDEX_MIN;
+/** Whether search engines are asked to list it. */
+export const hubIndexable = (h: Hub, m: MarketCode) => m === LIST_MARKET && hubLive(h, m);
+/** Hubs a market links to (the navigation). */
+export const liveHubs = (kind: HubKind, m: MarketCode) => hubsOf(kind).filter((h) => hubLive(h, m));
 
 /** The intro's facts as a sentence, only from the data: how many, from what, the middle of the range. */
 export function hubFacts(h: Hub, d: HubData, m: MarketCode): string {
