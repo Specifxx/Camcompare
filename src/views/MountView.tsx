@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AnswerLine from "@/components/AnswerLine";
+import ListHead from "@/components/list/ListHead";
 import ProductCard from "@/components/ProductCard";
+import ProductThumb from "@/components/ProductThumb";
 import { mostWanted, wantedLine } from "@/lib/answer-lines";
 import { brandName, mount as getMount, mounts, offersGeneratedAt, publishedCameras, publishedLenses } from "@/lib/catalog";
+import { fanOf } from "@/lib/list-fan";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
 import { sensorLabel } from "@/lib/specs/definitions";
@@ -31,11 +34,11 @@ export default function MountView({ slug, market: m }: { slug: string; market: M
   return (
     <div className="flex flex-col gap-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumb([{ name: "Lens mounts", path: marketPath(m, "/mounts") }, { name: mt.name, path: marketPath(m, `/mounts/${slug}`) }]))} />
-      <div>
+      <ListHead fan={fanOf(bodies.length ? bodies : lenses, m)}>
         <nav className="mb-2 text-xs text-subtle" aria-label="Breadcrumb">
           <Link href={marketPath(m, "/mounts")}>Lens mounts</Link> / <span>{mt.name}</span>
         </nav>
-        <h1 className="text-2xl font-extrabold tracking-tight">{mt.name}</h1>
+        <h1>{mt.name}</h1>
         <AnswerLine text={wantedLine(mostWanted(bodies.length ? bodies : lenses, m), m, offersGeneratedAt(m))} />
         <p className="mt-1 max-w-2xl text-sm text-muted">
           {mt.brand ? `${brandName(mt.brand)}'s` : "An alliance"} mount, introduced in {mt.introduced}, flange distance {mt.flangeMm} mm, for {mt.formats.map((f) => sensorLabel(f)).join(" and ")} sensors{mt.status === "legacy" ? "; no longer developed" : ""}. {bodies.length} bodies and {lenses.length} lenses here.
@@ -48,11 +51,11 @@ export default function MountView({ slug, market: m }: { slug: string; market: M
             <Link key={b} href={marketPath(m, `/brands/${b}`)} className="chip-link">{brandName(b)}</Link>
           ))}
         </div>
-      </div>
+      </ListHead>
       {bodies.length > 0 && (
         <section>
           <h2 className="h-section mb-3">Camera bodies</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="cam-wall">
             {bodies.map((c) => (
               <ProductCard key={c.slug} p={summarizeCamera(c, m)} market={m} />
             ))}
@@ -62,7 +65,7 @@ export default function MountView({ slug, market: m }: { slug: string; market: M
       {makers.map((b) => (
         <section key={b}>
           <h2 className="h-section mb-3">{brandName(b)} lenses</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="cam-wall">
             {lenses.filter((l) => l.brand === b).map((l) => (
               <ProductCard key={l.slug} p={summarizeLens(l, m)} market={m} />
             ))}
@@ -78,17 +81,20 @@ export function mountsMetadata(m: MarketCode): Metadata {
 }
 
 export function MountsIndex({ market: m }: { market: MarketCode }) {
-  const list = liveMounts().map((mt) => ({ mt, bodies: publishedCameras().filter((c) => c.mount === mt.slug).length, lenses: publishedLenses().filter((l) => l.mounts.includes(mt.slug)).length }));
+  const list = liveMounts().map((mt) => ({ mt, face: fanOf(publishedCameras().some((c) => c.mount === mt.slug) ? publishedCameras().filter((c) => c.mount === mt.slug) : publishedLenses().filter((l) => l.mounts.includes(mt.slug)), m)[0], bodies: publishedCameras().filter((c) => c.mount === mt.slug).length, lenses: publishedLenses().filter((l) => l.mounts.includes(mt.slug)).length }));
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-extrabold tracking-tight">Camera systems</h1>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map(({ mt, bodies, lenses }) => (
+      <h1 className="list-h1">Camera systems</h1>
+      <ul className="line-up">
+        {list.map(({ mt, face, bodies, lenses }) => (
           <li key={mt.slug}>
-            <Link href={marketPath(m, `/mounts/${mt.slug}`)} className="card flex flex-col p-4 text-fg no-underline hover:border-accent hover:no-underline">
-              <span className="font-semibold">{mt.name}</span>
-              <span className="text-sm text-subtle">
+            <Link href={marketPath(m, `/mounts/${mt.slug}`)} className="line-card" data-k="mirrorless">
+              {face && <ProductThumb slug={face.slug} alt={face.name} />}
+              <span className="line-words">
+              <b>{mt.name}</b>
+              <span>
                 {mt.formats.map((f) => sensorLabel(f)).join(" / ")} · {bodies} bodies · {lenses} lenses{mt.status === "legacy" ? " · legacy" : ""}
+              </span>
               </span>
             </Link>
           </li>

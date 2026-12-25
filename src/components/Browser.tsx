@@ -8,9 +8,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { marketPath, type MarketCode } from "@/lib/markets";
 import { replaceQuery } from "@/lib/search";
 import { priceOf, type CameraSummary, type LensSummary, type ProductSummary } from "@/lib/summary-types";
-import { price } from "@/lib/format";
-import { quickViewAttrs } from "@/lib/quickview";
+import { KindArt } from "./list/KindArt";
+import { WallView } from "./list/WallView";
 import ProductCard from "./ProductCard";
+
+/** Cards drawn at first and by each "Show more". Every product is linked under the grid as well (CatalogIndex, in the server HTML). */
+const PAGE = 48;
 
 type Opt = [string, string];
 type Props =
@@ -119,8 +122,9 @@ export default function Browser(props: Props) {
   const [flags, setFlags] = useState<Record<string, boolean>>({});
   const [sort, setSort] = useState<SortKey>("newest");
   const [picked, setPicked] = useState<string[]>([]);
-  const [expanded, setExpanded] = useState<Record<number, boolean>>({});
+  const [page, setPage] = useState(1);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const sheet = useRef<HTMLDialogElement>(null);
   const flag = (k: string) => Boolean(flags[k]);
   const setFlag = (k: string) => (v: boolean) => setFlags((f) => ({ ...f, [k]: v }));
 
@@ -175,6 +179,9 @@ export default function Browser(props: Props) {
     });
   }, [q, brand, mount, type, sensor, cats, coverage, maxPrice, fromYear, maxAperture, flags, sort, picked, focal, fMin, fMax]);
 
+  // New results start at their first cards.
+  useEffect(() => setPage(1), [q, brand, mount, type, sensor, cats, coverage, maxPrice, fromYear, maxAperture, flags, sort, focal, fMin, fMax]);
+
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase().replace(/α/g, "a");
     return items
@@ -224,24 +231,75 @@ export default function Browser(props: Props) {
     Object.values(flags).filter(Boolean).length;
   const budgets = kind === "camera" ? [500, 800, 1000, 1500, 2000, 3000, 5000] : [300, 500, 800, 1200, 2000, 3000];
 
+  const reset = () => {
+    setBrand([]); setMount([]); setSensor([]); setType([]); setCats([]); setCoverage([]); setFocal([]);
+    setMaxPrice(null); setFromYear(null); setMaxAperture(null); setFMin(null); setFMax(null); setFlags({}); setQ("");
+  };
+  const kinds = kind === "camera" ? TYPES : LENS_CATS;
+  const kindOn = kind === "camera" ? type : cats;
+  const setKind = kind === "camera" ? setType : setCats;
+  const flip = (v: string[], set: (v: string[]) => void, x: string) => set(v.includes(x) ? v.filter((y) => y !== x) : [...v, x]);
+  // The makers for cameras, the mounts for lenses: what a buyer knows first.
+  const [second, secondOn, setSecond, secondName] = kind === "camera" ? ([brands, brand, setBrand, "Brand"] as const) : ([mounts, mount, setMount, "Mount"] as const);
+  const priceSteps = kind === "camera" ? [500, 1000, 2000, 3000] : [300, 500, 1200, 2000];
+  const noun = (n: number) => `${kind === "camera" ? "camera" : "lens"}${n === 1 ? "" : kind === "camera" ? "s" : "es"}`;
+
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">
-      <aside className="flex flex-col gap-5">
-        <div className="flex gap-2">
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${kind === "camera" ? "cameras" : "lenses"}`} aria-label="Search" className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-base" />
-          <button type="button" onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen} className="btn-ghost lg:hidden">
-            Filters{active > 0 ? ` (${active})` : ""}
+    <div>
+      <div className="deck-row" role="group" aria-label="Type">
+        <button type="button" aria-pressed={!kindOn.length} onClick={() => setKind([])} className="type-pill">
+          <KindArt kind="all" />
+          All
+        </button>
+        {kinds.map(([v, label]) => (
+          <button key={v} type="button" aria-pressed={kindOn.includes(v)} onClick={() => flip(kindOn, setKind, v)} className="type-pill">
+            <KindArt kind={v} />
+            {label}
           </button>
-        </div>
-        {/* On a phone the filter panel starts closed: the brands stay one tap away. */}
-        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:hidden" role="group" aria-label="Brand">
-          {brands.map(([v, label]) => (
-            <button key={v} type="button" aria-pressed={brand.includes(v)} onClick={() => setBrand(brand.includes(v) ? brand.filter((x) => x !== v) : [...brand, v])} className={`shrink-0 rounded-full border px-3 py-1 text-xs ${brand.includes(v) ? "border-accent bg-accent text-accent-fg" : "border-line bg-surface"}`}>
-              {label}
+        ))}
+      </div>
+      <div className="deck-row deck-second" role="group" aria-label={secondName}>
+        {second.map(([v, label]) => (
+          <button key={v} type="button" aria-pressed={secondOn.includes(v)} onClick={() => flip([...secondOn], setSecond, v)} className="deck-price">
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="deck-bar">
+        <label className="deck-search">
+          <svg aria-hidden viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 20 20" /></svg>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${kind === "camera" ? "cameras" : "lenses"}`} aria-label="Search" className="min-w-0 flex-1 bg-transparent text-base" />
+        </label>
+        <div className="deck-steps" role="group" aria-label={`Price in ${cur}`}>
+          {priceSteps.map((p) => (
+            <button key={p} type="button" aria-pressed={maxPrice === p} onClick={() => setMaxPrice(maxPrice === p ? null : p)} className="deck-price">
+              Under {sym}{p.toLocaleString("en-US")}
             </button>
           ))}
         </div>
-        <div className={`${filtersOpen ? "flex" : "hidden"} flex-col gap-5 lg:flex`}>
+        <button
+          type="button"
+          className="deck-all"
+          aria-haspopup="dialog"
+          onClick={() => {
+            setFiltersOpen(true);
+            sheet.current?.showModal();
+          }}
+        >
+          <svg aria-hidden viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M14 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM6 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z" /></svg>
+          <span>
+            <span className="deck-word">All </span>Filters{active > 0 ? ` (${active})` : ""}
+          </span>
+        </button>
+      </div>
+      {/* Everything else: a sheet from the right, from the bottom on a phone. Drawn on the first open. */}
+      <dialog ref={sheet} aria-label="All filters" className="deck-sheet" onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
+        {filtersOpen && (
+          <div className="deck-panel">
+            <div className="deck-top">
+              <b className="font-display text-lg">All filters</b>
+              {active > 0 && <button type="button" onClick={reset} className="text-sm font-semibold text-accent">Clear all</button>}
+            </div>
           {kind === "lens" && <Checks title="Mount" options={mounts} value={mount} set={setMount} />}
           {kind === "lens" && <Checks title="Type" options={LENS_CATS} value={cats} set={setCats} />}
           {kind === "lens" && (
@@ -311,70 +369,52 @@ export default function Browser(props: Props) {
               ))}
             </select>
           </label>
-        </div>
-      </aside>
+            <div className="deck-done">
+              <button type="button" onClick={() => sheet.current?.close()} className="btn-primary w-full">
+                Show {shown.length} {noun(shown.length)}
+              </button>
+            </div>
+          </div>
+        )}
+      </dialog>
       <section>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-          <p className="text-muted" aria-live="polite">
-            {shown.length} {kind === "camera" ? "camera" : "lens"}{shown.length === 1 ? "" : kind === "camera" ? "s" : "es"}
+        <div className="deck-status">
+          <p aria-live="polite">
+            <b>{shown.length}</b> {noun(shown.length)}
+            {active > 0 && <button type="button" onClick={reset} className="ml-3 font-semibold text-accent">Clear filters</button>}
           </p>
-          <label className="flex items-center gap-2">
-            <span className="text-subtle">Sort</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="rounded-lg border border-line bg-surface px-2 py-1.5">
+          <div className="flex items-center gap-2">
+            <WallView />
+            <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="deck-sort">
               {(Object.entries(SORTS) as [SortKey, (typeof SORTS)[SortKey]][]).filter(([, s]) => s.kinds.includes(kind)).map(([k, s]) => (
                 <option key={k} value={k}>{s.label}</option>
               ))}
             </select>
-          </label>
+          </div>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-          {shown.slice(0, 240).map((p) => (
-            <div key={p.slug} className="relative">
+        {shown.length === 0 && (
+          <p className="card p-6 text-sm text-muted">
+            Nothing matches all of these filters. <button type="button" onClick={reset} className="font-semibold text-accent">Clear filters</button>
+          </p>
+        )}
+        <div className="cam-wall">
+          {shown.slice(0, page * PAGE).map((p) => (
+            <div key={p.slug} className="cam-cell">
               <ProductCard p={p} market={market} />
-              <label className="absolute right-2 top-2 flex cursor-pointer items-center gap-1 rounded-md border border-line bg-surface/95 px-1.5 py-0.5 text-[11px] font-medium">
-                <input type="checkbox" checked={picked.includes(p.slug)} onChange={() => pick(p.slug)} aria-label={`Compare ${p.name}`} className="h-3.5 w-3.5" />
+              <label className="cam-pick">
+                <input type="checkbox" checked={picked.includes(p.slug)} onChange={() => pick(p.slug)} aria-label={`Compare ${p.name}`} />
                 Compare
               </label>
             </div>
           ))}
         </div>
-        {/* CatalogIndex already links the full catalogue in the server HTML.
-            Mount extra comparison controls only for ranges the shopper opens. */}
-        {Array.from({ length: Math.ceil(Math.max(0, shown.length - 240) / 48) }, (_, index) => {
-          const start = 240 + index * 48;
-          const batch = shown.slice(start, start + 48);
-          return (
-            <details key={start} className="mt-3 rounded-xl border border-line px-3 text-sm"
-              onToggle={event => {
-                const open = event.currentTarget.open;
-                setExpanded(previous => ({ ...previous, [start]: open }));
-              }}>
-              <summary className="cursor-pointer py-3 font-semibold">Results {start + 1}–{start + batch.length}</summary>
-              <ul className="divide-y divide-line">
-                {expanded[start] && batch.map(p => {
-                  const amount = p.lowestNew ?? p.lowestUsed ?? p.kitFrom;
-                  return (
-                    <li key={p.slug} className="flex items-center gap-2">
-                      <Link href={marketPath(market, `/${p.kind === "camera" ? "cameras" : "lenses"}/${p.slug}`)}
-                        prefetch={false} rel={p.indexed ? undefined : "nofollow"}
-                        {...quickViewAttrs(p.slug, market, p.name)}
-                        className="min-w-0 flex-1 py-3">
-                        <span className="block font-medium">{p.name}</span>
-                        <span className="text-xs text-muted">{amount != null
-                          ? `${p.lowestNew != null ? "New" : p.lowestUsed != null ? "Used" : "Kit"} from ${price(amount, p.currency)}`
-                          : "View specifications"}</span>
-                      </Link>
-                      <label className="flex min-h-11 cursor-pointer items-center gap-1 text-xs">
-                        <input type="checkbox" checked={picked.includes(p.slug)} onChange={() => pick(p.slug)} aria-label={`Compare ${p.name}`} />
-                        Compare
-                      </label>
-                    </li>
-                  );
-                })}
-              </ul>
-            </details>
-          );
-        })}
+        {shown.length > page * PAGE && (
+          <p className="mt-8 text-center">
+            <button type="button" onClick={() => setPage(page + 1)} className="btn-ghost min-h-11 px-6">
+              Show {Math.min(PAGE, shown.length - page * PAGE)} more of {shown.length}
+            </button>
+          </p>
+        )}
       </section>
       {picked.length > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur">

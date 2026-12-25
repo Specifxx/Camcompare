@@ -4,9 +4,12 @@ import { price } from "@/lib/format";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AnswerLine from "@/components/AnswerLine";
+import ListHead from "@/components/list/ListHead";
 import ProductCard from "@/components/ProductCard";
+import ProductThumb from "@/components/ProductThumb";
 import { mostWanted, wantedLine } from "@/lib/answer-lines";
 import { brand as getBrand, displayName, offersFor, offersGeneratedAt, brands, mounts, publishedCameras, publishedLenses } from "@/lib/catalog";
+import { fanOf } from "@/lib/list-fan";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta, titleRoom } from "@/lib/seo";
 import { summarizeCamera, summarizeLens } from "@/lib/summary";
@@ -19,17 +22,28 @@ export function brandsMetadata(m: MarketCode): Metadata {
   return pageMeta({ title: "Camera and lens brands", description: `Every camera and lens maker we track, with prices in ${MARKETS[m].name}.`, path: "/brands", market: m });
 }
 
+/** The product a brand is shown by: the camera (else the lens) most stores have here. */
+const face = (slug: string, m: MarketCode) => {
+  const cams = publishedCameras().filter((c) => c.brand === slug);
+  const list = cams.length ? cams : publishedLenses().filter((l) => l.brand === slug);
+  const first = fanOf(list, m)[0]?.slug;
+  return list.find((p) => p.slug === first);
+};
+
 export function BrandsIndex({ market: m }: { market: MarketCode }) {
-  const list = liveBrands().map((b) => ({ ...b, cams: publishedCameras().filter((c) => c.brand === b.slug).length, lenses: publishedLenses().filter((l) => l.brand === b.slug).length }));
+  const list = liveBrands().map((b) => ({ ...b, cams: publishedCameras().filter((c) => c.brand === b.slug).length, lenses: publishedLenses().filter((l) => l.brand === b.slug).length, face: face(b.slug, m) }));
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-extrabold tracking-tight">Brands</h1>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <h1 className="list-h1">Brands</h1>
+      <ul className="line-up">
         {list.map((b) => (
           <li key={b.slug}>
-            <Link href={marketPath(m, `/brands/${b.slug}`)} className="card flex items-center justify-between p-4 text-fg no-underline hover:border-accent hover:no-underline">
-              <span className="font-semibold">{b.name}</span>
-              <span className="text-sm text-subtle">{[b.cams ? `${b.cams} cameras` : null, b.lenses ? `${b.lenses} lenses` : null].filter(Boolean).join(" · ")}</span>
+            <Link href={marketPath(m, `/brands/${b.slug}`)} className="line-card" data-k={b.face && "type" in b.face ? b.face.type : "standard"}>
+              {b.face && <ProductThumb slug={b.face.slug} alt={`${b.name} ${displayName(b.face, m)}`} />}
+              <span className="line-words">
+                <b>{b.name}</b>
+              <span>{[b.cams ? `${b.cams} cameras` : null, b.lenses ? `${b.lenses} lenses` : null].filter(Boolean).join(" · ")}</span>
+              </span>
             </Link>
           </li>
         ))}
@@ -88,11 +102,11 @@ export default function BrandView({ slug, market: m }: { slug: string; market: M
   return (
     <div className="flex flex-col gap-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumb([{ name: "Brands", path: marketPath(m, "/brands") }, { name: b.name, path: marketPath(m, `/brands/${slug}`) }]))} />
-      <div>
+      <ListHead fan={fanOf(cams.length ? cams : lenses, m)}>
         <nav className="mb-2 text-xs text-subtle" aria-label="Breadcrumb">
           <Link href={marketPath(m, "/brands")}>Brands</Link> / <span>{b.name}</span>
         </nav>
-        <h1 className="text-2xl font-extrabold tracking-tight">{b.name}</h1>
+        <h1>{b.name}</h1>
         <AnswerLine text={wantedLine(mostWanted(cams.length ? cams : lenses, m), m, offersGeneratedAt(m))} />
         <p className="mt-1 text-sm text-muted">
           {[cams.length ? `${cams.length} cameras` : null, lenses.length ? `${lenses.length} lenses` : null].filter(Boolean).join(" and ")} · prices for {MARKETS[m].name}
@@ -118,11 +132,11 @@ export default function BrandView({ slug, market: m }: { slug: string; market: M
             <Link key={mt.slug} href={marketPath(m, `/mounts/${mt.slug}`)} className="chip-link">{mt.name}</Link>
           ))}
         </div>
-      </div>
+      </ListHead>
       {camGroups.map((g) => (
         <section key={g.title}>
           <h2 className="h-section mb-3">{g.title}</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="cam-wall">
             {g.list.map((c) => (
               <ProductCard key={c.slug} p={summarizeCamera(c, m)} market={m} />
             ))}
@@ -132,7 +146,7 @@ export default function BrandView({ slug, market: m }: { slug: string; market: M
       {lensGroups.map((g) => (
         <section key={g.title}>
           <h2 className="h-section mb-3">{g.title}</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="cam-wall">
             {g.list.map((l) => (
               <ProductCard key={l.slug} p={summarizeLens(l, m)} market={m} />
             ))}

@@ -2996,6 +2996,23 @@ should be quite a lot more expensive", "silver should start at our lowest price 
 - **Camera lists by type, sensor and use are offered to Google for the US only** (`LIST_MARKET`, `lib/hubs.ts`). The other four markets' copies are
   the same cameras in the same words, and Google had shown none in 90 days: they stay live and linked, noindex, and out of hreflang.
 
+## 2026-12-25: The lists: the photo is the tile (owner)
+
+Bill, 25 Dec 2026: "the other pages can be designed so it's much nicer ... probably a better one for SEO as well ... we got to redesign all the other
+pages". On /cameras, /lenses and every brand, system, kind and use page a product is its photo on a lit plate, no box around it, the plate's floor in the
+colour of its kind.
+
+- **Filters over the cards, not beside them.** Kinds are pills with a small drawing (`components/list/KindArt.tsx`: ours, never a maker's camera); makers
+  (cameras) or mounts (lenses) are the row under them; one bar holds the search and the price and stays under the header. Everything else opens in a sheet
+  ("All filters"), so the cards take the whole width. Same filters, same URLs, same compare picks.
+- **`WallView`** switches between pictures and a price list (CSS from `html[data-wall]`, remembered in the browser).
+- **48 cards at first, "Show more" for the next 48** (was 240 and folded lists). Every product is still a plain link in the server HTML (`CatalogIndex`).
+- **/brands and /mounts** show each maker and system by the camera most stores have in stock (`lib/list-fan.ts`).
+- **/used** is a card a row on a phone instead of a table to drag sideways. Its eBay search is sent once as a template and each row fills in its words.
+- Page HTML on a local build server: /cameras 993 to 547 KB, /lenses 1,223 to 754 KB, /used 1,665 to 1,115 KB.
+
+All of the styling is one block at the end of `globals.css`, `wall:start … wall:end`. Unchanged: URLs, titles, h1 and h2, JSON-LD, ads and paid links.
+
 ## 2026-12-25: /premium is a member's dashboard (owner)
 
 Owner: "for users who are already premium ... Can we design the premium dashboard a bit better? And like when they click premium, they

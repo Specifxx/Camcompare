@@ -5,11 +5,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AnswerLine from "@/components/AnswerLine";
+import ListHead from "@/components/list/ListHead";
 import ProductCard from "@/components/ProductCard";
 import { mostWanted, wantedLine } from "@/lib/answer-lines";
 import { offersGeneratedAt } from "@/lib/catalog";
 import { digicamGroups, digicams, DIGICAM_OLD_BEFORE, olderDigicams, pricedIn } from "@/lib/curated";
 import { price } from "@/lib/format";
+import { fanOf } from "@/lib/list-fan";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
 import { summarizeCamera } from "@/lib/summary";
@@ -34,8 +36,8 @@ export default function DigicamsView({ market: m }: { market: MarketCode }) {
   const cur = MARKETS[m].currency;
   return (
     <div className="space-y-10">
-      <header className="max-w-3xl">
-        <h1 className="text-2xl font-extrabold tracking-tight">Digicams</h1>
+      <ListHead fan={fanOf(digicams(), m)}>
+        <h1>Digicams</h1>
         <AnswerLine text={wantedLine(mostWanted(digicams(), m), m, offersGeneratedAt(m))} />
         <p className="mt-2 text-sm text-muted">
           Compact digital cameras with the lens built in: pocket point-and-shoots, the premium 1-inch classics and large-sensor street cameras. They&apos;re back, partly
@@ -50,7 +52,7 @@ export default function DigicamsView({ market: m }: { market: MarketCode }) {
           ))}
           {older.length > 0 && <a href="#older">Older digicams, used</a>}
         </nav>
-      </header>
+      </ListHead>
       {older.length > 0 && (
         <section id="older" aria-labelledby="older-h">
           <h2 id="older-h" className="h-section">
@@ -83,7 +85,7 @@ export default function DigicamsView({ market: m }: { market: MarketCode }) {
             {g.title}
           </h2>
           <p className="mt-1 max-w-3xl text-sm text-muted">{g.blurb}</p>
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-3 cam-wall">
             {g.cameras.map((c) => (
               <ProductCard key={c.slug} p={summarizeCamera(c, m)} market={m} />
             ))}
