@@ -1,6 +1,4 @@
 import { ChristmasBanner } from "@/components/ChristmasBanner";
-import { existsSync } from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideThumb } from "@/components/GuideThumb";
@@ -11,6 +9,7 @@ import SearchBox from "@/components/SearchBox";
 import DealVotes from "@/components/community/DealVotes";
 import DealFeed, { type FeedRow } from "@/components/home/DealFeed";
 import JustAnnounced from "@/components/releases/JustAnnounced";
+import { Hero, HeroHand, WaysIn } from "@/components/home/Hero";
 import Freshness from "@/components/home/Freshness";
 import MakersNote from "@/components/home/MakersNote";
 import SectionHeading from "@/components/home/SectionHeading";
@@ -23,7 +22,7 @@ import { readDealLog, type DealEntry } from "@/lib/deal-log";
 import { isAmazonOffer } from "@/lib/offers";
 import { packKind } from "@/lib/offer-rows";
 import { price } from "@/lib/format";
-import { mostWanted, wantedLine } from "@/lib/answer-lines";
+import { mostWanted, wantedLine, wantedPrice } from "@/lib/answer-lines";
 import { digicams, gadgets } from "@/lib/curated";
 import { latestGuides } from "@/lib/guides";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
@@ -182,7 +181,15 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
   const featured = latestGuides().filter((g) => g.kind === "blog").slice(0, 3);
   const guideList = latestGuides().filter((g) => !featured.includes(g));
 
-  // The hero's department tiles: a photo of a known model, how many we list and
+  // The hero's hand: the cameras people want most here, at a store price a second store or the launch price backs up.
+  const wanted = mostWanted(cameras, m);
+  const hand = wanted
+    .map((c) => ({ c, o: wantedPrice(c, m) }))
+    .filter((x) => x.o !== null)
+    .slice(0, 5)
+    .map(({ c, o }) => ({ slug: c.slug, name: displayName(c, m), price: price(o!.price, cur), href: marketPath(m, `/cameras/${c.slug}`), attrs: quickViewAttrs(c.slug, m, displayName(c, m)) }));
+
+  // The hero's departments: how many we list and
   // the lowest in-stock price today (new, or used for the Used tile).
   const storeCount = new Set(all.flatMap((p) => offersFor(p.slug, m).filter((o) => !isAmazonOffer(o) && !retailer(o.retailer)?.ebay).map((o) => o.retailer))).size;
   const lowest = (items: { slug: string }[], used: boolean) => {
@@ -192,77 +199,62 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
         if (o.inStock && !o.kit && !isAmazonOffer(o) && (used ? o.condition === "used" : o.condition === "new") && (low === null || o.price < low)) low = o.price;
     return low;
   };
-  // The preferred model when it is listed, else the first with a photo of our own (a store photo is a hotlink).
-  const ownPhoto = (slug: string) => existsSync(path.join(process.cwd(), "public", "products", `${slug}.webp`));
-  const pick = (items: { slug: string }[], prefer: string) => (items.some((x) => x.slug === prefer) ? prefer : (items.find((x) => ownPhoto(x.slug)) ?? items[0])?.slug ?? null);
   const bodies = cameras.filter((c) => c.type !== "drone" && c.type !== "smart-glasses");
   const usedItems = all.filter((p) => offersFor(p.slug, m).some((o) => o.condition === "used" && o.inStock));
   const departments = [
-    { path: "/cameras", label: "Cameras", items: bodies, prefer: "sony-a7-iv" },
-    { path: "/lenses", label: "Lenses", items: lenses, prefer: "sony-fe-24-70mm-f2-8-gm-ii" },
-    { path: "/drones", label: "Drones", items: gadgets("drone"), prefer: "dji-mini-4-pro" },
-    { path: "/smart-glasses", label: "Smart glasses", items: gadgets("smart-glasses"), prefer: "meta-ray-ban-meta-gen-2" },
-    { path: "/digicams", label: "Digicams", items: digicams(), prefer: "canon-powershot-g7-x-mark-iii" },
-    { path: "/used", label: "Used", items: usedItems, prefer: "fujifilm-x-t5" },
+    { path: "/cameras", label: "Cameras", items: bodies },
+    { path: "/lenses", label: "Lenses", items: lenses },
+    { path: "/drones", label: "Drones", items: gadgets("drone") },
+    { path: "/smart-glasses", label: "Smart glasses", items: gadgets("smart-glasses") },
+    { path: "/digicams", label: "Digicams", items: digicams() },
+    { path: "/used", label: "Used", items: usedItems },
   ]
     .filter((d) => d.items.length > 0)
-    .map((d) => ({ path: d.path, label: d.label, slug: pick(d.items, d.prefer), count: d.items.length, from: lowest(d.items, d.path === "/used") }));
+    .map((d) => ({ path: d.path, label: d.label, count: d.items.length, from: lowest(d.items, d.path === "/used") }));
 
   return (
-    <div className="flex flex-col gap-14 sm:gap-16">
-      {/* ---- hero: the promise, the search box and the departments, on a soft brand glow */}
-      <section aria-labelledby="hero-title" className="relative -mt-6 pb-2 pt-10 text-center sm:pt-14">
-        <div aria-hidden className="hero-wash pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2" />
-        {/* Christmas only (1 November to Boxing Day, lib/season.ts; hidden by CSS otherwise): snow, lights, trees. */}
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2">
-        </div>
+    <div className="home-flow flex flex-col gap-14 sm:gap-16">
+      {/* ---- hero: one full screen (components/home/Hero.tsx): the promise, the search, the wanted cameras and the departments */}
+      <Hero
+        hand={<HeroHand cards={hand} />}
+        ways={
+          <WaysIn
+            ways={departments.map((d) => ({ path: d.path, href: marketPath(m, d.path), label: d.label, line: d.from !== null ? `from ${price(d.from, cur)}` : `${d.count.toLocaleString("en-US")} listed` }))}
+          />
+        }
+      >
         {/* The creators hub, above the fold (owner, 2026-11-03): top-right corner from sm, a centred pill above the headline on a phone. */}
         <CreatorsCornerBadge />
         {generatedAt && (
-          <p className="inline-block rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted shadow-card">
+          <p className="hero-pill">
             <span className="cc-live" aria-hidden />
-            <Flag code={m} /> {MARKETS[m].name} prices checked{" "}
-            <Freshness at={generatedAt} fallback={stamp(generatedAt)} />
+            <span>
+              <Flag code={m} /> {MARKETS[m].name} prices checked <Freshness at={generatedAt} fallback={stamp(generatedAt)} />
+            </span>
           </p>
         )}
         {/* Christmas only (1 November to Boxing Day): a card to the deals, for gift shoppers. */}
         <ChristmasBanner href={marketPath(m, "/deals")} />
-        <h1 id="hero-title" className="mx-auto mt-5 max-w-3xl text-[2.35rem] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-6xl">
-          Camera &amp; lens prices, compared. <span className="text-gradient">Best deals first.</span>
+        <h1 id="hero-title" className="hero-h1">
+          Camera &amp; lens prices, compared. <span className="show-ink">Best deals first.</span>
         </h1>
-        <AnswerLine text={wantedLine(mostWanted(cameras, m), m, generatedAt)} className="mx-auto mt-4 sm:text-base" />
-        {/* On a phone the note and the market chips pushed every product below the first screen (2026-12-16, "clunky"); the
-            header's market switcher stays, and the note shows from sm up. */}
-        <div className="mx-auto mt-4 hidden max-w-xl justify-center text-[15px] sm:flex sm:text-base">
-          <MakersNote board={board} place={PLACE[m]} />
-        </div>
-        <p className="mt-3 hidden text-xs text-subtle sm:block">
-          {all.length.toLocaleString("en-US")} cameras &amp; lenses · {storeCount} stores in {PLACE[m]} · prices in {cur}
-        </p>
-        <div className="mt-5 hidden sm:block">
-          <MarketChips current={m} />
-        </div>
-        <div className="mx-auto mt-5 max-w-2xl text-left">
+        <AnswerLine text={wantedLine(wanted, m, generatedAt)} className="hero-sub" />
+        <div className="mx-auto mt-5 w-full max-w-2xl text-left">
           <SearchBox market={m} variant="hero" placeholder={`Search ${all.length.toLocaleString("en-US")} cameras & lenses`} />
         </div>
         <p className="mt-3 text-sm text-muted">
           Not sure what to get? <Link href={marketPath(m, "/finder")} prefetch={false} className="font-semibold">Let us help you choose</Link>
+          <span className="max-sm:hidden">
+            {" "}
+            · {all.length.toLocaleString("en-US")} cameras &amp; lenses · {storeCount} stores in {PLACE[m]} · prices in {cur}
+          </span>
         </p>
-        <ul className="mt-6 flex flex-wrap justify-center gap-2.5 text-left sm:mt-8 sm:gap-3">
-          {departments.map((d) => (
-            <li key={d.path} className="w-[calc(50%-0.3125rem)] sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(16.666%-0.625rem)]">
-              <Link href={marketPath(m, d.path)} prefetch={false} className="card group flex h-full flex-col overflow-hidden p-2 text-fg no-underline transition hover:-translate-y-0.5 hover:no-underline sm:p-2.5">
-                {d.slug && <ProductThumb slug={d.slug} alt={d.label} className="img-tile rounded-xl" />}
-                <span className="mt-2 block px-0.5 font-display text-[15px] font-bold leading-tight group-hover:text-accent sm:text-base">{d.label}</span>
-                <span className="block px-0.5 pb-0.5 text-[11px] leading-snug text-subtle sm:text-xs">
-                  {d.count.toLocaleString("en-US")}
-                  {d.from !== null && <> · from {price(d.from, cur)}</>}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+        {/* On a phone the market chips pushed every product below the first screen (2026-12-16, "clunky"); the header's market
+            switcher stays. */}
+        <div className="mt-5 hidden sm:block">
+          <MarketChips current={m} />
+        </div>
+      </Hero>
 
       {featured.length > 0 && (
         <section aria-labelledby="blog-title">
@@ -296,6 +288,9 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
                 ? "The launch list price against the cheapest one in stock at a shop we check, body or lens only, no kits. When one sells or goes out of stock it stays here, marked sold, so you can see what got snatched."
                 : `We don't have launch prices for ${PLACE[m]} on enough of the catalog yet, so we can't honestly do the RRP sum here. Until we do, here is what the prices themselves say.`}
             </p>
+            <div className="mt-2">
+              <MakersNote board={board} place={PLACE[m]} />
+            </div>
             {generatedAt && (
               <p className="mt-2 text-xs text-subtle">
                 <span className="cc-live" aria-hidden />
