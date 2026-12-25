@@ -42,6 +42,8 @@ module.exports = {
   // render (DECISIONS.md, 2026-10-17 "Community v1").
   async rewrites() {
     return [
+      // The Gold tools' daily files (lib/gold-file.ts): this public repo's own main branch, so no function serves them. The path stays ours.
+      { source: "/api/gold/:market(US|UK|AU|SG)", destination: "https://raw.githubusercontent.com/Specifxx/Camcompare/main/data/gold/gold-:market.json" },
       // IndexNow's standard key location, /<key>.txt at the root, beside /indexnow.txt (SEO audit, 2026-11-07: Bing
       // still says "Set up IndexNow" for www.camcompare.app although every daily submission answers 200). Both serve
       // the same key (src/lib/indexnow.ts).

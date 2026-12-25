@@ -2968,3 +2968,22 @@ Deals, guides, ads, the FAQ and every heading are unchanged.
 
 All of the look is one block at the end of `globals.css` (`show:start` to `show:end`): delete it and Hero's use to undo. Motion is CSS
 scroll timelines only: transforms, nothing fades in or hides, no script, and all of it is off for reduced motion.
+
+## 2026-12-25: Bronze, Silver, Gold and Diamond, and a Premium drop-down (owner)
+
+Bill, 25 Dec 2026: "It should be bronze. Bronze is free tier. Bronze, silver, gold, and then diamond ... diamond is the LGS functionality, and it
+should be quite a lot more expensive", "silver should start at our lowest price currently", "a drop-down menu of premium ... for all of our websites".
+
+- **Plans.** Silver is what Premium was (US$4.99 a month or 39.99 a year, 5.99 / 49.99 for new subscribers from 1 January 2027); Gold US$9.99 / 79.99;
+  Diamond, for stores, US$79.99 / 799.99. The shared account bills them; a member keeps what they pay for. Passes give Silver.
+- **/premium** is the shared plan page (`components/plans/`, the same files on every site; `lib/plan-config.ts` is this site's own words).
+- **Eleven tools** at `/premium/<tool>` (noindex): nine for Gold, two for Diamond. Everyone sees the first five rows.
+- **Data: independent camera shops' own prices only, new and body-only (or lens-only).** eBay's and Amazon's terms do not allow a paid tool built
+  on their data, so their rows never reach these files, and kits, used and open-box units are not the same thing at two shops
+  (`src/lib/gold-source.ts`, `tests/gold.test.ts`). `scripts/gold.ts` folds each price update into `data/gold/store-history.json` and writes
+  `data/gold/gold-<MARKET>.json`. Seeded from the data files in git since 17 October. Europe has only eBay today, so it has no file yet. A
+  member's browser reads the day's file from `main` through the rewrite `/api/gold/<MARKET>`: no function, no database. "Check Premium tool
+  files" in `refresh-prices.yml` fails once they are over four days old.
+- **What Silver means here:** no pop-ups, and the same membership on every one of our sites. Price alerts and My gear stay free, so no plan sells them.
+- **The header and the phone menu** carry the Premium drop-down with every tool. The cheapest price and every price row stay free. `/account` signs
+  in and manages billing; the plans are on `/premium`, one page for every market.

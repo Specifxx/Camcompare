@@ -22,6 +22,7 @@ import { groupLinks, isOnPath, type NavData, type NavGroup, type NavItem, type N
 import { SITE_NAME } from "@/lib/site";
 import MarketSwitcher from "./MarketSwitcher";
 import SearchBox from "./SearchBox";
+import { PremiumMenu, PremiumMenuList } from "./plans/PremiumMenu";
 import { AccountHeaderLink } from "./Premium";
 import { CartHeaderLink } from "./cart/CartHeaderLink";
 
@@ -130,6 +131,9 @@ function PhoneMenu({ nav, m, pathname, onClose }: { nav: NavData; m: MarketCode;
   const heading = (t: string) => <p className="eyebrow px-3 pb-1 pt-4 text-subtle">{t}</p>;
   return (
     <nav aria-label="Menu" className="mx-auto max-h-[calc(100dvh-7.5rem)] max-w-6xl overflow-y-auto overscroll-contain border-t border-line/70 px-2 pb-6">
+      <div className="px-3 pt-3">
+        <PremiumMenuList region={m} onNavigate={onClose} />
+      </div>
       {nav.menus.map((item) => {
         const folded = item.key === "brands" || item.key === "systems";
         const body = item.groups.map((g, i) => {
@@ -186,11 +190,11 @@ export default function Header({ nav, sale = null }: { nav: NavData; sale?: { pa
   const strip: NavLink[] = [...(sale ? [{ label: sale.name, path: sale.path, market: true }] : []), ...nav.menus.map((i) => ({ label: i.label, path: i.path, market: true })), ...direct];
   return (
     <header className="cc-header glass sticky top-0 z-30">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 xl:max-w-7xl xl:gap-2">
         <Link href={marketPath(m, "/")} className="flex shrink-0 items-center text-fg no-underline hover:no-underline" aria-label={`${SITE_NAME} home`}>
           <Logo compact intro size={30} />
         </Link>
-        <nav className="ml-1 hidden items-center gap-0.5 text-sm lg:flex" aria-label="Main">
+        <nav className="ml-1 hidden items-center gap-0.5 text-sm xl:flex" aria-label="Main">
           {nav.menus.map((item) => {
             const groups = resolved(item);
             return <Dropdown key={item.key} item={item} groups={groups} m={m} pathname={pathname} align="left" cols={cols(groups.length)} />;
@@ -205,20 +209,23 @@ export default function Header({ nav, sale = null }: { nav: NavData; sale?: { pa
           })}
           <Dropdown item={{ key: "more", label: "More", path: "" }} groups={moreGroups} m={m} pathname={pathname} align="right" cols={cols(3)} />
         </nav>
-        <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 lg:flex-none">
+        <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 xl:flex-none">
           <SearchBox market={m} />
           <MarketSwitcher current={m} />
-          {/* The cart list (components/cart, owner 2026-11-06): every width, with its count. */}
+          {/* Premium (owner, 2026-12-25: a drop-down with every feature, on every site): here from xl, in the phone menu below it. The row is wider
+              than the page from xl so that Premium fits beside the search. */}
+          <PremiumMenu region={m} className="hidden xl:block" />
           <AccountHeaderLink />
+          {/* The cart list (components/cart, owner 2026-11-06): every width, with its count. */}
           <CartHeaderLink className="shrink-0 text-muted hover:text-fg" />
-          <button type="button" aria-expanded={menu} aria-controls="phone-menu" data-bn-menu aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu(!menu)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-muted lg:hidden">
+          <button type="button" aria-expanded={menu} aria-controls="phone-menu" data-bn-menu aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu(!menu)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-muted xl:hidden">
             <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
               {menu ? <path d="M3 3l10 10M13 3 3 13" /> : <path d="M2 4h12M2 8h12M2 12h12" />}
             </svg>
           </button>
         </div>
       </div>
-      <div className="border-t border-line/70 lg:hidden">
+      <div className="border-t border-line/70 xl:hidden">
         <nav className="scrollbar-none mx-auto flex h-11 max-w-6xl items-center gap-0.5 overflow-x-auto px-2.5 text-[13px] sm:px-3 sm:text-sm" aria-label="Sections">
           {strip.map((n) => {
             const h = href(m, n);
@@ -231,7 +238,7 @@ export default function Header({ nav, sale = null }: { nav: NavData; sale?: { pa
         </nav>
       </div>
       {menu && (
-        <div id="phone-menu" className="lg:hidden">
+        <div id="phone-menu" className="xl:hidden">
           <PhoneMenu nav={nav} m={m} pathname={pathname} onClose={() => setMenu(false)} />
         </div>
       )}
