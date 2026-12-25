@@ -11,7 +11,7 @@ export default function GalleryViewer({ images }: { images: GalleryImage[] }) {
   const cur = images[i];
   return (
     <figure>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-white">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl pp-photo bg-white">
         <Image src={cur.src} alt={cur.alt} fill unoptimized priority={i === 0} sizes="(max-width: 768px) 100vw, 360px" className="object-contain p-2" />
       </div>
       <PhotoCredit credit={cur.credit} store={cur.store} />

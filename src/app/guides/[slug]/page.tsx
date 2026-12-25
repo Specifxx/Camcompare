@@ -3,8 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
 import GuideBody from "@/components/GuideBody";
+import ProductThumb from "@/components/ProductThumb";
 import { AD_SLOTS } from "@/lib/ads";
+import { product } from "@/lib/catalog";
+import { postSlugs } from "@/lib/guide-blocks";
 import { guide, latestGuides } from "@/lib/guides";
+import { hasLicensedThumb } from "@/lib/images";
 import { breadcrumb, ldJson } from "@/lib/jsonld";
 import { abs, SITE_NAME } from "@/lib/site";
 
@@ -20,6 +24,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function GuidePage({ params }: { params: { slug: string } }) {
   const g = guide(params.slug);
   if (!g) notFound();
+  const photos = postSlugs(g).filter(hasLicensedThumb).slice(0, 3).flatMap((s) => product(s) ?? []);
   // Posts of the same kind first (best-of lists beside best-of lists), newest first.
   const others = latestGuides()
     .filter((x) => x.slug !== g.slug)
@@ -36,6 +41,15 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
       </nav>
       <h1 className="text-3xl font-extrabold tracking-tight">{g.title}</h1>
       {g.updated && <p className="mt-1 text-xs text-subtle">Updated {g.updated} · {Math.max(1, Math.round(g.words / 220))} min read{g.kind === "blog" ? " · prices update with every price check" : ""}</p>}
+      {photos.length > 0 && (
+        <div className="guide-photo mt-6">
+          {photos.map((p, i) => (
+            <Link key={p.item.slug} href={`/${p.kind === "lens" ? "lenses" : "cameras"}/${p.item.slug}`} aria-label={p.item.name}>
+              <ProductThumb slug={p.item.slug} alt={p.item.name} priority={i === 0} />
+            </Link>
+          ))}
+        </div>
+      )}
       <GuideBody slug={g.slug} body={g.body} />
       <AdSlot slot={AD_SLOTS.article} />
       {others.length > 0 && (

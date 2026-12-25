@@ -3026,3 +3026,14 @@ immediately enter the dashboard, and then within the dashboard, they have the op
   happen on the subscription the member already has, behind a second press that says what happens to the money. Never a second checkout.
   the shared account service's `/api/sister-premium/plan` does the step and says which steps are open; a step it does not offer is not shown.
 - A Silver member sees the free top rows of the Gold tools, labelled so. Only shops' own prices and shop counts, as in the tools.
+
+## 2026-12-25: Product, set and guide pages: the photo leads
+
+Bill, 25 Dec: "Now we've got to focus on our other pages ... So yeah, we got to redesign all the other pages of our websites now
+that we got the homepage right."
+
+- **Product page.** The photo stands on a lit plate. On a phone it is beside the name, so the photo, the name and the price share the first screen.
+- **Lists** (brand, army, category, series and theme pages) were rebuilt earlier today.
+- **Guides.** A guide opens with up to three of its own products (licensed photos only), as white cards on a soft gradient; each links to its product page, where the photo credit is.
+- **Unchanged:** addresses, titles, headings, structured data, price tables, paid rows and their order, ads.
+- Styles are one block, `stage:start ... stage:end`, near the end of `globals.css`.
