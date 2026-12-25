@@ -154,11 +154,16 @@ jobs:
         # Empire, and its feed for our deals pages and hand-offs. Never fails the job.
         continue-on-error: true
         run: npx tsx scripts/family-sync.ts
+      # The Gold and Diamond tools' files (lib/gold-file.ts, 2026-12-25), from the shop prices just gathered. Members' browsers read
+      # them from main. Never fatal: a failed run keeps the last files, and "Check Premium tool files" fails once they are four days old.
+      - name: Premium tool files
+        continue-on-error: true
+        run: npx tsx scripts/gold.ts
       - name: Commit data
         run: |
           git config user.name "camcompare-bot"
           git config user.email "camcompare-bot@users.noreply.github.com"
-          for f in data/family data/offers data/price-history data/deal-log data/accessories data/accessory-history data/store-photos.json data/releases.json data/amazon-asins.json data/fx.json; do [ -e "$f" ] && git add "$f"; done
+          for f in data/gold data/family data/offers data/price-history data/deal-log data/accessories data/accessory-history data/store-photos.json data/releases.json data/amazon-asins.json data/fx.json; do [ -e "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "no price changes"; else git commit -m "data: prices $(date -u +%FT%H:%MZ) [deploy]" && git pull --rebase origin main && git push; fi
       - name: Price alerts
         # Emails confirmed price alerts (scripts/check-alerts.ts). Skips cleanly
@@ -170,5 +175,8 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERTS_FROM_EMAIL: ${{ secrets.ALERTS_FROM_EMAIL }}
         run: npx tsx scripts/check-alerts.ts
+      # People pay for these files (2026-12-25): four days without a new one fails this run, and GitHub emails the owner.
+      - name: Check Premium tool files
+        run: node -e 'const f=require("./data/gold/gold-US.json");const d=(Date.now()-Date.parse(f.through))/864e5;console.log(f.rows.length+" US rows, "+f.through);if(d>4)process.exit(1)'
       - name: Check sources
         run: npx tsx scripts/check-sources.ts

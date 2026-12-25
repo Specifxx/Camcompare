@@ -1,7 +1,8 @@
 "use client";
 // The visitor's membership as this browser knows it, the header link, the account page and the no-pop-up gate (one file, client only).
 import { useEffect, useState, type ReactNode } from "react";
-import { emailSignInLink, codeFromHash, openBilling, readStored, refreshPremium, signInWithCode, startCheckout, trackPremium, untilLine, writeStored, MONEY_BACK_LINE, PREMIUM_PRICE_LINE, type StoredPremium } from "@/lib/premium-member";
+import { emailSignInLink, codeFromHash, openBilling, readStored, refreshPremium, signInWithCode, trackPremium, untilLine, writeStored, type StoredPremium } from "@/lib/premium-member";
+import { TIER_NAME } from "@/lib/plans";
 
 export type PremiumView = { status: "loading" } | { status: "out" } | { status: "member"; info: StoredPremium } | { status: "free"; info: StoredPremium };
 
@@ -27,14 +28,19 @@ export function NoPopupsForPremium({ children }: { children: ReactNode }) {
   return p.status === "out" || p.status === "free" ? <>{children}</> : null;
 }
 
-/** Header link: "Premium" for a visitor, "Account" for a signed-in member. A plain link, no prefetch. */
+/** Header link: "Account" for a signed-in member; a visitor gets Premium below xl (the header has the Premium menu above it) and Sign in. */
 export function AccountHeaderLink() {
   const p = usePremium();
-  const member = p.status === "member" || p.status === "free";
+  const inside = p.status === "member" || p.status === "free";
+  const look = "h-9 min-w-9 shrink-0 items-center justify-center gap-1 rounded-full border border-accent px-2.5 py-1 text-sm font-semibold text-fg transition hover:bg-accent hover:text-white";
+  if (inside) return <a href="/account" className={`inline-flex ${look}`}>Account</a>;
   return (
-    <a href={member ? "/account" : "/premium"} className="inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-1 rounded-full border border-accent px-2.5 py-1 text-sm font-semibold text-fg transition hover:bg-accent hover:text-white" data-premium-link onClick={() => trackPremium("header_premium_click", { member })}>
-      <span aria-hidden>★</span> <span className="hidden 2xl:inline">{member ? "Account" : "Premium"}</span>
-    </a>
+    <>
+      <a href="/premium" className={`inline-flex xl:hidden ${look}`} data-premium-link onClick={() => trackPremium("header_premium_click", { member: false })}>
+        <span aria-hidden>★</span> <span className="hidden min-[420px]:inline">Premium</span>
+      </a>
+      <a href="/account" className={`hidden xl:inline-flex ${look}`}>Sign in</a>
+    </>
   );
 }
 
@@ -51,7 +57,8 @@ export function SignInForm({ next }: { next?: string }) {
         const r = await emailSignInLink(email.trim());
         setBusy(false);
         setMsg({ ok: r.ok, text: r.message });
-        if (r.ok && next) try { sessionStorage.setItem("acct_next", next); } catch { /* fine */ }
+        const after = next ?? new URLSearchParams(location.search).get("next");
+        if (r.ok && after) try { sessionStorage.setItem("acct_next", after); } catch { /* fine */ }
       }}
     >
       <label htmlFor="acct-email">Email address</label>
@@ -63,51 +70,38 @@ export function SignInForm({ next }: { next?: string }) {
   );
 }
 
-/** /account and /premium: sign in, see the membership, subscribe, manage billing, sign out. */
+/** /account: sign in, see the membership, manage billing, sign out. The plans are on /premium. */
 export function AccountPanel() {
   const p = usePremium();
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
-  useEffect(() => {
-    if (new URLSearchParams(location.search).get("welcome") === "1") refreshPremium(true);
-  }, []);
-  async function go(plan: "monthly" | "annual") {
-    if (p.status !== "member" && p.status !== "free") return;
-    setBusy(true);
-    trackPremium("premium_checkout_open", { plan });
-    const r = await startCheckout(p.info.t, plan);
-    if ("url" in r) location.href = r.url;
-    else {
-      setBusy(false);
-      setMsg(r.message);
-    }
-  }
   if (p.status === "loading") return <p aria-live="polite">Loading…</p>;
   if (p.status === "out") {
     return (
       <>
-        <p>Sign in to get Premium: <strong>no pop-ups</strong>, ever, on this site and every other of our sites that has Premium. {PREMIUM_PRICE_LINE}. {MONEY_BACK_LINE}.</p>
-        <SignInForm next="/premium" />
+        <p>
+          One account, free, for every one of our sites that has accounts. <a className="underline" href="/premium">See what Silver, Gold and Diamond add</a>.
+        </p>
+        <SignInForm />
       </>
     );
   }
   const member = p.status === "member";
+  const billed = member && p.info.source !== "pass" && p.info.source !== "lifetime";
   return (
     <>
-      <p>Signed in as <strong>{p.info.who || "your account"}</strong>. {member ? <>You have <strong>Premium</strong>{p.info.until ? ` until ${untilLine(p.info.until)}` : ""}: no pop-ups for you.</> : "You're on the free plan."}</p>
-      {!member && (
-        <div className="my-4 flex flex-wrap gap-2.5">
-          <button className="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 font-semibold bg-accent text-white" disabled={busy} onClick={() => go("monthly")}>Premium, US$4.99 a month</button>
-          <button className="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 font-semibold border border-line bg-surface text-fg" disabled={busy} onClick={() => go("annual")}>Premium, US$39.99 a year</button>
-          <p className="basis-full text-xs text-muted">{MONEY_BACK_LINE}. Cancel any time. Prices and ads never depend on Premium: the cheapest price is always shown to everyone.</p>
-        </div>
-      )}
-      {member && (
-        <button className="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 font-semibold border border-line bg-surface text-fg" disabled={busy} onClick={async () => { setBusy(true); const r = await openBilling(p.info.t); if ("url" in r) location.href = r.url; else { setBusy(false); setMsg(r.message); } }}>
-          Manage billing
-        </button>
-      )}{" "}
-      <button className="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 font-semibold border border-line bg-surface text-fg" onClick={() => { writeStored(null); location.reload(); }}>Sign out</button>
+      <p>
+        Signed in as <strong>{p.info.who || "your account"}</strong>. {member ? <>You have <strong>{TIER_NAME[p.info.level ?? "silver"]}</strong>{p.info.until ? ` until ${untilLine(p.info.until)}` : ""}.</> : "You're on Bronze, the free plan."}
+      </p>
+      <div className="my-4 flex flex-wrap gap-2.5">
+        <a className="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 font-semibold bg-accent text-white" href="/premium">{member ? "Your tools and plans" : "See the plans"}</a>
+        {billed && (
+          <button className="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 font-semibold border border-line bg-surface text-fg" disabled={busy} onClick={async () => { setBusy(true); const r = await openBilling(p.info.t); if ("url" in r) location.href = r.url; else { setBusy(false); setMsg(r.message); } }}>
+            Manage billing
+          </button>
+        )}
+        <button className="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 font-semibold border border-line bg-surface text-fg" onClick={() => { writeStored(null); location.reload(); }}>Sign out</button>
+      </div>
       {msg && <p className="text-sm text-red-700" role="status">{msg}</p>}
     </>
   );
