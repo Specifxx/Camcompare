@@ -26,7 +26,7 @@ export function metadataForHub(kind: HubKind, key: string, m: MarketCode): Metad
     description: `${d.cameras.length} ${h.noun} with today's new and used prices at the stores we track in ${MARKETS[m].name}, cheapest first. ${h.blurb}`,
     path: hubPath(h),
     market: m,
-    index: d.cameras.length >= HUB_INDEX_MIN,
+    index: hubIndexable(h, m),
     indexable: (x) => hubIndexable(h, x),
   });
 }
