@@ -53,6 +53,9 @@ const launchMinor = (p: Product, m: MarketCode): number | null => {
   return l && l.currency === MARKETS[m].currency ? Math.round(l.amount * 100) : null;
 };
 
+/** The cheapest new store price of one product that something backs up (the home hero's cards). */
+export const wantedPrice = (p: Product, m: MarketCode): Offer | null => backedNew(offersFor(p.slug, m), launchMinor(p, m));
+
 /** The owner's viral list first (data/viral.json), then what most stores have new, newest first on a tie. */
 export function mostWanted(list: readonly Product[], m: MarketCode): Product[] {
   const viral = new Map(viralCameras().map((v, i) => [v.camera.slug, i]));

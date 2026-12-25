@@ -2957,6 +2957,18 @@ opened or refurbished, 13 another product. The words that gave them away were th
   archive 348 points moved from `new` to `used` and 14 dropped in 83 files; one deal out of the feed. The other 5,318 archived pairs were not re-read.
 - Undo: revert this commit; the next import reads the offers as before.
 
+## 2026-12-25: One full-screen hero, scroll motion and a lens
+
+Owner, 25 Dec: the hero should be "just one massive screen, and it filled up the entire screen", with "more scroll animations" and
+graphics instead of one flat colour. The home page's hero (`src/components/home/Hero.tsx`) now fills the first screen: the same headline,
+answer line, search, finder link and market chips, then the five cameras people want most in that market at a store price something
+backs up (`wantedPrice`, the answer line's own rule), fanned in 3D over the front of a lens whose blades turn as you scroll. The six
+department tiles became a glass bar at its foot, each with today's lowest price. The makers' note moved down to the deals it is about.
+Deals, guides, ads, the FAQ and every heading are unchanged.
+
+All of the look is one block at the end of `globals.css` (`show:start` to `show:end`): delete it and Hero's use to undo. Motion is CSS
+scroll timelines only: transforms, nothing fades in or hides, no script, and all of it is off for reduced motion.
+
 ## 2026-12-25: Bronze, Silver, Gold and Diamond, and a Premium drop-down (owner)
 
 Bill, 25 Dec 2026: "It should be bronze. Bronze is free tier. Bronze, silver, gold, and then diamond ... diamond is the LGS functionality, and it
