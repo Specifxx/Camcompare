@@ -64,4 +64,4 @@ export function refRate(c: Currency): number {
 }
 
 /** Paths that exist once for every market (never moved to a market's copy). Pure, so the server layout's boot script can read it. */
-export const GLOBAL = /^\/(compare\/[^/]+|about|disclosure|credits|privacy|guides|feedback|admin|stories|requests|collection|world)(\/|$)/;
+export const GLOBAL = /^\/(compare\/[^/]+|about|disclosure|credits|privacy|guides|feedback|admin|stories|requests|collection|world|premium|account)(\/|$)/;
