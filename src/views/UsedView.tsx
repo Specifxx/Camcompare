@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AnswerLine from "@/components/AnswerLine";
+import ListHead from "@/components/list/ListHead";
 import QuickViewHost from "@/components/QuickView";
 import UsedTableRows from "@/components/UsedTableRows";
 import { mostWanted, usedLine } from "@/lib/answer-lines";
 import { brandName, displayName, historyFor, offersFor, offersGeneratedAt, productPath, publishedCameras, publishedLenses, type AnyProduct } from "@/lib/catalog";
-import { ebayLink } from "@/lib/ebay-links";
+import { ebayTemplate } from "@/lib/ebay-links";
+import { fanOf } from "@/lib/list-fan";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { lowest } from "@/lib/offers";
-import { retailerQuery } from "@/lib/offer-rows";
 import { retailer } from "@/lib/retailers";
 import { pageMeta } from "@/lib/seo";
 import { usedValue, type UsedValue } from "@/lib/value";
@@ -63,22 +64,22 @@ function Table({ rows, m, title, id }: { rows: UsedRow[]; m: MarketCode; title: 
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className="h-section mb-3">{title}</h2>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] text-sm">
+      <div>
+        <table className="used-table">
           <thead>
-            <tr className="text-left text-xs text-muted">
-              <th className="py-2 pr-3 font-semibold">Model</th>
-              <th className="py-2 pr-3 text-right font-semibold">Typical used</th>
-              <th className="py-2 pr-3 text-right font-semibold">Usual range</th>
-              <th className="py-2 pr-3 text-right font-semibold">Cheapest used today</th>
-              <th className="py-2 font-semibold">eBay</th>
+            <tr>
+              <th>Model</th>
+              <th>Typical used</th>
+              <th>Usual range</th>
+              <th>Cheapest used today</th>
+              <th>eBay</th>
             </tr>
           </thead>
           <tbody>
             <UsedTableRows
               market={m}
+              ebay={ebayTemplate(m, { condition: "used" }, `used-${m}`, "used-ebay")}
               rows={rows.map(({ p, v, cheapest }) => {
-                const e = ebayLink(m, { query: retailerQuery(p, m), condition: "used" }, `used-${m}`, "used-ebay", "Used on eBay");
                 return {
                   slug: p.item.slug,
                   path: productPath(p),
@@ -88,7 +89,6 @@ function Table({ rows, m, title, id }: { rows: UsedRow[]; m: MarketCode; title: 
                   low: v.low,
                   high: v.high,
                   cheapest,
-                  ebay: e && { href: e.href, paid: e.paid, retailer: e.retailer },
                 };
               })}
             />
@@ -105,8 +105,8 @@ export default function UsedView({ market: m }: { market: MarketCode }) {
   const empty = !cameras.length && !lenses.length;
   return (
     <div className="flex flex-col gap-10">
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">Used camera and lens prices in {MARKETS[m].name}</h1>
+      <ListHead fan={fanOf(cameras.map((r) => r.p.item), m)}>
+        <h1>Used camera and lens prices in {MARKETS[m].name}</h1>
         <AnswerLine text={usedLine(mostWanted([...cameras, ...lenses].map((r) => r.p.item), m), m, updated)} />
         <p className="mt-1 max-w-2xl text-sm text-muted">
           What a used camera or lens is worth: the typical used asking price over the last 90 days at the used dealers we track, the usual range (most listings fall
@@ -116,7 +116,7 @@ export default function UsedView({ market: m }: { market: MarketCode }) {
         <p className="mt-1 text-sm">
           Selling? Price yours near the typical figure. Buying? Anything under it is worth a look: see <Link href={marketPath(m, "/deals")} prefetch={false}>today&apos;s used deals</Link>.
         </p>
-      </div>
+      </ListHead>
       {empty && (
         <p className="card p-6 text-sm text-muted">
           Nothing yet: a model appears here after a week of used prices in {MARKETS[m].name}. Until then, <Link href={marketPath(m, "/cameras")}>browse cameras</Link>.

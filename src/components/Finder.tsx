@@ -71,7 +71,7 @@ export default function Finder({ cameras, market }: { cameras: CameraSummary[]; 
         <section aria-live="polite">
           <h2 className="h-section mb-1">{results.length ? `Matches for ${USES[use].label.toLowerCase()}` : "Nothing matches all of that"}</h2>
           <p className="mb-4 text-sm text-muted">Ranked only by the specs listed under each camera. Nobody pays to appear here.</p>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="cam-wall">
             {results.map(({ c, reasons }) => (
               <div key={c.slug} className="flex flex-col gap-1">
                 <ProductCard p={c} market={market} />

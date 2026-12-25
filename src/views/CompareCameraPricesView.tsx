@@ -142,7 +142,7 @@ export function compareFaq(m: MarketCode, d: CompareCameraData): [string, string
 
 function productGrid(cams: CameraSummary[], m: MarketCode) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+    <div className="cam-wall">
       {cams.map((c) => (
         <ProductCard key={c.slug} p={c} market={m} />
       ))}

@@ -5,11 +5,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AnswerLine from "@/components/AnswerLine";
+import ListHead from "@/components/list/ListHead";
 import ProductCard from "@/components/ProductCard";
 import { mostWanted, wantedLine } from "@/lib/answer-lines";
 import { offersGeneratedAt } from "@/lib/catalog";
 import { gadgetGroups, gadgets, GADGET_PAGES, pricedIn, type GadgetType } from "@/lib/curated";
 import { ebayLink } from "@/lib/ebay-links";
+import { fanOf } from "@/lib/list-fan";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
 import { summarizeCamera } from "@/lib/summary";
@@ -54,8 +56,8 @@ export default function GadgetView({ type: t, market: m }: { type: GadgetType; m
   const used = ebayLink(m, { query: c.ebayQuery, condition: "used", category: c.ebayCategory }, page, `${t}-ebay-used`, `Used ${GADGET_PAGES[t].label.toLowerCase()} on eBay`);
   return (
     <div className="space-y-10">
-      <header className="max-w-3xl">
-        <h1 className="text-2xl font-extrabold tracking-tight">{c.h1}</h1>
+      <ListHead fan={fanOf(gadgets(t), m)}>
+        <h1>{c.h1}</h1>
         <AnswerLine text={wantedLine(mostWanted(gadgets(t), m), m, offersGeneratedAt(m))} />
         <p className="mt-2 text-sm text-muted">
           {c.intro} Prices are today&apos;s cheapest in {MARKETS[m].name}, new and used. To line two up, open one and press Compare, or use the{" "}
@@ -74,7 +76,7 @@ export default function GadgetView({ type: t, market: m }: { type: GadgetType; m
             </EbayText>
           )}
         </nav>
-      </header>
+      </ListHead>
       {groups.length === 0 && <p className="text-sm text-muted">None listed yet: their photos and prices arrive with the next price update.</p>}
       {groups.map((g) => (
         <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`}>
@@ -82,7 +84,7 @@ export default function GadgetView({ type: t, market: m }: { type: GadgetType; m
             {g.title}
           </h2>
           <p className="mt-1 max-w-3xl text-sm text-muted">{g.blurb}</p>
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-3 cam-wall">
             {g.cameras.map((x) => (
               <ProductCard key={x.slug} p={summarizeCamera(x, m)} market={m} />
             ))}

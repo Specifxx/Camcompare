@@ -2,12 +2,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AnswerLine from "@/components/AnswerLine";
+import ListHead from "@/components/list/ListHead";
 import ProductCard from "@/components/ProductCard";
 import { camerasOf, mostWanted, wantedLine } from "@/lib/answer-lines";
 import { offersGeneratedAt } from "@/lib/catalog";
 import { price } from "@/lib/format";
 import { hubData, hubFacts, hubFor, hubPath, hubIndexable, hubsOf, liveHubs, HUB_INDEX_MIN, type HubKind } from "@/lib/hubs";
 import { breadcrumb, ldJson } from "@/lib/jsonld";
+import { fanOf } from "@/lib/list-fan";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
 
@@ -44,8 +46,8 @@ export default function HubView({ kind, hubKey, market: m }: { kind: HubKind; hu
   ]);
   return (
     <div className="space-y-8">
-      <header className="max-w-3xl">
-        <h1 className="text-2xl font-extrabold tracking-tight">{name}: prices at {MARKETS[m].name} stores</h1>
+      <ListHead fan={fanOf(camerasOf(d.cameras), m)}>
+        <h1>{name}: prices at {MARKETS[m].name} stores</h1>
         <AnswerLine text={wantedLine(mostWanted(camerasOf(d.cameras), m), m, offersGeneratedAt(m))} />
         <p className="mt-2 text-sm text-muted">
           {h.blurb} {hubFacts(h, d, m)} Cheapest first, no paid placement. Want to filter by budget or brand?{" "}
@@ -63,13 +65,13 @@ export default function HubView({ kind, hubKey, market: m }: { kind: HubKind; hu
             ))}
           </nav>
         )}
-      </header>
+      </ListHead>
       <section aria-labelledby="hub-list-h">
         <h2 id="hub-list-h" className="h-section">
           All {h.noun}, cheapest first
         </h2>
         {d.cameras.length ? (
-          <ol className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <ol className="mt-3 cam-wall">
             {d.cameras.map((c) => (
               <li key={c.slug}>
                 <ProductCard p={c} market={m} />

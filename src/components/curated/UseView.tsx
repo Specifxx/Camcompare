@@ -6,10 +6,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AnswerLine from "@/components/AnswerLine";
+import ListHead from "@/components/list/ListHead";
 import ProductCard from "@/components/ProductCard";
 import { camerasOf, picksLine } from "@/lib/answer-lines";
 import { offersGeneratedAt } from "@/lib/catalog";
 import { recommend, USES, type Use } from "@/lib/finder";
+import { fanOf } from "@/lib/list-fan";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
 import { summarizeCamera } from "@/lib/summary";
@@ -38,7 +40,7 @@ export default function UseView({ use, market: m }: { use: Use; market: MarketCo
   const u = USES[use];
   const { top, light } = picksForUse(use, m);
   const Grid = ({ list }: { list: ReturnType<typeof picksForUse>["top"] }) => (
-    <ol className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+    <ol className="mt-3 cam-wall">
       {list.map(({ c, reasons }) => (
         <li key={c.slug} className="flex flex-col gap-2">
           <ProductCard p={c} market={m} />
@@ -55,8 +57,8 @@ export default function UseView({ use, market: m }: { use: Use; market: MarketCo
   );
   return (
     <div className="space-y-10">
-      <header className="max-w-3xl">
-        <h1 className="text-2xl font-extrabold tracking-tight">Best cameras for {u.label.toLowerCase()}</h1>
+      <ListHead fan={fanOf(camerasOf(top.map((x) => x.c)), m)}>
+        <h1>Best cameras for {u.label.toLowerCase()}</h1>
         <AnswerLine text={picksLine(u.label.toLowerCase(), camerasOf(top.map((x) => x.c)), m, offersGeneratedAt(m))} />
         <p className="mt-2 text-sm text-muted">
           {u.blurb} These are the cameras that meet the most of what {u.label.toLowerCase()} needs, by the maker&apos;s spec sheet: every pick shows the specs that earned it a place.
@@ -73,7 +75,7 @@ export default function UseView({ use, market: m }: { use: Use; market: MarketCo
             </Link>
           ))}
         </nav>
-      </header>
+      </ListHead>
       <section aria-labelledby="top-h">
         <h2 id="top-h" className="h-section">
           Top picks

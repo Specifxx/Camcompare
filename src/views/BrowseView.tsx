@@ -3,9 +3,11 @@ import AdOrPromo from "@/components/ebay/AdOrPromo";
 import AnswerLine from "@/components/AnswerLine";
 import { AD_SLOTS } from "@/lib/ads";
 import Browser from "@/components/Browser";
+import ListHead from "@/components/list/ListHead";
 import CatalogIndex from "@/components/CatalogIndex";
 import { mostWanted, wantedLine } from "@/lib/answer-lines";
 import { brands, mounts, offersGeneratedAt, publishedCameras, publishedLenses } from "@/lib/catalog";
+import { fanOf } from "@/lib/list-fan";
 import { itemListLd, ldJson } from "@/lib/jsonld";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
@@ -27,11 +29,13 @@ export default function BrowseView({ kind, market: m }: { kind: "camera" | "lens
   return (
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(itemListLd(list.map((p) => ({ name: p.name, path: marketPath(m, `${path}/${p.slug}`) }))))} />
-      <h1 className="mb-1 text-2xl font-extrabold tracking-tight">{kind === "camera" ? "Cameras" : "Lenses"}</h1>
+      <ListHead fan={fanOf(list, m)}>
+      <h1>{kind === "camera" ? "Cameras" : "Lenses"}</h1>
       <AnswerLine text={wantedLine(mostWanted(list, m), m, offersGeneratedAt(m))} className="mb-1" />
-      <p className="mb-6 text-sm text-muted">
+      <p className="mt-2 text-sm text-muted">
         {list.length} {kind === "camera" ? "cameras" : "lenses"}, prices for {MARKETS[m].name}. Tick up to four to compare them side by side.
       </p>
+      </ListHead>
       {kind === "camera" ? (
         <Browser kind="camera" items={publishedCameras().map((c) => summarizeCamera(c, m))} brands={brandOpts} mounts={mountOpts} market={m} />
       ) : (

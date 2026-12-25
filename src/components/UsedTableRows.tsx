@@ -3,11 +3,12 @@
 // twice, once as HTML and once in React's own data, which put /used at 2.9 MB when Google reads only the first 2 MB of a page
 // (DECISIONS.md, "Long lists are sent once"). Here the second copy is only these short fields; every row and link is still in the HTML.
 import Link from "next/link";
-import ProductThumb from "@/components/ProductThumb";
-import EbayText, { type EbayTextLinkData } from "@/components/ebay/EbayText";
+import EbayText from "@/components/ebay/EbayText";
+import { fillEbay, type EbayTemplate } from "@/lib/ebay-template";
 import { price } from "@/lib/format";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { quickViewAttrs } from "@/lib/quickview";
+import { thumbSrc } from "@/lib/thumb";
 
 export type UsedTableRow = {
   slug: string;
@@ -18,39 +19,39 @@ export type UsedTableRow = {
   low: number;
   high: number;
   cheapest: { price: number; store: string } | null;
-  ebay: EbayTextLinkData | null;
 };
 
-export default function UsedTableRows({ market: m, rows }: { market: MarketCode; rows: UsedTableRow[] }) {
+export default function UsedTableRows({ market: m, rows, ebay }: { market: MarketCode; rows: UsedTableRow[]; /** The tagged search once, its words filled per row (none in Singapore). */ ebay: EbayTemplate | null }) {
   const cur = MARKETS[m].currency;
   return (
     <>
       {rows.map((r) => (
-        <tr key={r.slug} className="border-t border-line align-middle">
-          <td className="py-2 pr-3">
-            <Link href={marketPath(m, r.path)} prefetch={false} {...quickViewAttrs(r.slug, m, r.name)} className="flex items-center gap-3 font-semibold">
-              <ProductThumb slug={r.slug} alt={r.name} className="w-14 shrink-0" />
+        <tr key={r.slug}>
+          <td className="ut-name">
+            <Link href={marketPath(m, r.path)} prefetch={false} {...quickViewAttrs(r.slug, m, r.name)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={thumbSrc(r.slug)} alt={r.name} width={64} height={48} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
               <span>
                 {r.name}
-                <span className="block text-xs font-normal text-subtle">{r.brand}</span>
+                <small>{r.brand}</small>
               </span>
             </Link>
           </td>
-          <td className="price py-2 pr-3 text-right font-bold">{price(r.typical, cur)}</td>
-          <td className="price py-2 pr-3 text-right text-muted">
+          <td className="ut-typical price">{price(r.typical, cur)}</td>
+          <td className="ut-range price">
             {price(r.low, cur)} to {price(r.high, cur)}
           </td>
-          <td className="py-2 pr-3 text-right">
+          <td className="ut-low">
             {r.cheapest ? (
               <>
-                <span className={`price font-semibold ${r.cheapest.price < r.typical ? "text-buy" : ""}`}>{price(r.cheapest.price, cur)}</span>
-                <span className="block text-xs text-subtle">{r.cheapest.store}</span>
+                <b className={r.cheapest.price < r.typical ? "price text-buy" : "price"}>{price(r.cheapest.price, cur)}</b>
+                <small>{r.cheapest.store}</small>
               </>
             ) : (
-              <span className="text-subtle">None in stock</span>
+              <small>None in stock</small>
             )}
           </td>
-          <td className="py-2 text-xs">{r.ebay && <EbayText link={r.ebay} product={r.slug} placement="used-ebay">Used on eBay</EbayText>}</td>
+          <td className="ut-ebay">{ebay && <EbayText link={{ href: fillEbay(ebay.href, r.name), paid: ebay.paid, retailer: ebay.retailer }} product={r.slug} placement="used-ebay">Used on eBay</EbayText>}</td>
         </tr>
       ))}
     </>
