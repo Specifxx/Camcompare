@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.local
+.env*.local
+.vercel
+.thumb-cache/
+public/search-index.json
+public/prices/
+data/offers-amazon/
+public/offers/
+public/history/
+public/values/
+.backfill-cache/
