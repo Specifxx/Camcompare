@@ -3060,3 +3060,14 @@ Owner: "the premium button on mobile is still a bit glitchy". Tapped on every si
 - **On a phone the menu is a sheet from the header to the foot of the screen.** Its own list scrolls, never the page under it, and "See Premium plans" stays in reach above any bottom bar.
 - **A star button opens the same menu;** it does not jump to the plan page. The button never sits on another control or disappears on a common phone size.
 - Check it by tapping and scrolling at 360, 393 and 430px, not from a photo. `tests/premium-menu-phone.test.ts` pins the parts a test can read.
+
+## 2026-12-26 · The phone header is one row, and Premium is one steady button
+
+Owner: "Premium is still super glitchy on mobile phones and also I don't want two rows for the header. Fix pls".
+
+- One row on a phone: the section strip shows on tablets only; the menu has the same links, a running sale first.
+- What glitched: the button was a `<button>` until the account answered, then a wider link in its place, so it moved under the finger
+  and a tap in between was lost; and its panel was fixed inside a blurred header, which is the box such a child is placed in.
+- `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
+  plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
+  list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.

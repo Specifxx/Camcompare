@@ -323,7 +323,8 @@ export function BottomNav({ mode }: { mode: BottomNavMode }) {
       // The header's own search box: back to the top, then the field (focus from the tap itself, so phones open the keyboard).
       const input = [...document.querySelectorAll<HTMLInputElement>(BOTTOM_NAV_SEARCH_INPUT)].find((i) => i.offsetParent !== null);
       window.scrollTo({ top: 0 });
-      input?.focus({ preventScroll: true });
+      if (input) input.focus({ preventScroll: true });
+      else document.querySelector<HTMLElement>("[data-phone-search]")?.click(); // a phone's header holds the search as a button
     }
   };
 
