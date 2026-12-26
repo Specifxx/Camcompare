@@ -846,3 +846,14 @@ html[data-wall="list"] .cam-cell .cam-card { flex: 1; min-width: 0; }
   .ut-ebay { grid-column: 2; grid-row: 3; margin-top: .125rem; }
 }
 /* wall:end */
+/* stage:start  Product and guide pages (Bill, 2026-12-25): the photo stands on a lit plate, beside the name on a phone so the price is in
+   the first screen; a guide's products stand on a soft gradient. */
+.pp-photo { border: 0 !important; background: radial-gradient(90% 70% at 50% 26%, #fff 34%, #f1f4f9 74%, #dfe5ef) !important; box-shadow: 0 34px 60px -34px rgb(15 23 42 / .5); }
+.guide-photo { border: 0 !important; border-radius: 1.25rem; padding: clamp(.875rem, 3vw, 2rem) !important; gap: clamp(.625rem, 2vw, 1.5rem) !important; aspect-ratio: 5 / 2 !important; background: radial-gradient(60% 100% at 12% 0%, #7fdcd9, transparent), radial-gradient(60% 100% at 90% 100%, #b39af6, transparent), #a9c0fb !important; }
+.guide-photo > img { flex: 0 1 auto !important; min-width: 0; height: 100%; width: auto; max-width: 32%; aspect-ratio: 1; object-fit: contain; padding: .5rem; border-radius: 1rem; background: #fff; box-shadow: 0 20px 34px -20px rgb(15 23 42 / .5); }
+.guide-photo { display: flex; align-items: center; justify-content: center; }
+.guide-photo > a { flex: 0 1 auto; min-width: 0; height: 100%; aspect-ratio: 1; max-width: 32%; }
+.guide-photo > a > div { height: 100%; aspect-ratio: auto; border-radius: 1rem; box-shadow: 0 20px 34px -20px rgb(15 23 42 / .6); }
+.pp-mini { float: right; width: 34%; margin: 0 0 .5rem .875rem; }
+@media (min-width: 768px) { .pp-mini { display: none; } }
+/* stage:end */

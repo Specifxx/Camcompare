@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ProductThumb from "@/components/ProductThumb";
 import AdOrPromo from "@/components/ebay/AdOrPromo";
 import AnswerLine from "@/components/AnswerLine";
 import CameraAccessories from "@/components/CameraAccessories";
@@ -175,6 +176,8 @@ export default function CameraView({ slug, market: m }: { slug: string; market: 
           </div>
           <div className="flex min-w-0 flex-col gap-4">
             <div>
+              {/* On a phone the photo sits beside the name; the full gallery, with its credit, follows the price. */}
+              <div className="pp-mini"><ProductThumb slug={c.slug} alt={name} className="pp-photo rounded-xl" /></div>
               <h1 className="text-2xl font-extrabold leading-tight tracking-[-0.03em] sm:text-4xl">{name}</h1>
               <AnswerLine text={productLine(c, m, offersGeneratedAt(m))} />
               <p className="mt-1 text-sm text-muted">
