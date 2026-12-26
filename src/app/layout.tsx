@@ -1,3 +1,4 @@
+import { KEEP_PAGE_SCRIPT } from "@/lib/keep-page";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
@@ -72,6 +73,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`} data-festive={CHRISTMAS_FESTIVE_LAYER ? "" : undefined} suppressHydrationWarning>
       <head>
+        {/* A script file that fails to load never blanks the page (lib/keep-page.ts): first, so it hears every failure. */}
+        <script dangerouslySetInnerHTML={{ __html: KEEP_PAGE_SCRIPT }} />
         {/* Christmas (1 November to Boxing Day): data-season on <html> from the visitor's own date. lib/season.ts. */}
         <script dangerouslySetInnerHTML={{ __html: SEASON_BOOT_SCRIPT }} />
         {/* The visitor's own market (owner, 2026-11-01): a person, never a crawler, on another market's page goes to theirs. lib/market-boot.ts. */}
