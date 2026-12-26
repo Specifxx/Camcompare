@@ -2,6 +2,7 @@
 // The visitor's membership as this browser knows it, the header link, the account page and the no-pop-up gate (one file, client only).
 import { useEffect, useState, type ReactNode } from "react";
 import { emailSignInLink, codeFromHash, openBilling, readStored, refreshPremium, signInWithCode, trackPremium, untilLine, writeStored, type StoredPremium } from "@/lib/premium-member";
+import { PremiumMenu } from "./plans/PremiumMenu";
 import { TIER_NAME } from "@/lib/plans";
 
 export type PremiumView = { status: "loading" } | { status: "out" } | { status: "member"; info: StoredPremium } | { status: "free"; info: StoredPremium };
@@ -28,7 +29,7 @@ export function NoPopupsForPremium({ children }: { children: ReactNode }) {
   return p.status === "out" || p.status === "free" ? <>{children}</> : null;
 }
 
-/** Header link: "Account" for a signed-in member; a visitor gets Premium below xl (the header has the Premium menu above it) and Sign in. */
+/** Header link: "Account" for a signed-in member; a visitor gets the Premium star below xl, the same drop-down as the header's own above it, and Sign in. */
 export function AccountHeaderLink() {
   const p = usePremium();
   const inside = p.status === "member" || p.status === "free";
@@ -36,9 +37,7 @@ export function AccountHeaderLink() {
   if (inside) return <a href="/account" className={`inline-flex ${look}`}>Account</a>;
   return (
     <>
-      <a href="/premium" className={`inline-flex xl:hidden ${look}`} data-premium-link onClick={() => trackPremium("header_premium_click", { member: false })}>
-        <span aria-hidden>★</span> <span className="hidden min-[420px]:inline">Premium</span>
-      </a>
+      <PremiumMenu compact className="xl:hidden" />
       <a href="/account" className={`hidden xl:inline-flex ${look}`}>Sign in</a>
     </>
   );
