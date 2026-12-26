@@ -3045,3 +3045,9 @@ Google's live test of a DexCompare page (same Next.js version, 25 Dec) came out 
 wiped the page the server had sent. Broken on purpose, 19 of 26 files blanked a YGO Compare page and 11 of 15 a FigureCompare one.
 `src/lib/keep-page.ts`, an inline script first in `<head>`, keeps the page as sent when a `/_next/` script fails and puts it back if it is wiped.
 Every browser gets the same; it does nothing while nothing fails. Not proven to be why Google leaves pages out. `tests/keep-page.test.ts`.
+
+## 2026-12-26: A feedback message survives a database that is down
+
+Neon's monthly allowance ran out on about 22 December, so every message to `/feedback` was refused with "try again in a minute".
+The form now emails the message to the owner even when the row cannot be written, and tells the visitor it was sent only when the
+row or the email was accepted. While the database is down the daily email cap is counted per server instance (`bumpOffline`).

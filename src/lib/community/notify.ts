@@ -24,19 +24,36 @@ export function noticeVerdict(kind: NoticeKind, nth: number): "send" | "send-las
   return nth < cap ? "send" : nth === cap ? "send-last" : "skip";
 }
 
-export async function notifyOwnerBounded(kind: NoticeKind, subject: string, lines: string[], replyTo?: string | null): Promise<void> {
+// The day's count while the database can't be reached (2026-12-26: Neon's monthly allowance ran out on 22 Dec and every
+// message to the feedback form was refused). Kept per server instance, so the cap is looser then, never gone.
+const offline = new Map<string, number>();
+export function bumpOffline(kind: NoticeKind, day = new Date().toISOString().slice(0, 10)): number {
+  const key = `${day} ${kind}`;
+  const n = (offline.get(key) ?? 0) + 1;
+  offline.set(key, n);
+  return n;
+}
+
+/** Emails the owner; true only when the email was accepted for sending. */
+export async function notifyOwnerBounded(kind: NoticeKind, subject: string, lines: string[], replyTo?: string | null): Promise<boolean> {
   const to = ownerEmail();
-  if (!to || !emailConfigured()) return;
+  if (!to || !emailConfigured()) return false;
   try {
-    const verdict = noticeVerdict(kind, await bumpNotice(kind));
-    if (verdict === "skip") return;
+    const nth = await bumpNotice(kind).catch((e) => {
+      console.error(`community: notice count unavailable (${kind}): ${logSafe(e)}`);
+      return bumpOffline(kind);
+    });
+    const verdict = noticeVerdict(kind, nth);
+    if (verdict === "skip") return false;
     const body = emailBody({
       lines: verdict === "send-last" ? [...lines, `That's ${NOTICE_CAPS[kind]} of these today, the daily cap: the rest wait on the admin page until tomorrow.`] : lines,
       button: { label: "Open the admin page", url: abs("/admin#community") },
       footer: [`Sent to ${CONTACT_EMAIL}, CamCompare's contact address. The admin page needs your admin link once per browser.`],
     });
     await sendEmail({ to, subject: `[CamCompare] ${subject}`, ...body, ...(replyTo ? { replyTo } : {}) });
+    return true;
   } catch (e) {
     console.error(`community: owner notice failed (${kind}): ${logSafe(e)}`);
+    return false;
   }
 }
