@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readCameraFiles, readLensFiles } from "../src/lib/catalog/load";
 import { buildIndex, compact, launchIn, matchListing, mountInTitle, plausiblePrice, plausibleUsedDay } from "../src/lib/matching";
 import { CAMERAS, LENSES, cam, lensFix } from "./fixtures";
 
@@ -635,4 +636,17 @@ test("a used day far under what the camera ever sold for is left out of its hist
   // An old camera really sells for a seventh of its launch price, and a product with no launch price is not judged.
   assert.equal(plausibleUsedDay({ announced: "2012-03-02", launchPriceUsd: 3499, launchPrices: undefined }, "2026-12-01", 45_535, "USD"), true);
   assert.equal(plausibleUsedDay({ announced: "2025-11-18", launchPriceUsd: null, launchPrices: undefined }, "2026-12-01", 5_599, "EUR"), true);
+});
+
+test("the 2026 Voigtländer and Meike primes keep to their own version", () => {
+  const real = buildIndex(readCameraFiles().cameras, readLensFiles().lenses);
+  const of = (title: string) => matchListing({ title }, real).product?.slug ?? null;
+  assert.equal(of("Voigtlander Nokton 35mm f/1.2 Aspherical Lens for Sony E"), "voigtlander-nokton-35mm-f1-2-aspherical");
+  assert.equal(of("Voigtlander Nokton 35mm f/1.2 X-Mount Lens for Fujifilm X"), "voigtlander-nokton-35mm-f1-2");
+  assert.equal(of("Voigtlander Nokton 35mm f/1.2 Aspherical III Lens for Leica M"), null);
+  assert.equal(of("Voigtlander FE 40mm f2 SEPTON Sony"), "voigtlander-septon-40mm-f2-aspherical");
+  assert.equal(of("Voigtlander Septon 40mm f/2 Aspherical Lens for Nikon Z"), "voigtlander-septon-40mm-f2-aspherical");
+  assert.equal(of("Voigtlander VM 40mm f/2 Septon Aspherical Lens for Leica M"), "voigtlander-septon-40mm-f2-aspherical-vm");
+  assert.equal(of("Voigtlander Septon 40mm f/2 Aspherical VM Lens"), "voigtlander-septon-40mm-f2-aspherical-vm");
+  assert.equal(of("Meike AF 58mm F1.2 MIX APS-C Lens for Fujifilm X"), "meike-af-58mm-f1-2-mix");
 });
