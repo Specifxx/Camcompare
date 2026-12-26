@@ -10,8 +10,8 @@
 // More. The dropdowns are ordinary links in the server HTML (CSS shows them on
 // hover and focus, the chevron button on touch), built from ONE list
 // (lib/nav.ts, lib/nav-data.ts) that the phone menu and the footer read too.
-// Under lg, a strip of the same first-level sections and a menu button that
-// opens the whole list, grouped.
+// Below xl a menu button opens the whole list, grouped; a tablet also has a
+// strip of the same first-level sections.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -119,7 +119,7 @@ function Dropdown({ item, groups, m, pathname, align = "left", cols }: { item: P
 }
 
 /** The phone menu: every destination, grouped, long lists folded. */
-function PhoneMenu({ nav, m, pathname, onClose }: { nav: NavData; m: MarketCode; pathname: string; onClose: () => void }) {
+function PhoneMenu({ nav, sale, m, pathname, onClose }: { nav: NavData; sale: { path: string; name: string } | null; m: MarketCode; pathname: string; onClose: () => void }) {
   const link = (l: NavLink) => (
     <li key={l.path}>
       <Link href={href(m, l)} prefetch={false} rel={l.path.includes("?") ? "nofollow" : undefined} onClick={onClose} aria-current={isOnPath(pathname, href(m, l)) && !l.path.includes("?") ? "page" : undefined} className="block rounded-lg px-3 py-2 text-base text-fg no-underline hover:bg-raised hover:no-underline">
@@ -130,10 +130,11 @@ function PhoneMenu({ nav, m, pathname, onClose }: { nav: NavData; m: MarketCode;
   );
   const heading = (t: string) => <p className="eyebrow px-3 pb-1 pt-4 text-subtle">{t}</p>;
   return (
-    <nav aria-label="Menu" className="mx-auto max-h-[calc(100dvh-7.5rem)] max-w-6xl overflow-y-auto overscroll-contain border-t border-line/70 px-2 pb-6">
+    <nav aria-label="Menu" className="mx-auto max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-7.5rem)] max-w-6xl overflow-y-auto overscroll-contain border-t border-line/70 px-2 pb-6">
       <div className="px-3 pt-3">
         <PremiumMenuList region={m} onNavigate={onClose} />
       </div>
+      {sale && <ul>{link({ label: sale.name, path: sale.path, market: true })}</ul>}
       {nav.menus.map((item) => {
         const folded = item.key === "brands" || item.key === "systems";
         const body = item.groups.map((g, i) => {
@@ -225,7 +226,8 @@ export default function Header({ nav, sale = null }: { nav: NavData; sale?: { pa
           </button>
         </div>
       </div>
-      <div className="border-t border-line/70 xl:hidden">
+      {/* Tablets only: a phone's header is one row (owner, 2026-12-26: "I don't want two rows for the header") and its menu has these. */}
+      <div className="hidden border-t border-line/70 md:block xl:hidden">
         <nav className="scrollbar-none mx-auto flex h-11 max-w-6xl items-center gap-0.5 overflow-x-auto px-2.5 text-[13px] sm:px-3 sm:text-sm" aria-label="Sections">
           {strip.map((n) => {
             const h = href(m, n);
@@ -239,7 +241,7 @@ export default function Header({ nav, sale = null }: { nav: NavData; sale?: { pa
       </div>
       {menu && (
         <div id="phone-menu" className="xl:hidden">
-          <PhoneMenu nav={nav} m={m} pathname={pathname} onClose={() => setMenu(false)} />
+          <PhoneMenu nav={nav} sale={sale} m={m} pathname={pathname} onClose={() => setMenu(false)} />
         </div>
       )}
       <span className="sr-only">{MARKETS[m].name} prices</span>
