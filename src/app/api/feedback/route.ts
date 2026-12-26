@@ -40,18 +40,27 @@ export async function POST(req: Request) {
   if (verdict.action === "reject") return reply(verdict.status, { ok: false, error: verdict.error });
   if (verdict.action === "drop") return reply(200, { ok: true });
 
-  try {
-    await saveFeedback(verdict.row);
-  } catch (e) {
-    console.error(`feedback: save failed (${verdict.row.kind}, ${verdict.row.message.length} chars): ${logSafe(e)}`);
-    return reply(500, { ok: false, error: "We couldn't save that just now. Please try again in a minute." });
-  }
   const r = verdict.row;
-  await notifyOwnerBounded(
+  let saved = true;
+  try {
+    await saveFeedback(r);
+  } catch (e) {
+    saved = false;
+    console.error(`feedback: save failed (${r.kind}, ${r.message.length} chars): ${logSafe(e)}`);
+  }
+  const emailed = await notifyOwnerBounded(
     "feedback",
     `Feedback (${KIND_LABEL[r.kind]}): ${r.message.replace(/\s+/g, " ").slice(0, 80)}`,
-    [`${KIND_LABEL[r.kind]}${r.market ? ` · ${r.market.toUpperCase()}` : ""}${r.page ? ` · ${r.page}` : ""}`, `From: ${r.email ?? "no email given"}`, "", r.message],
+    [
+      `${KIND_LABEL[r.kind]}${r.market ? ` · ${r.market.toUpperCase()}` : ""}${r.page ? ` · ${r.page}` : ""}`,
+      `From: ${r.email ?? "no email given"}`,
+      "",
+      r.message,
+      ...(saved ? [] : ["", "This email is the only copy: the database refused the message, so it is not on the admin page."]),
+    ],
     r.email,
   );
+  // The visitor hears "sent" only when the message is kept somewhere: the table or the owner's inbox.
+  if (!saved && !emailed) return reply(500, { ok: false, error: "We couldn't save that just now. Please try again in a minute." });
   return reply(201, { ok: true });
 }

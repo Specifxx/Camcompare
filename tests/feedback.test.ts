@@ -109,6 +109,36 @@ test("the API answers 503 without DATABASE_URL, and wants JSON", async () => {
   }
 });
 
+test("a message is emailed when the database refuses it, and never reported as sent when neither took it", async () => {
+  const keys = ["DATABASE_URL", "RESEND_API_KEY", "ALERTS_FROM_EMAIL"] as const;
+  const prev = keys.map((k) => process.env[k]);
+  const realFetch = globalThis.fetch;
+  const mails: string[] = [];
+  let mailStatus = 200;
+  globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    if (String(url).startsWith("https://api.resend.com/")) {
+      mails.push(String(init?.body));
+      return new Response("{}", { status: mailStatus });
+    }
+    return new Response(JSON.stringify({ message: "Your account or project has exceeded the quota." }), { status: 402 });
+  }) as typeof fetch;
+  const send = (ip: string) =>
+    POST(new Request("http://localhost/api/feedback", { method: "POST", headers: { "content-type": "application/json", "x-real-ip": ip }, body: JSON.stringify(ok) }));
+  try {
+    process.env.DATABASE_URL = "postgresql://user:pass@example.invalid/db";
+    process.env.RESEND_API_KEY = "test";
+    process.env.ALERTS_FROM_EMAIL = "test@example.invalid";
+    assert.equal((await send("203.0.113.21")).status, 201);
+    assert.equal(mails.length, 1);
+    assert.ok(mails[0].includes("only copy"));
+    mailStatus = 500;
+    assert.equal((await send("203.0.113.22")).status, 500);
+  } finally {
+    globalThis.fetch = realFetch;
+    keys.forEach((k, i) => (prev[i] === undefined ? delete process.env[k] : (process.env[k] = prev[i])));
+  }
+});
+
 test("/admin is Disallowed, and the floating button stays off /feedback and /admin", () => {
   const rules = robots().rules;
   const disallow = (Array.isArray(rules) ? rules : [rules]).flatMap((r) => r.disallow ?? []);
