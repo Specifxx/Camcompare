@@ -14,10 +14,10 @@ html[data-plm] [data-member-plans][data-wait] { min-height: 80vh; visibility: hi
 
 /* Who you are. Soft light over the theme's own ground, so it is a pale morning on light and a night sky on dark. */
 .pl-you { position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--p-line); border-radius: 22px; background: linear-gradient(115deg, #151a3d, #10243a 55%, #1f1a3c); }
-:root[data-theme="light"] .pl-you { background: linear-gradient(115deg, #eceeff, #e4f7f3 52%, #fff1dc); }
-:root[data-theme="light"] .pl-you .pl-aurora i { opacity: 0.2; }
-:root[data-theme="light"] .pl-you .pl-aurora svg { opacity: 0.55; }
-:root[data-theme="light"] .pl-you .pl-aurora::after { background-image: radial-gradient(rgba(60, 70, 160, 0.16) 1px, transparent 1.2px); }
+:root[data-theme="day"] .pl-you { background: linear-gradient(115deg, #eceeff, #e4f7f3 52%, #fff1dc); }
+:root[data-theme="day"] .pl-you .pl-aurora i { opacity: 0.2; }
+:root[data-theme="day"] .pl-you .pl-aurora svg { opacity: 0.55; }
+:root[data-theme="day"] .pl-you .pl-aurora::after { background-image: radial-gradient(rgba(60, 70, 160, 0.16) 1px, transparent 1.2px); }
 .pl-you-in { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: 26px 20px; }
 .pl-you .pl-medal { filter: drop-shadow(0 8px 16px rgba(10, 14, 50, 0.35)); }
 .pl-you-text { flex: 1 1 200px; min-width: 0; }
