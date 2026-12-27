@@ -3071,3 +3071,11 @@ Owner: "Premium is still super glitchy on mobile phones and also I don't want tw
 - `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
   plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
   list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.
+
+## 2026-12-27 · Boxing Day look off
+
+The owner, 27 Dec: "boxing day is now over so the sites should now go back to default theme with smarter ad placements".
+
+- **Look:** the Boxing Day and Boxing Week dressing ends on 26 Dec (it was set to run on to 31 Dec, then a January sales bar). The offer bar at the top is gone.
+  The `/boxing-day` and January sales pages keep their addresses and plain text links: Reddit posts point at them.
+- **Ads:** unchanged here; the in-page fix of the same day was for the card sites' TCGplayer block.
