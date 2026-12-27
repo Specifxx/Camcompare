@@ -28,3 +28,8 @@ test("on a phone the list fills the screen under the bar, scrolls by itself and 
   assert.match(css, /\.pl-menu-panel \{ left: 0; right: 0; bottom: 0; transform: none/);
   assert.match(css, /\.pl-menu-all \{ position: sticky/);
 });
+
+test("the cart, which arrives late, stands left of the Premium button and cannot push it", () => {
+  const h = readFileSync(new URL("../src/components/Header.tsx", import.meta.url), "utf8");
+  assert.ok(h.indexOf("<CartHeaderLink") < h.indexOf("<AccountHeaderLink"));
+});

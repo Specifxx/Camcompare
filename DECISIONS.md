@@ -3071,3 +3071,9 @@ Owner: "Premium is still super glitchy on mobile phones and also I don't want tw
 - `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
   plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
   list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.
+
+## 2026-12-27: Nothing that arrives late may push the Premium button
+
+Live check of the phone header in an iPhone browser: every tap worked, but for visitors in the cart test's "on" group the cart icon
+appeared up to 5 seconds after the page and pushed the Premium button 48px sideways. The cart now stands left of the region and the
+Premium button, so when it arrives only the search box gets shorter. `tests/premium-menu-phone.test.ts`.
