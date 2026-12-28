@@ -19,6 +19,8 @@ import { thumbSrc } from "./thumb";
 
 export const MAX_TILES = 10;
 export const MIN_TILES = 2;
+/** The eBay list feeds four places (the top shelf, the panel, the rows, the side cards), so it is longer than one row. */
+export const EBAY_POOL = 24;
 
 export interface RailTile {
   id: string;
@@ -79,7 +81,7 @@ export function railsFor(m: MarketCode): Rails {
         ...(o.condition !== "new" ? { note: "Used" } : {}),
         href: affiliateUrl(ebay.key, o.url, subId(`${m}-${p.slug}`, "inline-ebay")),
       });
-      if (ebayTiles.length >= MAX_TILES) break;
+      if (ebayTiles.length >= EBAY_POOL) break;
     }
   }
 

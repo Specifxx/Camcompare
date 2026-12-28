@@ -28,14 +28,16 @@ export interface BlockTile extends RailTile {
 /** The block's tiles: eBay's first, then Amazon's; the whole row is eBay where there is no Amazon. Pure. */
 export function blockTiles(rails: Pick<Rails, "ebay" | "amazon">): BlockTile[] {
   const amazon = (rails.amazon?.tiles ?? []).slice(0, BLOCK_AMAZON);
-  const ebay = rails.ebay.tiles.slice(0, BLOCK_TILES - amazon.length);
+  // The top shelf already shows the first eBay tiles on this page: the block goes on from there when the list is long enough.
+  const from = rails.ebay.tiles.length >= BLOCK_TILES + 8 ? 8 : 0;
+  const ebay = rails.ebay.tiles.slice(from, from + BLOCK_TILES - amazon.length);
   return [...ebay.map((t) => ({ ...t, source: "ebay" as const })), ...amazon.map((t) => ({ ...t, source: "amazon" as const }))];
 }
 
 const TILE = "group flex h-full flex-col rounded-lg border border-line bg-surface p-3 no-underline transition-colors hover:border-subtle hover:no-underline";
 
-/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
-export const INLINE_ADS_ON = (false) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
+/** ON again since 2026-12-28 (owner: "For our non-TCG websites ... go much, much harder on all of the ads"); it was off from 3 to 28 Dec. */
+export const INLINE_ADS_ON = true && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export default function InlineAds() {
   if (!INLINE_ADS_ON) return null;
