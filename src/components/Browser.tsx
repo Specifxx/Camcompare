@@ -3,6 +3,7 @@
 // hundred small records per kind, so filtering happens in the browser: no
 // API, no database. Filters can be preset from the URL (?mount=sony-e&brand=sigma),
 // and every filter, the sort and the compare picks are kept there as they change.
+import { MoreRow } from "@/components/MoreRow";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { marketPath, type MarketCode } from "@/lib/markets";
@@ -246,25 +247,29 @@ export default function Browser(props: Props) {
 
   return (
     <div>
-      <div className="deck-row" role="group" aria-label="Type">
-        <button type="button" aria-pressed={!kindOn.length} onClick={() => setKind([])} className="type-pill">
-          <KindArt kind="all" />
-          All
-        </button>
-        {kinds.map(([v, label]) => (
-          <button key={v} type="button" aria-pressed={kindOn.includes(v)} onClick={() => flip(kindOn, setKind, v)} className="type-pill">
-            <KindArt kind={v} />
-            {label}
+      <MoreRow>
+        <div className="deck-row" role="group" aria-label="Type">
+          <button type="button" aria-pressed={!kindOn.length} onClick={() => setKind([])} className="type-pill">
+            <KindArt kind="all" />
+            All
           </button>
-        ))}
-      </div>
-      <div className="deck-row deck-second" role="group" aria-label={secondName}>
-        {second.map(([v, label]) => (
-          <button key={v} type="button" aria-pressed={secondOn.includes(v)} onClick={() => flip([...secondOn], setSecond, v)} className="deck-price">
-            {label}
-          </button>
-        ))}
-      </div>
+          {kinds.map(([v, label]) => (
+            <button key={v} type="button" aria-pressed={kindOn.includes(v)} onClick={() => flip(kindOn, setKind, v)} className="type-pill">
+              <KindArt kind={v} />
+              {label}
+            </button>
+          ))}
+        </div>
+      </MoreRow>
+      <MoreRow>
+        <div className="deck-row deck-second" role="group" aria-label={secondName}>
+          {second.map(([v, label]) => (
+            <button key={v} type="button" aria-pressed={secondOn.includes(v)} onClick={() => flip([...secondOn], setSecond, v)} className="deck-price">
+              {label}
+            </button>
+          ))}
+        </div>
+      </MoreRow>
       <div className="deck-bar">
         <label className="deck-search">
           <svg aria-hidden viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 20 20" /></svg>
