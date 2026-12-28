@@ -181,6 +181,10 @@ The US is the site root; the others live under `/uk`, `/eu`, `/au` and `/sg`
   `npx tsx scripts/sync-workflow-feeds.ts` so the daily workflow gets its
   `FEED_URL_*` secret.
 
+**The quick view's order (owner, 2026-12-28: the listings "should be at the very, very top"):** photo, name and cheapest price on the
+left; on the right eBay's stored listings (`EbayListingTiles`), the small price history (`QuickHistory`), then the price rows, then
+alerts, share and specs. `tests/quickview-order.test.ts`.
+
 ## Ads
 
 - **Louder ads since 2026-12-28 (owner: "For our non-TCG websites, I think we need to go hard on the ads"):** `TopShelf` (one eBay row under the header, every

@@ -225,7 +225,7 @@ export function quickViewData(p: AnyProduct, m: MarketCode, offers: Offer[] = of
   const pack = packKind(p);
   const query = retailerQuery(p, m);
   const tags = rowTags(offers, false);
-  const listings = ebayRows(offers, m, { page, placement: "quickview-ebay", pack, tags });
+  const listings = ebayRows(offers, m, { page, placement: "quickview-ebay", pack, tags }, 8);
   const eb = ebayFor(m);
   const ebLinks = productEbayLinks(query, displayName(p.item, m).replace(/α/g, "a"), m, page, "qv", productEbayCategory(p.kind === "camera" ? p.item.type : null));
   return {
