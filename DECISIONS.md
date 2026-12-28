@@ -3118,6 +3118,25 @@ place of, the gradients, medals and graphics of 25 Dec. The same change on every
 - **Dashboard:** a plain heading, and the tools as a list of names.
 - Plans, prices, what each plan includes, checkout, and every address are unchanged. `tests/premium-quiet.test.ts` keeps the look.
 
+## 2026-12-28: Louder ads on the sites that are not about trading cards
+
+Owner: "For our non-TCG websites, I think we need to go hard on the ads. Go much, much harder on all of the ads ... So much more pop-ups, much more everything.
+Whereas for our TCG websites, let's not do that", and the same day "we don't want to hurt the Google ranking ... Or like ChatGPT ... we probably shouldn't have a
+timer on it. And they should also look much nicer". The same change is on Compare Empire, ScentCompare, BrickCompare, FigureCompare, CamCompare and WargameCompare.
+
+- **Top shelf** (`TopShelf.tsx`, tag `top-ebay`): one eBay row under the header on every page. 112px on a phone, 90px on a computer, reserved in the server HTML, so
+  the page's own heading still starts on the first screen and nothing moves.
+- **"Suggested for you"** (`SuggestPanel.tsx`, tag `suggest-ebay`): products like the ones the visitor opened, else the popular ones. A tab at the side on every page; it
+  opens itself on pages 2, 5, 9 and 14 of a visit, and on a computer's first page after a screen of scrolling. Minimise holds for the visit, "Don't show again" for good.
+- **Where the limit is:** it never opens itself on the first page of a phone visit, because Google marks down a page that covers itself for people arriving from
+  search on a phone. Most visitors see one page, so there the shelf does the work. No timer, no backdrop, never over a buy button or while typing, never Amazon
+  (its terms), never for Premium members. Account, legal and contact pages have neither.
+- The traffic gate (ads only from 100 visitors a day, 2026-12-19) no longer holds this site: `NOT_TCG` in `lib/traffic-gate.ts`. Back on: the in-content block and, from 1600px, the side rails. Singapore has no shelf or panel (no eBay site there).
+- The older takeover, corner deals card and phone dock stay off: the panel took their place.
+- Reading it: `suggest` events (k: shown, open, minimise, close, click) and the two tags in eBay's report. No earnings are promised: these sites' audiences are small.
+
+Off switches: `TOP_SHELF_ON` and `SUGGEST_ON` in `src/components/MoreAds.tsx`. Tests: `tests/more-ads.test.ts`.
+
 ## The quick view opens on eBay's listings (2026-12-28)
 
 Bill, 28 Dec: the listings "should be at the very, very top of the quick view … on the right side, and they should be above the price rows …
