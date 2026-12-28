@@ -13,7 +13,7 @@ const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "u
 test("rails: eBay tiles are the import's own listings; Amazon tiles are tagged links with no price", () => {
   for (const m of MARKET_CODES) {
     const r = railsFor(m);
-    assert.ok(r.ebay.tiles.length <= 10);
+    assert.ok(r.ebay.tiles.length <= 24, "one list feeds the top shelf, the panel and the block");
     for (const t of r.ebay.tiles) {
       assert.ok(t.img && t.price, `${m}: a photo and a price`);
       assert.match(t.href, /campid=5339155912/);

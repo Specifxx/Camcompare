@@ -34,6 +34,7 @@ import { AdRouteGate } from "@/components/AdRouteGate";
 import { SideRails } from "@/components/SideRails";
 import QuickViewHost from "@/components/QuickView";
 import { AdSeenTracker } from "@/components/AdSeenTracker";
+import { SuggestedForYou, TopAds } from "@/components/MoreAds";
 
 // Inter for text, Bricolage Grotesque for headings and big figures (the same
 // pair as Compare Empire), both self-hosted (OFL, from Fontsource) so a build
@@ -92,6 +93,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header nav={navData()} sale={saleStrip(new Date().toISOString().slice(0, 10))} />
         <HolidayStrip sale={saleStrip(new Date().toISOString().slice(0, 10))} />
         <GeoSuggest />
+        {/* The slim eBay row under the header and the "Suggested for you" panel (owner, 2026-12-28; components/MoreAds.tsx). */}
+        <AdRouteGate><TopAds /></AdRouteGate>
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
           {children}
         </main>
@@ -110,6 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AdRouteGate><NoPopupsForPremium><SiteTakeover /></NoPopupsForPremium></AdRouteGate>
         {/* The eBay tiles in the phone dock below 1280px: browser only (components/PhoneDock.tsx). */}
         <AdRouteGate><NoPopupsForPremium><PhoneDock /></NoPopupsForPremium></AdRouteGate>
+        <AdRouteGate><SuggestedForYou /></AdRouteGate>
         <Reveal />
         <Analytics />
         <AdSeenTracker />
