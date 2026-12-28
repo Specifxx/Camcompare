@@ -3077,3 +3077,21 @@ Owner: "Premium is still super glitchy on mobile phones and also I don't want tw
 Live check of the phone header in an iPhone browser: every tap worked, but for visitors in the cart test's "on" group the cart icon
 appeared up to 5 seconds after the page and pushed the Premium button 48px sideways. The cart now stands left of the region and the
 Premium button, so when it arrives only the search box gets shorter. `tests/premium-menu-phone.test.ts`.
+
+## 2026-12-27 · Boxing Day look off
+
+The owner, 27 Dec: "boxing day is now over so the sites should now go back to default theme with smarter ad placements".
+
+- **Look:** the Boxing Day and Boxing Week dressing ends on 26 Dec (it was set to run on to 31 Dec, then a January sales bar). The offer bar at the top is gone.
+  The `/boxing-day` and January sales pages keep their addresses and plain text links: Reddit posts point at them.
+- **Ads:** unchanged here; the in-page fix of the same day was for the card sites' TCGplayer block.
+
+## 2026-12-28 · Links to our other sites stop counting for Google
+
+The owner's card, 28 Dec: "Yes, one site per game" (YGO, SWU, Fab, Gundam cards and release-date product pages hidden from Google only;
+links between our sites stop counting; all stay open, and it can be undone). Why: a dozen of our sites carry the same prices of the same
+products and mostly link to each other, and Google has taken most of them out whole. That this is the cause is our best reading, not proven.
+
+- **Links between our own sites are `nofollow`** (`/our-sites`). They look and work the same for people. Rift Compare's change waits for
+  February (its release push). Undo: take `nofollow` off again; the tests that pin it say where.
+- Nothing else here changes.

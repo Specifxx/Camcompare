@@ -9,7 +9,7 @@ test("the named shopping days land on their own dates every year, and none is gu
   assert.equal(at("2026-12-15T17:00:00Z"), "lastOrders");
   assert.equal(at("2027-12-13T17:00:00Z"), "greenMonday");
   assert.equal(at("2026-12-26T17:00:00Z"), "boxingDay");
-  assert.equal(at("2026-12-27T17:00:00Z"), "afterChristmas");
+  assert.equal(at("2026-12-27T17:00:00Z"), "everyday");
   assert.equal(at("2027-02-06T17:00:00Z"), "lunarNewYear");
   assert.equal(at("2027-02-08T17:00:00Z"), "lunarNewYear");
   assert.equal(at("2027-02-09T17:00:00Z"), "valentines");
