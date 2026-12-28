@@ -15,5 +15,7 @@ test("footer: no sister list, one internal link to /our-sites", () => {
   // Paused sites (owner, 2026-12-09) are not linked: their Vercel project answers 503.
   assert.match(page, /const PAUSED: readonly string\[\] = \["wax"\]/);
   assert.match(page, /\.filter\(\(s\) => !PAUSED\.includes\(s\.id\)\)/);
-  assert.doesNotMatch(page, /sponsored|nofollow|affiliateUrl|revalidate/);
+  // One site per game (owner, 2026-12-28): links between our own sites are for people; Google does not count them.
+  assert.match(page, /href=\{s\.url\} rel="noopener nofollow"/);
+  assert.doesNotMatch(page, /sponsored|affiliateUrl|revalidate/);
 });

@@ -25,14 +25,14 @@ export function FamilyCluster({ market }: { market: MarketCode }) {
             {item.image ? <img src={item.image} alt={item.title} className="h-16 w-16 shrink-0 object-contain" loading="lazy" /> : null}
             <div className="min-w-0 text-sm">
               <div className="text-xs text-subtle">{site.name}</div>
-              <a href={item.url} rel="noopener" className="line-clamp-2 font-semibold">{item.title}</a>
+              <a href={item.url} rel="noopener nofollow" className="line-clamp-2 font-semibold">{item.title}</a>
               <div><span className="price font-bold">{familyMoney(item.cents, item.currency)}</span> <span className="text-xs text-subtle">at {item.store}</span></div>
               <div className="text-xs text-muted">{tileNote(item)}</div>
             </div>
           </li>
         ))}
       </ul>
-      {more ? <p className="mt-2 text-sm"><a href={more} rel="noopener" className="font-semibold">More deals on Compare Empire →</a></p> : null}
+      {more ? <p className="mt-2 text-sm"><a href={more} rel="noopener nofollow" className="font-semibold">More deals on Compare Empire →</a></p> : null}
     </section>
   );
 }
