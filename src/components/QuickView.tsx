@@ -3,7 +3,9 @@
 // QuickViewHost; the first one mounted leads: it listens (capture phase, so
 // next/link sees the click as handled) for plain left clicks on a[data-qv]
 // and opens the dialog. Modified clicks, middle clicks and new tabs follow
-// the link. The open product is in the URL (?view=<slug>, a pushed history
+// the link. Order (owner, 2026-12-28): photo, name and cheapest price on the left;
+// eBay's listings, the price history, then the store rows on the right; a phone
+// stacks them in that order. The open product is in the URL (?view=<slug>, a pushed history
 // entry), so Back closes it and a shared link opens it.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -13,13 +15,14 @@ import { price } from "@/lib/format";
 import { marketFromPath } from "@/lib/market-client";
 import { isMarket, MARKETS, type MarketCode } from "@/lib/markets";
 import { quickViewFile, viewParam, withView, type QuickViewData } from "@/lib/quickview";
-import { AlsoCheck, EbayListings, OfferRowItem, PinnedMarkets, ebayBeatsBest, ebayPin, type PinnedLink } from "./OfferRows";
+import { AlsoCheck, EbayListingTiles, OfferRowItem, PinnedMarkets, ebayBeatsBest, ebayPin, type PinnedLink } from "./OfferRows";
 import { retailer } from "@/lib/retailers";
 import { bestPriceHint } from "@/lib/best-tag";
 import EbayText from "./ebay/EbayText";
 import ProductThumb from "./ProductThumb";
 import SpecHighlights from "./SpecHighlights";
 import OutboundLink from "./OutboundLink";
+import QuickHistory from "./QuickHistory";
 import PriceAlert from "./PriceAlert";
 import ShareButton from "./ShareButton";
 
@@ -147,6 +150,25 @@ function Controller() {
   return open ? createPortal(<Dialog key={`${open.market}/${open.slug}`} target={open} />, document.body) : null;
 }
 
+/** The headline price and who asks it: eBay when its new listing wears the table's "Best price", else the row the product page's headline
+ *  reads (lib/price-rules.ts: body-only new, else used, else a kit, labelled). */
+function CheapestLine({ data, market }: { data: QuickViewData; market: MarketCode }) {
+  const from = data.from;
+  if (!from) return <p className="mt-1 text-xs text-subtle">No live price in {MARKETS[market].name} yet</p>;
+  const eb = from.what === "new" && ebayBeatsBest(data.ebay?.listings[0], data.rows) ? data.ebay!.listings[0] : null;
+  const row = data.rows.find((r) => r.inStock && r.price === from.price && r.kit === (from.what === "kit") && (from.what === "used" ? r.condition !== "New" : r.condition === "New"));
+  const ebRow = data.ebay?.listings.find((r) => r.inStock && r.price === from.price);
+  const store = eb ? data.ebay!.name : (row?.name ?? (ebRow ? data.ebay!.name : null));
+  return (
+    <p className="mt-1 text-sm">
+      <span className="text-xs text-subtle">{from.what === "new" ? "Cheapest new " : from.what === "used" ? "Cheapest used " : "Cheapest kit "}</span>
+      <span className={`price text-xl font-bold ${from.what === "new" ? "text-buy" : ""}`}>{price(eb ? eb.price : from.price, data.currency)}</span>
+      {store && <span className="font-semibold"> {store}</span>}
+      {from.label && <span className="block text-xs text-subtle">{from.label}; no body-only price today</span>}
+    </p>
+  );
+}
+
 const FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])';
 
 function Dialog({ target }: { target: Target }) {
@@ -225,9 +247,7 @@ function Dialog({ target }: { target: Target }) {
   const m = target.market;
   const href = data?.href ?? target.href;
   const name = data?.name ?? target.name ?? "";
-  // The same headline as the product page (lib/price-rules.ts): body-only new, else used, else a kit, labelled.
-  const from = data?.from ?? null;
-  const stores = new Set(data?.rows.map((r) => r.retailer)).size + (data?.ebay?.listings.length ? 1 : 0);
+  const search = data?.ebay?.all ?? data?.ebay?.search ?? null;
   const goFull = (e: React.MouseEvent) => {
     if (!href || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -251,7 +271,7 @@ function Dialog({ target }: { target: Target }) {
         aria-modal="true"
         aria-labelledby="qv-title"
         onKeyDown={onKey}
-        className="qv-panel relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-2xl sm:max-h-[88vh] sm:max-w-3xl sm:rounded-2xl"
+        className="qv-panel relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-2xl sm:max-h-[88vh] sm:max-w-5xl sm:rounded-2xl"
       >
         <div aria-hidden className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-line sm:hidden" />
         <button ref={closeBtn} type="button" onClick={closeQuickView} aria-label="Close" className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-line bg-surface text-muted hover:bg-raised hover:text-fg">
@@ -259,30 +279,16 @@ function Dialog({ target }: { target: Target }) {
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>
         </button>
-        <div className="flex flex-col gap-5 overflow-y-auto overscroll-contain px-4 pb-5 pt-3 sm:px-6 sm:pt-6">
-          <header className="flex items-start gap-3 pr-10 sm:gap-4">
-            <ProductThumb slug={target.slug} alt="" className="w-28 shrink-0 border border-line sm:w-40" />
-            <div className="min-w-0">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:grid lg:grid-cols-[280px_minmax(0,1fr)]">
+          <header className="flex items-start gap-3 border-b border-line px-4 pb-4 pr-14 pt-3 sm:gap-4 sm:px-6 sm:pr-16 sm:pt-6 lg:block lg:border-b-0 lg:border-r lg:pr-6">
+            <ProductThumb slug={target.slug} alt="" className="w-28 shrink-0 border border-line lg:w-full" />
+            <div className="min-w-0 lg:mt-4">
               {data && <p className="text-xs font-medium text-subtle">{data.brandName}</p>}
-              <h2 id="qv-title" className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">
+              <h2 id="qv-title" className="break-words text-lg font-extrabold leading-tight tracking-tight lg:text-xl">
                 {name || <span className="inline-block h-5 w-40 animate-pulse rounded bg-raised" />}
               </h2>
+              {data ? <CheapestLine data={data} market={m} /> : !failed && <span aria-hidden className="mt-1.5 block h-7 w-36 animate-pulse rounded bg-raised" />}
               {data && <p className="mt-1 text-xs text-muted">{data.subline}</p>}
-              {data && <ShareButton title={data.name} path={data.href} text={data.share} className="mt-2" />}
-              {data && (
-                <p className="mt-2 text-sm">
-                  {from ? (
-                    <>
-                      <span className="text-xs text-subtle">{from.what === "new" ? "New from " : from.what === "used" ? "Used from " : "Kit from "}</span>
-                      <span className={`price text-xl font-bold ${from.what === "new" ? "text-buy" : ""}`}>{price(from.price, data.currency)}</span>
-                      <span className="text-xs text-subtle"> · {stores} store{stores === 1 ? "" : "s"}</span>
-                      {from.label && <span className="block text-xs text-subtle">{from.label}; no body-only price today</span>}
-                    </>
-                  ) : (
-                    <span className="text-xs text-subtle">No live price in {MARKETS[m].name} yet</span>
-                  )}
-                </p>
-              )}
               {data && (data.rrp || data.usedTypical || data.lowestUsed) ? (
                 <p className="mt-1 flex flex-wrap gap-x-3 text-xs text-muted">
                   {data.rrp ? (
@@ -304,46 +310,47 @@ function Dialog({ target }: { target: Target }) {
             </div>
           </header>
 
+          <div className="flex min-w-0 flex-col gap-5 px-4 py-5 sm:px-6">
           {failed ? (
-            <p className="card p-4 text-sm text-muted">
+            <p className="card p-4 text-sm text-muted lg:mr-10">
               Couldn&apos;t load the prices. {href ? <Link href={href} onClick={goFull}>Open the product page</Link> : null}
             </p>
           ) : !data ? (
             <div className="flex flex-col gap-3" aria-busy="true" aria-label="Loading prices">
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2 pt-9 sm:grid-cols-4">
                 {[0, 1, 2, 3].map((i) => (
-                  <div key={i} className="h-20 animate-pulse rounded-xl bg-raised" />
+                  <div key={i} className="h-28 animate-pulse rounded-lg bg-raised max-sm:[&:nth-child(n+3)]:hidden" />
                 ))}
               </div>
+              <div className="h-[150px] animate-pulse rounded-lg bg-raised" />
               {[0, 1, 2].map((i) => (
                 <div key={i} className="h-16 animate-pulse rounded-xl bg-raised" />
               ))}
             </div>
           ) : (
             <>
-              <SpecHighlights items={data.highlights} compact />
-              {/* eBay's priced listings lead (2026-12-02: the affiliate listings sit at the point of decision, above the
-                  store rows, instead of below them after the price alert). */}
-              {data.ebay && (
+              {/* eBay first (owner, 2026-12-28: "at the very, very top of the quick view"): the stored listings, or the slim tagged search. */}
+              {data.ebay && (data.ebay.listings.length > 0 || search) && (
                 <section aria-label={`On ${data.ebay.name}`} className="flex flex-col gap-2">
-                  <h3 className="font-bold">On {data.ebay.name}</h3>
-                  {data.ebay.listings.length > 0 && <EbayListings listings={data.ebay.listings} product={data.slug} placement="quickview-ebay" />}
+                  <div className="flex min-h-8 items-center gap-2 lg:pr-10">
+                    <h3 className="font-bold">{data.ebay.name}</h3>
+                    <span className="text-xs text-muted">{data.ebay.listings.length > 0 ? "Ad · live listings" : "Ad"}</span>
+                    {search && (
+                      <OutboundLink href={search.href} retailer={search.retailer} product={data.slug} placement="qv-ebay-all" className="ml-auto whitespace-nowrap py-1.5 text-sm font-semibold">
+                        Search eBay →
+                      </OutboundLink>
+                    )}
+                  </div>
+                  {data.ebay.listings.length > 0 && <EbayListingTiles listings={data.ebay.listings} product={data.slug} placement="quickview-ebay" />}
                   {(data.ebay.used || data.ebay.sold) && (
                     <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                       {data.ebay.used && <EbayText link={data.ebay.used} product={data.slug} placement="qv-ebay-used">{data.ebay.used.label}</EbayText>}
                       {data.ebay.sold && <EbayText link={data.ebay.sold} product={data.slug} placement="qv-ebay-sold">{data.ebay.sold.label}</EbayText>}
                     </p>
                   )}
-                  {data.ebay.all && (
-                    <div className="text-right">
-                      <OutboundLink href={data.ebay.all.href} retailer={data.ebay.all.retailer} product={data.slug} placement="qv-ebay-all" className={data.ebay.all.paid ? "btn-buy" : "btn-ghost"}>
-                        {data.ebay.all.cta}
-                      </OutboundLink>
-                      {data.ebay.all.paid && <p className="mt-0.5 text-[10px] text-subtle">Paid link</p>}
-                    </div>
-                  )}
                 </section>
               )}
+              <QuickHistory slug={data.slug} market={m} />
               <section aria-labelledby="qv-prices">
                 <div className="mb-2 flex items-baseline justify-between gap-3">
                   <h3 id="qv-prices" className="font-bold">
@@ -371,12 +378,15 @@ function Dialog({ target }: { target: Target }) {
                 )}
                 {data.mounts > 1 && <p className="mt-2 text-[11px] text-subtle">Made in {data.mounts} mount versions: check the version before you buy.</p>}
               </section>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap items-start gap-2">
                 <PriceAlert slug={data.slug} kind={data.kind} market={m} newPrice={lowRow(data.rows, true)} usedPrice={lowRow(data.rows, false)} />
+                <ShareButton title={data.name} path={data.href} text={data.share} />
               </div>
-              <p className="text-[11px] text-subtle">eBay links are ads. The stores are sorted by price, cheapest in-stock first; commission never changes the store order.</p>
+              <SpecHighlights items={data.highlights} compact />
+              <p className="text-xs text-subtle">eBay links are ads. The stores are sorted by price, cheapest in-stock first; commission never changes the store order.</p>
             </>
           )}
+          </div>
         </div>
         {href && (
           <div className="shrink-0 border-t border-line bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-6">

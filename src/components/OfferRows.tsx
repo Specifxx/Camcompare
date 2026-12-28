@@ -151,6 +151,26 @@ export function EbayListings({ listings, product, placement }: { listings: Offer
   );
 }
 
+/** The quick view's eBay block (owner, 2026-12-28): the same stored listings as EbayListings, cheapest first, as one sideways row of
+ *  tiles, up to eight. eBay's listings carry no photo in our data, so a tile claims none. */
+export function EbayListingTiles({ listings, product, placement }: { listings: OfferRow[]; product: string; placement: string }) {
+  return (
+    <ul className="flex gap-2 overflow-x-auto pb-1">
+      {listings.slice(0, 8).map((o) => (
+        <li key={o.id} className="w-[150px] shrink-0 lg:w-[calc((100%-1.5rem)/4)]">
+          <OutboundLink href={o.href} retailer={o.retailer} product={product} placement={placement} className="flex h-full min-h-[104px] flex-col rounded-lg border border-line p-3 text-fg no-underline hover:border-accent hover:no-underline">
+            <span className="text-xs font-semibold">{o.condition}{o.kit ? " · with lens" : ""}</span>
+            <span className="price mt-1 text-lg font-bold leading-6">{price(o.price, o.currency)}</span>
+            <span className="text-xs text-muted">incl. postage</span>
+            {o.stale ? <span className="text-xs text-muted">Last known price{o.seenAt ? <> · <LastCheckedAgo at={o.seenAt} /></> : null}</span> : null}
+            {o.seller && <span className="mt-auto truncate pt-1.5 text-xs text-muted">{o.seller}</span>}
+          </OutboundLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * Stores whose price we can't show yet (Amazon until its API opens, eBay
  * until its keys are set): a tagged link each, apart from the priced rows,
