@@ -24,7 +24,7 @@ export default function OurSites() {
       <ul className="divide-y divide-line rounded-xl border border-line">
         {sites.map((s) => (
           <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
-            <a href={s.url} rel="noopener" className="font-semibold text-fg">
+            <a href={s.url} rel="noopener nofollow" className="font-semibold text-fg">
               {s.name}
             </a>
             <span className="text-muted">{s.label}</span>
@@ -32,7 +32,7 @@ export default function OurSites() {
         ))}
       </ul>
       <p>
-        <a href={NETWORK_PAGE} rel="noopener">Every Compare Empire site →</a>
+        <a href={NETWORK_PAGE} rel="noopener nofollow">Every Compare Empire site →</a>
       </p>
     </div>
   );
