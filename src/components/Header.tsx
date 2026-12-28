@@ -212,13 +212,14 @@ export default function Header({ nav, sale = null }: { nav: NavData; sale?: { pa
         </nav>
         <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 xl:flex-none">
           <SearchBox market={m} />
+          {/* The cart list (components/cart, owner 2026-11-06): every width, with its count. It arrives after the page does, so it stands left of everything a
+              thumb may be aiming at: on the right it pushed the Premium button 48px sideways (2026-12-26). */}
+          <CartHeaderLink className="shrink-0 text-muted hover:text-fg" />
           <MarketSwitcher current={m} />
           {/* Premium (owner, 2026-12-25: a drop-down with every feature, on every site): here from xl, in the phone menu below it. The row is wider
               than the page from xl so that Premium fits beside the search. */}
           <PremiumMenu region={m} className="hidden xl:block" />
           <AccountHeaderLink />
-          {/* The cart list (components/cart, owner 2026-11-06): every width, with its count. */}
-          <CartHeaderLink className="shrink-0 text-muted hover:text-fg" />
           <button type="button" aria-expanded={menu} aria-controls="phone-menu" data-bn-menu aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu(!menu)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-muted xl:hidden">
             <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
               {menu ? <path d="M3 3l10 10M13 3 3 13" /> : <path d="M2 4h12M2 8h12M2 12h12" />}
