@@ -259,8 +259,6 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
         </div>
       </Hero>
 
-      <HomeStory market={m} wanted={wanted} place={PLACE[m]} />
-
       {featured.length > 0 && (
         <section aria-labelledby="blog-title">
           <SectionHeading id="blog-title" eyebrow="From the blog" title="Best of 2026, with today's prices" href="/guides" link="All posts and guides" />
@@ -472,6 +470,10 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
       </section>
 
       <InlineAds />
+
+      {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+          main focus (owner, 2026-12-29). */}
+      <HomeStory market={m} wanted={wanted} place={PLACE[m]} />
 
       {/* The site's own star score and approved reviews (owner, 2026-11-03), loaded in the browser; nothing until there is a rating. */}
       <SiteReviews />
