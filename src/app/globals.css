@@ -550,7 +550,7 @@ html[data-bottomnav] [data-dock-stack] { translate: 0 calc(-1 * var(--bn-space) 
 .hero-full .way { display: flex; align-items: center; font-weight: 600; color: rgb(var(--c-fg)); transition: background-color 0.16s ease; }
 .hero-full .way-icon { display: grid; place-items: center; flex: none; }
 .hero-full .hero-in { align-items: center; text-align: center; padding-top: clamp(1.5rem, 4svh, 3.5rem) !important; padding-bottom: clamp(1.25rem, 3svh, 2.5rem) !important; z-index: 5; }
-.hero-full .hero-in:has([aria-expanded="true"]) { z-index: 30; }
+.hero-full .hero-in:has([aria-expanded="true"]) { z-index: 20; }
 .hero-full .hero-h1 { font-weight: 750 !important; font-size: clamp(2.35rem, 6.2vw, 5rem) !important; line-height: 1 !important; max-width: 17ch; text-wrap: balance; }
 .hero-full .hero-h1.hero-h1-long { font-size: clamp(2rem, 4.4vw, 3.6rem) !important; max-width: 24ch; }
 .hero-full .hero-sub { margin-top: 1rem; }
