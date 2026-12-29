@@ -61,7 +61,7 @@ A launch can also bring more used copies onto the market, as owners sell to fund
 
 ### The new model
 
-A newly launched camera may not be discounted for some time, and popular models can be on back order. The first discounts may come with a maker promotion or a sale season. If you don't need the newest features, the previous model at a reduced price can be better value. Use [compare](/compare) to see what the newer one actually adds.
+A newly launched camera may not be discounted for some time, and popular models can be on back order. The first discounts may come with a maker promotion or a sale season. If you don't need the newest features, the previous model at a reduced price can be better value. Use [compare](/compare) to see what the newer one actually adds. We measured how far five replaced cameras had fallen in [when to buy a camera in 2027](/guides/when-to-buy-a-camera-2027).
 
 ## Sale seasons
 

@@ -870,3 +870,6 @@ html[data-wall="list"] .cam-cell .cam-card { flex: 1; min-width: 0; }
 .more-row[data-open] > :first-child { flex-wrap: wrap; overflow: visible; margin-inline: 0 !important; padding-inline: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
 .more-row[data-open] > .more-btn { margin-top: .625rem; }
 .more-row[data-open] > .more-btn svg { transform: rotate(180deg); }
+
+/* Scroll-driven blocks in guides (src/styles/story.css) take the site's own colours. */
+.st { --st-accent: rgb(var(--c-accent)); --st-page: rgb(var(--c-bg)); }

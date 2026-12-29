@@ -8,6 +8,7 @@
 //                                               the same cards, chosen from the catalog by today's US new price
 //   [[specs:slug,slug,...|key+key+...]]         a spec table from the maker's sheets (keys from SPEC_GROUPS)
 //   [[deals:n=8]]                               today's biggest US bargains against the launch RRP (DealsView rules)
+//   [[story:name]]                              a scroll-driven block from src/lib/guide-stories.ts
 //   {{price:slug}}  {{used:slug}}  {{count:drone}}   inline
 //
 // A product nobody prices yet (or not yet published) still shows its specs,

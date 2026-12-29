@@ -5,6 +5,7 @@ import OutboundLink from "@/components/OutboundLink";
 import ProductThumb from "@/components/ProductThumb";
 import QuickViewHost from "@/components/QuickView";
 import { affiliateUrl, isPaid, subId } from "@/lib/affiliate";
+import { STORIES } from "@/lib/guide-stories";
 import { price } from "@/lib/format";
 import { anyCamera, args, HOME, inline, pickRow, segments, specDefs, topSlugs, type PickRow } from "@/lib/guide-blocks";
 import { guideHtml } from "@/lib/guides";
@@ -40,6 +41,7 @@ export default function GuideBody({ slug, body }: { slug: string; body: string }
             </div>
           ) : null;
         }
+        if (s.block === "story") return STORIES[s.arg] ? <div key={i} dangerouslySetInnerHTML={{ __html: STORIES[s.arg] }} /> : null;
         return null;
       })}
       <QuickViewHost />
