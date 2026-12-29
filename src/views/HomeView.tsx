@@ -9,6 +9,8 @@ import SearchBox from "@/components/SearchBox";
 import DealVotes from "@/components/community/DealVotes";
 import DealFeed, { type FeedRow } from "@/components/home/DealFeed";
 import JustAnnounced from "@/components/releases/JustAnnounced";
+import { HomeStory, heroTries } from "@/components/home/HomeStory";
+import { SearchTries } from "@/components/home/SearchTries";
 import { Hero, HeroHand, WaysIn } from "@/components/home/Hero";
 import Freshness from "@/components/home/Freshness";
 import MakersNote from "@/components/home/MakersNote";
@@ -241,6 +243,7 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
         <AnswerLine text={wantedLine(wanted, m, generatedAt)} className="hero-sub" />
         <div className="mx-auto mt-5 w-full max-w-2xl text-left">
           <SearchBox market={m} variant="hero" placeholder={`Search ${all.length.toLocaleString("en-US")} cameras & lenses`} />
+          <SearchTries words={heroTries()} />
         </div>
         <p className="mt-3 text-sm text-muted">
           Not sure what to get? <Link href={marketPath(m, "/finder")} prefetch={false} className="font-semibold">Let us help you choose</Link>
@@ -255,6 +258,8 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
           <MarketChips current={m} />
         </div>
       </Hero>
+
+      <HomeStory market={m} wanted={wanted} place={PLACE[m]} />
 
       {featured.length > 0 && (
         <section aria-labelledby="blog-title">

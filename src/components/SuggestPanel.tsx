@@ -64,9 +64,10 @@ function interrupted(): boolean {
   });
 }
 
-/** One of the page's own buy buttons (the best price's, a price row's) lies in this box of the screen: those links earn more than this. */
+/** One of the page's own buy buttons (the best price's, a price row's) lies in this box of the screen: those links earn more than this. So
+ *  does the home page's scroll story (.ps-scene): its prices are the point of it, and the card opens right after. */
 function buyButtonIn(left: number, top: number, bottom: number): boolean {
-  return [...document.querySelectorAll<HTMLElement>('a[target="_blank"]')].some((a) => {
+  return [...document.querySelectorAll<HTMLElement>('a[target="_blank"], .ps-scene')].some((a) => {
     if (a.closest(".sfy")) return false;
     const r = a.getBoundingClientRect();
     if (r.width < 52 || r.height < 30 || r.bottom <= top || r.top >= bottom || r.right <= left) return false;
