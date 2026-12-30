@@ -1,23 +1,24 @@
 "use client";
 // A product's price history, like camelcamelcamel: lowest new and used per
 // day, recorded (solid) and from archived store pages (dashed, hollow dots),
-// ranges 1M–All, a crosshair tooltip with the store and the day, the range's
+// ranges 1D to All (HistoryRanges.tsx: past 7 days is Premium's), a crosshair tooltip with the store and the day, the range's
 // lowest / typical / highest, and "Is this a good price?".
 // The data is a static file per product and market (public/history/…,
 // scripts/build-history-data.ts, lib/history-chart.ts) fetched after the page
 // renders, so the product page's HTML carries none of it.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import HistoryChart, { type ChartSeries } from "@/components/HistoryChart";
+import { changeText, HistoryRanges } from "@/components/HistoryRanges";
 import { price } from "@/lib/format";
-import { decodeHistory, historyJsonPath, type ChartToday, type HistoryJson } from "@/lib/history-chart";
+import { decodeHistory, fullHistoryPath, historyJsonPath, lastDays, type ChartToday, type HistoryJson, type WeekJson } from "@/lib/history-chart";
 import type { Currency, MarketCode } from "@/lib/markets";
 import type { ChartDay } from "@/lib/offers";
-import { inRange, priceVerdict, RANGES, RANGE_DAYS, seriesStats, type RangeKey } from "@/lib/value";
+import { seriesStats } from "@/lib/value";
 
 const COLORS = { new: "rgb(var(--c-accent))", used: "rgb(var(--c-win))" } as const;
 const fmtDay = (d: string) => new Date(Date.parse(d)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-type Data = { currency: Currency; days: ChartDay[]; today: ChartToday };
+type Data = { currency: Currency; days: ChartDay[]; today: ChartToday } & Pick<WeekJson, "v" | "r" | "f">;
 
 /**
  * Opens the page's "Track this price" form (components/PriceAlert.tsx) and
@@ -36,49 +37,27 @@ function openTracker(e: React.MouseEvent) {
 
 export default function PriceHistory({ slug, market, currency }: { slug: string; market: MarketCode; currency: Currency }) {
   const [data, setData] = useState<Data | null | "none">(null);
-  const [range, setRange] = useState<RangeKey | null>(null);
   useEffect(() => {
     let live = true;
     fetch(historyJsonPath(market, slug))
-      .then((r) => (r.ok ? (r.json() as Promise<HistoryJson>) : null))
-      .then((j) => live && setData(j ? decodeHistory(j) : "none"))
+      .then((r) => (r.ok ? (r.json() as Promise<WeekJson>) : null))
+      .then((j) => live && setData(j ? { ...decodeHistory(j), v: j.v, r: j.r, f: j.f } : "none"))
       .catch(() => live && setData("none"));
     return () => {
       live = false;
     };
   }, [slug, market]);
 
-  const last = data && data !== "none" ? (data.days[data.days.length - 1]?.day ?? data.today.day) : "";
-  const first = data && data !== "none" ? (data.days[0]?.day ?? last) : "";
-  const spanDays = last ? (Date.parse(last) - Date.parse(first)) / 86400_000 : 0;
-  // Ranges the data reaches into; the default is the shortest that shows it all, up to a year.
-  const offered = RANGES.filter((r, i) => r === "All" || i === 0 || RANGE_DAYS[RANGES[i - 1]] < spanDays);
-  const r: RangeKey = range ?? (RANGES.find((k) => k !== "All" && RANGE_DAYS[k] >= spanDays) ?? "1Y");
-  const shown = useMemo(() => (data && data !== "none" ? inRange(data.days, r, last) : []), [data, r, last]);
-
   // Its own key: without it React turns this box into the chart, and the browser counts that as the page moving.
   if (data === null) return <div key="loading" className="h-[592px] animate-pulse rounded-lg bg-raised/60 sm:h-[552px]" aria-busy="true" aria-label="Loading price history" />;
-  if (data === "none" || data.days.filter((d) => d.new !== undefined || d.used !== undefined).length < 2)
+  if (data === "none" || (data.days.length < 2 && data.r < 2))
     return <p className="text-sm text-muted">Price history starts the day we first price this product here; a chart appears after the second day.</p>;
 
   const cur = data.currency ?? currency;
-  const series: ChartSeries[] = (["new", "used"] as const)
-    .map((k) => ({
-      key: k,
-      label: k === "new" ? "Lowest new" : "Lowest used",
-      color: COLORS[k],
-      points: shown.filter((d) => d[k] !== undefined).map((d) => ({ day: d.day, v: d[k]!, at: k === "new" ? d.newAt : d.usedAt, archived: d.archived })),
-    }))
-    .filter((s) => s.points.length);
-  const hasArchived = shown.some((d) => d.archived);
   const field: "new" | "used" = data.today.new !== null ? "new" : "used";
   const today = field === "new" ? data.today.new : data.today.used;
   const todayAt = field === "new" ? data.today.newAt : data.today.usedAt;
-  const verdict = priceVerdict(data.days, today, field, last);
-  const from = r === "All" ? first : (() => {
-    const f = new Date(Date.parse(last) - RANGE_DAYS[r] * 86400_000).toISOString().slice(0, 10);
-    return f < first ? first : f;
-  })();
+  const verdict = data.v;
   const tone = {
     good: "border-buy/40 bg-buy-soft",
     fair: "border-line bg-raised/50",
@@ -106,21 +85,40 @@ export default function PriceHistory({ slug, market, currency }: { slug: string;
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Range">
-        {offered.map((k) => (
-          <button
-            key={k}
-            type="button"
-            onClick={() => setRange(k)}
-            aria-pressed={k === r}
-            className={`rounded-md px-2.5 py-1 text-xs font-semibold ${k === r ? "bg-accent text-accent-fg" : "bg-raised text-muted hover:text-fg"}`}
-          >
-            {k}
-          </button>
-        ))}
-      </div>
+      <HistoryRanges<HistoryJson> recorded={data.r} since={data.f} src={fullHistoryPath(market, slug)}>
+        {(n, full) => <Chart all={full ? decodeHistory(full).days : data.days} n={n} cur={cur} shopsOnly={!!full} />}
+      </HistoryRanges>
+    </div>
+  );
+}
 
-      <HistoryChart series={series} currency={cur} from={from} to={last} label={`Lowest new and used price per day, ${r === "All" ? "all history" : `last ${r}`}`} />
+/** The chart, its key and the lowest, typical and highest of the last `n` days. */
+function Chart({ all, n, cur, shopsOnly }: { all: ChartDay[]; n: number; cur: Currency; shopsOnly: boolean }) {
+  const last = all[all.length - 1]?.day ?? "";
+  const shown = last ? lastDays(all, n, last) : [];
+  const from = shown[0]?.day ?? last;
+  const label = n === Infinity ? "All history" : n === 1 ? "Last day" : `Last ${n} days`;
+  const series: ChartSeries[] = (["new", "used"] as const)
+    .map((k) => ({
+      key: k,
+      label: k === "new" ? "Lowest new" : "Lowest used",
+      color: COLORS[k],
+      points: shown.filter((d) => d[k] !== undefined).map((d) => ({ day: d.day, v: d[k]!, at: k === "new" ? d.newAt : d.usedAt, archived: d.archived })),
+    }))
+    .filter((s) => s.points.length);
+  if (!series.length || from === last) return <p className="py-4 text-sm text-muted">No second price in these days to draw a line.</p>;
+  const hasArchived = shown.some((d) => d.archived);
+  const lead = series[0];
+  const change = lead.points.length > 1 ? changeText(lead.points[0].v, lead.points[lead.points.length - 1].v, Math.round((Date.parse(last) - Date.parse(lead.points[0].day)) / 86_400_000)) : "";
+  return (
+    <div className="flex flex-col gap-3">
+      {change && (
+        <p className="text-sm text-muted">
+          {lead.label}: {change}
+          {shopsOnly && ". Shops only: eBay is left out of the longer ranges."}
+        </p>
+      )}
+      <HistoryChart series={series} currency={cur} from={from} to={last} label={`Lowest new and used price per day, ${label.toLowerCase()}`} />
 
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
         {series.map((s) => (
@@ -144,7 +142,7 @@ export default function PriceHistory({ slug, market, currency }: { slug: string;
         <caption className="sr-only">Lowest, typical and highest price in the range shown</caption>
         <thead>
           <tr className="border-b border-line text-left text-xs text-subtle">
-            <th scope="col" className="py-1 pr-2 font-semibold">{r === "All" ? "All history" : `Last ${r}`}</th>
+            <th scope="col" className="py-1 pr-2 font-semibold">{label}</th>
             <th scope="col" className="py-1 pr-2 font-semibold">Lowest</th>
             <th scope="col" className="py-1 pr-2 font-semibold">Typical</th>
             <th scope="col" className="py-1 font-semibold">Highest</th>
