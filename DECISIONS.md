@@ -3203,3 +3203,19 @@ have that there. Yeah, have the same format, please."
 - The listings are the quick view's own blocks and data: no new call to eBay, never a price row, a rank or "the cheapest".
 - Unchanged: addresses, titles, the h1, JSON-LD, the order of the price rows.
 - `tests/item-page-order.test.ts`.
+
+## 2026-12-30 · Premium opens at once, a dashboard anyone can see, and a 7-day trial (owner)
+
+"if I hover over it, it should have the drop down, yes, but if I click on it, it should take me to the page"; "Let's give people a 7-day trial ...
+we can just say like $0 today"; "a premium dashboard that even non-premium users can see ... a really cool scroll animation"; "it just says my
+watches. It doesn't have any details there."
+
+- The header's Premium is a plain link to `/premium` for everyone. A mouse over it still shows the list; a visitor's Silver lines there open that
+  feature on the dashboard, which says what it does and how to get it.
+- `/premium` opens with the trial button, then every feature with its icon, then the scroll show (`components/plans/PremiumShow.tsx`): one feature
+  at a time on a still stage, moved by opacity and transform (soft focus on a computer only), drawn plainly under reduced motion. Its figures are the shops' own prices.
+- The trial is 7 days, card required, one per person, on Silver and Gold, given by RiftCompare's shared checkout, which also tells us when an
+  account has had it. This replaces "no trials" (11 December).
+- Locked controls lead straight to `/premium`. The signed-out alerts page says what alerts do, what is free and both ways in. One line about
+  Premium follows a set alert (and the deals list, where there is one). No new pop-up.
+- The collection is free, so it is no longer sold as a Premium feature. `tests/premium-open.test.ts`.
