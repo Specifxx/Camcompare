@@ -1,5 +1,6 @@
 "use client";
 // The visitor's membership as this browser knows it, the header link, the account page and the no-pop-up gate (one file, client only).
+import { CheckInDot, DayBar } from "@/components/plans/DayBar";
 import { useEffect, useState, type ReactNode } from "react";
 import { emailSignInLink, codeFromHash, openBilling, readStored, refreshPremium, signInWithCode, trackPremium, untilLine, writeStored, type StoredPremium } from "@/lib/premium-member";
 import { PremiumMenu } from "./plans/PremiumMenu";
@@ -34,7 +35,7 @@ export function AccountHeaderLink() {
   const p = usePremium();
   const inside = p.status === "member" || p.status === "free";
   const look = "h-9 min-w-9 shrink-0 items-center justify-center gap-1 rounded-full border border-accent px-2.5 py-1 text-sm font-semibold text-fg transition hover:bg-accent hover:text-white";
-  if (inside) return <a href="/account" className={`inline-flex ${look}`}>Account</a>;
+  if (inside) return <a href="/account" className={`inline-flex ${look}`}>Account<CheckInDot pin /></a>;
   return (
     <>
       <PremiumMenu compact className="xl:hidden" />
@@ -92,6 +93,7 @@ export function AccountPanel() {
       <p>
         Signed in as <strong>{p.info.who || "your account"}</strong>. {member ? <>You have <strong>{TIER_NAME[p.info.level ?? "silver"]}</strong>{p.info.until ? ` until ${untilLine(p.info.until)}` : ""}.</> : "You're on Bronze, the free plan."}
       </p>
+      <DayBar place="account" className="pl-daily-gap" />
       <div className="my-4 flex flex-wrap gap-2.5">
         <a className="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 font-semibold bg-accent text-white" href="/premium">{member ? "Your tools and plans" : "See the plans"}</a>
         {billed && (
