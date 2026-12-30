@@ -9,9 +9,15 @@
 //   t  today's lowest new and used, [price, store index] (Amazon left out, as in history)
 //   p  [day, new, used, new store, used store, archived 0/1], oldest first;
 //      a missing value is null
+//   v  "Is this a good price?", worked out at build from the whole record (lib/value.ts priceVerdict)
+//   r  days the full file spans, f its first day (0 and null when there is none)
+// This file carries the last 7 days only, whoever asks (lib/history-access.ts, owner 2026-12-30). The full series is a second file,
+// fullHistoryPath, fetched by a Premium member's browser: the shops' own prices only (data/gold/store-history.json and the archived
+// copies of the shops' pages), because the daily record's lowest price can be an eBay one and eBay's terms do not let it be sold.
 // Client-safe.
 import type { Currency } from "./markets";
 import type { ChartDay } from "./offers";
+import type { PriceVerdict } from "./value";
 
 export type HistoryJson = {
   c: Currency;
@@ -19,8 +25,31 @@ export type HistoryJson = {
   t: { d: string; n: [number, number] | null; u: [number, number] | null };
   p: [string, number | null, number | null, number | null, number | null, 0 | 1][];
 };
+/** The free file: a week of days, the verdict, and what the full file holds. */
+export type WeekJson = HistoryJson & { v: PriceVerdict; r: number; f: string | null };
 
 export const historyJsonPath = (market: string, slug: string) => `/history/${market}/${slug}.json`;
+export const fullHistoryPath = (market: string, slug: string) => `/history/full/${market}/${slug}.json`;
+
+const isoOf = (n: number) => new Date(n * 86_400_000).toISOString().slice(0, 10);
+
+/** The shops' own series (data/gold/store-history.json change-points: [day, cheapest new price or null, shops]) as one row a day. */
+export function storeDays(points: readonly (readonly [number, number | null, number])[] | undefined, through: number): ChartDay[] {
+  const out: ChartDay[] = [];
+  (points ?? []).forEach(([from, v], i, all) => {
+    if (v === null) return;
+    const to = i + 1 < all.length ? all[i + 1][0] - 1 : through;
+    for (let d = from; d <= to; d++) out.push({ day: isoOf(d), new: v, archived: false });
+  });
+  return out;
+}
+
+/** The days of the last `days` (a range button, lib/history-access.ts), counted back from the newest one. */
+export function lastDays(days: ChartDay[], n: number, last: string): ChartDay[] {
+  if (n === Infinity || !last) return days;
+  const from = isoOf(Math.round(Date.parse(last) / 86_400_000) - n);
+  return days.filter((d) => d.day >= from);
+}
 
 export type ChartToday = { day: string; new: number | null; newAt: string | null; used: number | null; usedAt: string | null };
 
