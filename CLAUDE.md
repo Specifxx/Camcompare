@@ -184,6 +184,8 @@ The US is the site root; the others live under `/uk`, `/eu`, `/au` and `/sg`
 **The quick view's order (owner, 2026-12-28: the listings "should be at the very, very top"):** photo, name and cheapest price on the
 left; on the right eBay's stored listings (`EbayListingTiles`), the small price history (`QuickHistory`), then the price rows, then
 alerts, share and specs. `tests/quickview-order.test.ts`.
+**Camera and lens pages the same (owner, 2026-12-30, `ItemTop.tsx`):** left photo, name, the alert; right eBay's listings, price history, the price rows. No
+best-price box (`PriceBox` is gone). `tests/item-page-order.test.ts`.
 
 ## Ads
 

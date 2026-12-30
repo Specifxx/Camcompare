@@ -3190,3 +3190,16 @@ price history data. So the site should default to a 7-day change", and a press o
   browser asks for the rest from its own CDN-cached route. The lock is on the page, like the Gold tools: the record itself is no secret.
 - **The paid ranges draw the shops' own prices only**, never eBay's or Amazon's: their terms do not let us sell their data.
 - Market index charts, a member's own collection chart and guide texts are not changed.
+
+## 2026-12-30 · The item page follows the quick view (owner)
+
+"I want that structure for our item pages as well. Right now we have the best price on the item page. I don't like that ... We don't need to
+have that there. Yeah, have the same format, please."
+
+- Left: the photo and the name, the price alert. Right: eBay, the price history, then the price rows. A
+  block with nothing in it is not drawn. A phone reads one column: product, eBay, history, alert, rows.
+- The best-price box and the jump links are gone. The one-line answer under the name stays (search and AI assistants quote it), with one link
+  down to the price rows.
+- The listings are the quick view's own blocks and data: no new call to eBay, never a price row, a rank or "the cheapest".
+- Unchanged: addresses, titles, the h1, JSON-LD, the order of the price rows.
+- `tests/item-page-order.test.ts`.

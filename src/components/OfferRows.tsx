@@ -125,33 +125,8 @@ export function OfferRowItem({ row, product, title, placement, priceNode, dense 
   );
 }
 
-/** eBay's live listings: one seller each, so apart from the dealers' rows. A stale listing (owner, 2026-12-02) shows its last-known price with its last-checked time, never the best price. */
-export function EbayListings({ listings, product, placement }: { listings: OfferRow[]; product: string; placement: string }) {
-  return (
-    <ul className="flex flex-col gap-2">
-      {listings.map((o) => (
-        <li key={o.id}>
-          <OutboundLink href={o.href} retailer={o.retailer} product={product} placement={placement} className="flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-sm text-fg no-underline hover:border-accent hover:no-underline">
-            <span className="min-w-0 truncate text-xs text-muted">
-              {o.condition}
-              {o.seller ? ` · ${o.seller}` : ""}
-              {o.tag && <span className={o.tag === "best" ? "ml-1 rounded-full bg-buy px-2 py-0.5 text-xs font-black uppercase tracking-wide text-buy-fg" : "ml-1 rounded bg-buy-soft px-1 text-xs font-semibold text-win"}>{TAG[o.tag]}</span>}
-              {o.stale && <span className="ml-1 rounded bg-line px-1 text-xs font-semibold text-muted">Stale price</span>}
-            </span>
-            {/* eBay's price is the delivered price (item + postage, lib/sources/ebay.ts): say so (mobile fixes 2026-12-02, DexCompare BUG-05). */}
-            <span className="shrink-0 text-right">
-              <span className="price block font-bold">{price(o.price, o.currency)}</span>
-              <span className="block text-[10px] font-normal text-subtle">incl. postage</span>
-              {o.stale && o.seenAt ? <span className="block text-[10px] font-normal text-subtle"><LastCheckedAgo at={o.seenAt} /></span> : null}
-            </span>
-          </OutboundLink>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** The quick view's eBay block (owner, 2026-12-28): the same stored listings as EbayListings, cheapest first, as one sideways row of
+/** eBay's stored listings in the quick view (owner, 2026-12-28) and at the top of the product page (2026-12-30): one seller each, so apart from
+ *  the dealers' rows; cheapest first, as one sideways row of
  *  tiles, up to eight. eBay's listings carry no photo in our data, so a tile claims none. */
 export function EbayListingTiles({ listings, product, placement }: { listings: OfferRow[]; product: string; placement: string }) {
   return (
@@ -277,7 +252,7 @@ export function PinnedMarkets({ links, product, placement, dense = false, classN
             </div>
             {l.price && <div className={`price shrink-0 text-right font-bold ${dense ? "text-[15px]" : "text-base"}`}>{l.price}</div>}
             {l.cart && <CartAddButton {...l.cart} className="hidden shrink-0 text-muted sm:inline-flex" />}
-            <div className={`${l.price ? (dense ? "w-[4.5rem]" : "w-20 sm:w-24") : ""} shrink-0 text-right`}>
+            <div className={`${l.price ? (dense ? "w-[4.5rem]" : "w-20 sm:w-28") : ""} shrink-0 text-right`}>
               <OutboundLink href={l.href} retailer={l.retailer} product={product} placement={`${placement}-${kind}`} className={`${retailerButtonClass(l.retailer, l.paid)} ${l.price ? "w-full" : "whitespace-nowrap"} ${dense ? "px-2" : ""}`}>
                 {l.paid && l.price ? `Buy on ${kind === "ebay" ? "eBay" : "Amazon"}` : l.cta}
                 {l.paid && l.price ? <span aria-hidden> →</span> : null}
