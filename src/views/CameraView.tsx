@@ -8,10 +8,9 @@ import { AD_SLOTS } from "@/lib/ads";
 import OffersTable from "@/components/OffersTable";
 import LowLight from "@/components/LowLight";
 import PeerRanks from "@/components/PeerRanks";
-import PriceBox from "@/components/PriceBox";
+import ItemTop, { ItemEbay } from "@/components/ItemTop";
 import OfficialLink from "@/components/OfficialLink";
 import WorldPrices from "@/components/WorldPrices";
-import PriceHistory from "@/components/PriceHistory";
 import UsedValue from "@/components/UsedValue";
 import ProductCard from "@/components/ProductCard";
 import SaveButton from "@/components/SaveButton";
@@ -168,17 +167,16 @@ export default function CameraView({ slug, market: m }: { slug: string; market: 
         <nav className="text-xs text-subtle" aria-label="Breadcrumb">
           {gadgetPage(c.type) ? <Link href={marketPath(m, gadgetPage(c.type)!.path)}>{gadgetPage(c.type)!.label}</Link> : <Link href={marketPath(m, "/cameras")}>Cameras</Link>} / <Link href={marketPath(m, `/brands/${c.brand}`)}>{brand}</Link> / <span>{short}</span>
         </nav>
-        {/* Hero: photo, then name, stars, the best price and the actions (shopping-panel order). */}
-        <header className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-8">
-          {/* On a phone the photo follows the price, so the first screen holds the price, the buy button and "Compare with" (CAM-3, 2026-11-10). */}
-          <div className="order-last md:order-none">
-            <Gallery slug={c.slug} images={galleryFor(c.slug, name)} />
-          </div>
-          <div className="flex min-w-0 flex-col gap-4">
+        {/* The quick view's order (owner, 2026-12-30): components/ItemTop.tsx. */}
+        <ItemTop
+          slug={c.slug}
+          market={m}
+          gallery={<Gallery slug={c.slug} images={galleryFor(c.slug, name)} />}
+          head={
             <div>
-              {/* On a phone the photo sits beside the name; the full gallery, with its credit, follows the price. */}
+              {/* On a phone the photo sits beside the name; the full gallery, with its credit, follows the price rows. */}
               <div className="pp-mini"><ProductThumb slug={c.slug} alt={name} className="pp-photo rounded-xl" /></div>
-              <h1 className="text-2xl font-extrabold leading-tight tracking-[-0.03em] sm:text-4xl">{name}</h1>
+              <h1 className="text-2xl font-extrabold leading-tight tracking-[-0.03em]">{name}</h1>
               <AnswerLine text={productLine(c, m, offersGeneratedAt(m))} />
               <p className="mt-1 text-sm text-muted">
                 {typeLabel(c.type)} · {mt ? <Link href={marketPath(m, `/mounts/${mt.slug}`)}>{mt.name}</Link> : isGadget(c.type) ? null : "Fixed lens"}{isGadget(c.type) ? "" : " ·"} Announced {longMonthYear(c.announced)}
@@ -190,15 +188,31 @@ export default function CameraView({ slug, market: m }: { slug: string; market: 
                 <OfficialLink p={c} />
               </p>
             </div>
-            <PriceBox offers={offers} history={history} launch={launchPrice(c, m)} market={m} pack={c.mount ? "body" : "fixed"} page={page} extra={c.mount ? " (body)" : ""} />
-            <CompareWith self={self} rivals={rivals} market={m} />
-            <div className="flex flex-wrap gap-2">
-              <PriceAlert slug={c.slug} kind="camera" market={m} newPrice={h.new?.price ?? null} usedPrice={h.used?.price ?? null} />
-              <SaveButton slug={c.slug} kind="camera" market={m} seen={(h.new ?? h.used)?.price ?? null} cond={h.new ? "new" : "used"} />
-              <ShareButton title={name} path={marketPath(m, `/cameras/${c.slug}`)} text={productShareText(name, offers)} />
-            </div>
-          </div>
-        </header>
+          }
+          actions={
+            <>
+              <CompareWith self={self} rivals={rivals} market={m} />
+              <div className="flex flex-wrap gap-2">
+                <PriceAlert slug={c.slug} kind="camera" market={m} newPrice={h.new?.price ?? null} usedPrice={h.used?.price ?? null} />
+                <SaveButton slug={c.slug} kind="camera" market={m} seen={(h.new ?? h.used)?.price ?? null} cond={h.new ? "new" : "used"} />
+                <ShareButton title={name} path={marketPath(m, `/cameras/${c.slug}`)} text={productShareText(name, offers)} />
+              </div>
+            </>
+          }
+          ebay={<ItemEbay product={c.slug} query={name.replace(/α/g, "a")} name={name.replace(/α/g, "a")} offers={offers} market={m} page={page} />}
+          rows={
+            <>
+              <h2 className="h-section mb-3">Where to buy the {short} in {MARKETS[m].name}</h2>
+              <OffersTable product={c.slug} title={name} query={name.replace(/α/g, "a")} offers={offers} market={m} page={page} amazonAsin={c.amazonAsin} />
+              {ce && (
+                // Hand-off to the broad sister (DECISIONS.md "Sites that grow each other"): the same model only (sameProduct).
+                <p className="mt-3 text-sm text-muted">
+                  Also compare the {short} on <a href={ce.url} rel="noopener" className="font-semibold">Compare Empire</a>, which checks more general electronics retailers.
+                </p>
+              )}
+            </>
+          }
+        />
         <SpecHighlights items={cameraHighlights(c)} />
       </div>
 
@@ -210,7 +224,6 @@ export default function CameraView({ slug, market: m }: { slug: string; market: 
           { id: "prices", label: "Prices" },
           { id: "reviews", label: "Reviews" },
           { id: "things-to-know", label: "Things to know" },
-          { id: "history", label: "Price history" },
           { id: "videos", label: "Videos" },
           { id: "discussions", label: "Discussions" },
           { id: "more-options", label: "More options" },
@@ -219,29 +232,10 @@ export default function CameraView({ slug, market: m }: { slug: string; market: 
         ]}
       />
 
-      <section id="prices" className="scroll-mt-28">
-        <h2 className="h-section mb-3">Where to buy the {short} in {MARKETS[m].name}</h2>
-        <OffersTable product={c.slug} title={name} query={name.replace(/α/g, "a")} offers={offers} market={m} page={page} amazonAsin={c.amazonAsin} />
-        {ce && (
-          // Hand-off to the broad sister (DECISIONS.md "Sites that grow each other"): the same model only (sameProduct).
-          <p className="mt-3 text-sm text-muted">
-            Also compare the {short} on <a href={ce.url} rel="noopener" className="font-semibold">Compare Empire</a>, which checks more general electronics retailers.
-          </p>
-        )}
-      </section>
-
       <ProductReviews p={c} kind="camera" name={short} />
       <ProductStories slug={c.slug} name={short} />
 
       <ThingsToKnow t={things} name={short} />
-
-      {/* SLOT: price history. Owned by the history agent (components/PriceHistory.tsx); keep the id. */}
-      <section id="history" className="scroll-mt-28">
-        <h2 className="h-section mb-3">Price history</h2>
-        <div className="card p-3">
-          <PriceHistory slug={c.slug} market={m} currency={cur} />
-        </div>
-      </section>
 
       <WorldPrices slug={c.slug} path={`/cameras/${c.slug}`} market={m} name={short} />
 
