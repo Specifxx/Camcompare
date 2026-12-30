@@ -45,7 +45,6 @@ export default function UsedTableRows({ market: m, rows, ebay }: { market: Marke
             {r.cheapest ? (
               <>
                 <b className={r.cheapest.price < r.typical ? "price text-buy" : "price"}>{price(r.cheapest.price, cur)}</b>
-                <small>{r.cheapest.store}</small>
               </>
             ) : (
               <small>None in stock</small>
