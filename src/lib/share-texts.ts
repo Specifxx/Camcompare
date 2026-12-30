@@ -14,5 +14,5 @@ export function productShareText(name: string, offers: readonly Offer[]): string
   const gap = priceGap(rows);
   if (!gap) return `${name}: every store's price on ${SITE_NAME}`;
   const cur = (rows.find((r) => r.store === gap.low.store) ?? rows[0]).currency;
-  return `${name}: ${price(gap.low.price, cur)} new at ${gap.low.store}, up to ${price(gap.high.price, cur)} elsewhere (${gap.pct}% less). Compared on ${SITE_NAME}`;
+  return `${name}: ${price(gap.low.price, cur)} to ${price(gap.high.price, cur)} new across the stores we check (${gap.pct}% less). Compared on ${SITE_NAME}`;
 }

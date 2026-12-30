@@ -351,13 +351,13 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
                 {
                   // Needs no RRP or price history, so every market with two
                   // stores has some, and something to vote on.
-                  title: "One store clearly cheapest",
+                  title: "Widest gaps between stores",
                   rows: fallback.gaps.map((g) => ({
                     slug: g.slug,
                     vote: `${m}:${g.slug}:store-gap`,
                     right: (
                       <>
-                        <span className="price font-bold text-buy">{price(g.best.price, cur)}</span> <span className="text-xs text-subtle">at {retailer(g.best.retailer)?.name ?? g.best.retailer}</span>
+                        <span className="price font-bold text-buy">{price(g.best.price, cur)}</span>
                         <span className="block text-xs text-win">{g.pct}% under the next store</span>
                       </>
                     ),

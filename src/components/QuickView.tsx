@@ -150,20 +150,16 @@ function Controller() {
   return open ? createPortal(<Dialog key={`${open.market}/${open.slug}`} target={open} />, document.body) : null;
 }
 
-/** The headline price and who asks it: eBay when its new listing wears the table's "Best price", else the row the product page's headline
+/** The headline price, never who asks it (owner, 2026-12-30): eBay's when its new listing wears the table's "Best price", else the row the product page's headline
  *  reads (lib/price-rules.ts: body-only new, else used, else a kit, labelled). */
 function CheapestLine({ data, market }: { data: QuickViewData; market: MarketCode }) {
   const from = data.from;
   if (!from) return <p className="mt-1 text-xs text-subtle">No live price in {MARKETS[market].name} yet</p>;
   const eb = from.what === "new" && ebayBeatsBest(data.ebay?.listings[0], data.rows) ? data.ebay!.listings[0] : null;
-  const row = data.rows.find((r) => r.inStock && r.price === from.price && r.kit === (from.what === "kit") && (from.what === "used" ? r.condition !== "New" : r.condition === "New"));
-  const ebRow = data.ebay?.listings.find((r) => r.inStock && r.price === from.price);
-  const store = eb ? data.ebay!.name : (row?.name ?? (ebRow ? data.ebay!.name : null));
   return (
     <p className="mt-1 text-sm">
-      <span className="text-xs text-subtle">{from.what === "new" ? "Cheapest new " : from.what === "used" ? "Cheapest used " : "Cheapest kit "}</span>
+      <span className="text-xs text-subtle">{from.what === "new" ? "New from " : from.what === "used" ? "Used from " : "With a kit lens from "}</span>
       <span className={`price text-xl font-bold ${from.what === "new" ? "text-buy" : ""}`}>{price(eb ? eb.price : from.price, data.currency)}</span>
-      {store && <span className="font-semibold"> {store}</span>}
       {from.label && <span className="block text-xs text-subtle">{from.label}; no body-only price today</span>}
     </p>
   );

@@ -272,10 +272,10 @@ export default function DealsView({ market: m, blackFriday: bfPage = false, cybe
       )}
       {gaps.length > 0 && (
         <section>
-          <h2 className="h-section mb-3">One store clearly cheapest</h2>
+          <h2 className="h-section mb-3">Widest gaps between stores</h2>
           <ul className="grid gap-3 md:grid-cols-2">
             {gaps.map((g) => (
-              <Row key={g.slug} slug={g.slug} m={m} vote="store-gap" right={<><span className="price font-bold text-buy">{price(g.best.price, cur)}</span> <span className="text-xs text-subtle">at {retailer(g.best.retailer)?.name ?? g.best.retailer}</span><br /><span className="text-xs text-win">{g.pct}% under the next store ({price(g.next.price, cur)})</span></>} />
+              <Row key={g.slug} slug={g.slug} m={m} vote="store-gap" right={<><span className="price font-bold text-buy">{price(g.best.price, cur)}</span><br /><span className="text-xs text-win">{g.pct}% under the next store ({price(g.next.price, cur)})</span></>} />
             ))}
           </ul>
         </section>

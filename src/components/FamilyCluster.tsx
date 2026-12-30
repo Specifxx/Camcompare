@@ -26,7 +26,7 @@ export function FamilyCluster({ market }: { market: MarketCode }) {
             <div className="min-w-0 text-sm">
               <div className="text-xs text-subtle">{site.name}</div>
               <a href={item.url} rel="noopener nofollow" className="line-clamp-2 font-semibold">{item.title}</a>
-              <div><span className="price font-bold">{familyMoney(item.cents, item.currency)}</span> <span className="text-xs text-subtle">at {item.store}</span></div>
+              <div><span className="price font-bold">{familyMoney(item.cents, item.currency)}</span></div>
               <div className="text-xs text-muted">{tileNote(item)}</div>
             </div>
           </li>
