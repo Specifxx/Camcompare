@@ -855,7 +855,7 @@ html[data-wall="list"] .cam-cell .cam-card { flex: 1; min-width: 0; }
 .guide-photo > a { flex: 0 1 auto; min-width: 0; height: 100%; aspect-ratio: 1; max-width: 32%; }
 .guide-photo > a > div { height: 100%; aspect-ratio: auto; border-radius: 1rem; box-shadow: 0 20px 34px -20px rgb(15 23 42 / .6); }
 .pp-mini { float: right; width: 34%; margin: 0 0 .5rem .875rem; }
-@media (min-width: 768px) { .pp-mini { display: none; } }
+@media (min-width: 1024px) { .pp-mini { display: none; } }
 /* stage:end */
 
 /* A row of pills wider than the screen ends in a "More" button that opens all of it (components/MoreRow.tsx, 2026-12-28). */

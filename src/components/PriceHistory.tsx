@@ -48,7 +48,8 @@ export default function PriceHistory({ slug, market, currency }: { slug: string;
     };
   }, [slug, market]);
 
-  if (data === null) return <div className="h-[340px] animate-pulse rounded-lg bg-raised/60" aria-busy="true" aria-label="Loading price history" />;
+  // Its own key: without it React turns this box into the chart, and the browser counts that as the page moving.
+  if (data === null) return <div key="loading" className="h-[592px] animate-pulse rounded-lg bg-raised/60 sm:h-[552px]" aria-busy="true" aria-label="Loading price history" />;
   if (data === "none" || (data.days.length < 2 && data.r < 2))
     return <p className="text-sm text-muted">Price history starts the day we first price this product here; a chart appears after the second day.</p>;
 
@@ -65,7 +66,7 @@ export default function PriceHistory({ slug, market, currency }: { slug: string;
   }[verdict.tone];
 
   return (
-    <div className="flex flex-col gap-3">
+    <div key="chart" className="flex flex-col gap-3 min-h-[592px] sm:min-h-[552px]">
       <div className={`rounded-lg border p-3 ${tone}`}>
         <p className="text-xs font-bold uppercase tracking-wide text-muted">Is this a good price?</p>
         <p className={`mt-0.5 font-bold ${verdict.tone === "good" ? "text-win" : verdict.tone === "high" ? "text-warn" : "text-fg"}`}>{verdict.headline}</p>

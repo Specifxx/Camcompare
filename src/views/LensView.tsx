@@ -5,10 +5,9 @@ import AdOrPromo from "@/components/ebay/AdOrPromo";
 import AnswerLine from "@/components/AnswerLine";
 import { AD_SLOTS } from "@/lib/ads";
 import OffersTable from "@/components/OffersTable";
-import PriceBox from "@/components/PriceBox";
+import ItemTop, { ItemEbay } from "@/components/ItemTop";
 import OfficialLink from "@/components/OfficialLink";
 import WorldPrices from "@/components/WorldPrices";
-import PriceHistory from "@/components/PriceHistory";
 import UsedValue from "@/components/UsedValue";
 import ProductCard from "@/components/ProductCard";
 import SaveButton from "@/components/SaveButton";
@@ -118,16 +117,16 @@ export default function LensView({ slug, market: m }: { slug: string; market: Ma
         <nav className="text-xs text-subtle" aria-label="Breadcrumb">
           <Link href={marketPath(m, "/lenses")}>Lenses</Link> / <Link href={marketPath(m, `/brands/${l.brand}`)}>{brand}</Link> / <span>{short}</span>
         </nav>
-        <header className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-8">
-          {/* On a phone the photo follows the price, so the first screen holds the price, the buy button and "Compare with" (CAM-3, 2026-11-10). */}
-          <div className="order-last md:order-none">
-            <Gallery slug={l.slug} images={galleryFor(l.slug, name)} />
-          </div>
-          <div className="flex min-w-0 flex-col gap-4">
+        {/* The quick view's order (owner, 2026-12-30): components/ItemTop.tsx. */}
+        <ItemTop
+          slug={l.slug}
+          market={m}
+          gallery={<Gallery slug={l.slug} images={galleryFor(l.slug, name)} />}
+          head={
             <div>
-              {/* On a phone the photo sits beside the name; the full gallery, with its credit, follows the price. */}
+              {/* On a phone the photo sits beside the name; the full gallery, with its credit, follows the price rows. */}
               <div className="pp-mini"><ProductThumb slug={l.slug} alt={name} className="pp-photo rounded-xl" /></div>
-              <h1 className="text-2xl font-extrabold leading-tight tracking-[-0.03em] sm:text-4xl">{name}</h1>
+              <h1 className="text-2xl font-extrabold leading-tight tracking-[-0.03em]">{name}</h1>
               <AnswerLine text={productLine(l, m, offersGeneratedAt(m))} />
               <p className="mt-1 text-sm text-muted">
                 Lens for{" "}
@@ -145,18 +144,27 @@ export default function LensView({ slug, market: m }: { slug: string; market: Ma
                 <OfficialLink p={l} />
               </p>
             </div>
-            <div className="max-md:order-last">
+          }
+          actions={
+            <>
               <KeySpecs l={l} />
-            </div>
-            <PriceBox offers={offers} history={history} launch={launchPrice(l, m)} market={m} pack="lens" page={page} />
-            <CompareWith self={self} rivals={rivals} market={m} />
-            <div className="flex flex-wrap gap-2">
-              <PriceAlert slug={l.slug} kind="lens" market={m} newPrice={h.new?.price ?? null} usedPrice={h.used?.price ?? null} />
-              <SaveButton slug={l.slug} kind="lens" market={m} seen={(h.new ?? h.used)?.price ?? null} cond={h.new ? "new" : "used"} />
-              <ShareButton title={name} path={marketPath(m, `/lenses/${l.slug}`)} text={productShareText(name, offers)} />
-            </div>
-          </div>
-        </header>
+              <CompareWith self={self} rivals={rivals} market={m} />
+              <div className="flex flex-wrap gap-2">
+                <PriceAlert slug={l.slug} kind="lens" market={m} newPrice={h.new?.price ?? null} usedPrice={h.used?.price ?? null} />
+                <SaveButton slug={l.slug} kind="lens" market={m} seen={(h.new ?? h.used)?.price ?? null} cond={h.new ? "new" : "used"} />
+                <ShareButton title={name} path={marketPath(m, `/lenses/${l.slug}`)} text={productShareText(name, offers)} />
+              </div>
+            </>
+          }
+          ebay={<ItemEbay product={l.slug} query={name} name={name} offers={offers} market={m} page={page} />}
+          rows={
+            <>
+              <h2 className="h-section mb-3">Where to buy the {short} in {MARKETS[m].name}</h2>
+              <OffersTable product={l.slug} title={name} query={name} offers={offers} market={m} page={page} amazonAsin={l.amazonAsin} />
+              {l.mounts.length > 1 && <p className="mt-2 text-xs text-subtle">Made in {l.mounts.length} mount versions. Check the version before you buy: each offer says which, when the retailer does.</p>}
+            </>
+          }
+        />
         <SpecHighlights items={lensHighlights(l)} />
       </div>
 
@@ -168,7 +176,6 @@ export default function LensView({ slug, market: m }: { slug: string; market: Ma
           { id: "prices", label: "Prices" },
           { id: "reviews", label: "Reviews" },
           { id: "things-to-know", label: "Things to know" },
-          { id: "history", label: "Price history" },
           { id: "videos", label: "Videos" },
           { id: "discussions", label: "Discussions" },
           { id: "more-options", label: "More options" },
@@ -177,24 +184,10 @@ export default function LensView({ slug, market: m }: { slug: string; market: Ma
         ]}
       />
 
-      <section id="prices" className="scroll-mt-28">
-        <h2 className="h-section mb-3">Where to buy the {short} in {MARKETS[m].name}</h2>
-        <OffersTable product={l.slug} title={name} query={name} offers={offers} market={m} page={page} amazonAsin={l.amazonAsin} />
-        {l.mounts.length > 1 && <p className="mt-2 text-xs text-subtle">Made in {l.mounts.length} mount versions. Check the version before you buy: each offer says which, when the retailer does.</p>}
-      </section>
-
       <ProductReviews p={l} kind="lens" name={short} />
       <ProductStories slug={l.slug} name={short} />
 
       <ThingsToKnow t={things} name={short} />
-
-      {/* SLOT: price history. Owned by the history agent (components/PriceHistory.tsx); keep the id. */}
-      <section id="history" className="scroll-mt-28">
-        <h2 className="h-section mb-3">Price history</h2>
-        <div className="card p-3">
-          <PriceHistory slug={l.slug} market={m} currency={cur} />
-        </div>
-      </section>
 
       <WorldPrices slug={l.slug} path={`/lenses/${l.slug}`} market={m} name={short} />
 

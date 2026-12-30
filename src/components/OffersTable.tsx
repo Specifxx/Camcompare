@@ -5,7 +5,6 @@ import { alsoCheckLinks, ebayRows, ebaySearch, offerRows, packKind } from "@/lib
 import { price } from "@/lib/format";
 import type { OfferRow } from "@/lib/quickview";
 import { usedValue } from "@/lib/value";
-import EbayPanel from "./EbayPanel";
 import EbayText from "./ebay/EbayText";
 import { ebayLink } from "@/lib/ebay-links";
 import { ebayFor, retailer } from "@/lib/retailers";
@@ -22,8 +21,8 @@ import { ReportPrice } from "./ReportForms";
  * every priced offer except eBay's, identical listings merged ("×2 listings"),
  * body-only first (in stock cheapest first, then out of stock), then kits,
  * each labelled with its lens and never counted as the body price. Never
- * ordered by commission. eBay sits beside them (EbayPanel: live listings
- * when there are some, and tagged used, new and sold searches), and the
+ * ordered by commission. eBay's live listings and searches sit
+ * above the price history (ItemTop.tsx ItemEbay), and the
  * Used filter ends with a tagged "More used … on eBay" search;
  * stores we may not price yet are tagged links in "Also check", never rows.
  * eBay and Amazon are also pinned above every filter, eBay first (PinnedMarkets,
@@ -42,7 +41,7 @@ export default function OffersTable({ product, title, query, offers, market, pag
   const pack = p ? packKind(p) : "lens";
   const rows = offerRows(offers, { page, placement: "offers", pack, withAmazon: true });
   const listings = ebayRows(offers, market, { page, placement: "ebay", pack });
-  // eBay has its own card (EbayPanel) with used, new and sold searches, so it is not in "Also check".
+  // eBay has its own card (ItemTop.tsx) with used, new and sold searches, so it is not in "Also check".
   // Amazon is pinned above the rows instead (PinnedMarkets): with its live price when it has one.
   const allChecks = alsoCheckLinks({ product, query, offers, market, page, amazonAsin, placement: "pinned", amazonShown: false, ebay: false });
   // Amazon is pinned only with a real price (owner, 2026-11-12), never as an "Also check" link.
@@ -77,7 +76,6 @@ export default function OffersTable({ product, title, query, offers, market, pag
     for (const r of rows) if (r.id === ebayBest.id) r.tag = undefined;
   }
   const ebayUsed = ebayLink(market, { query, condition: "used" }, page, "product-ebay-tab-used", `More used ${query} on eBay`);
-  const side = listings.length > 0 || checks.length > 0 || Boolean(ebayFor(market));
   // Warnings on rows above this market's RRP or the typical used price (OfferRows).
   const launch = p ? launchPrice(p.item, market) : null;
   const rrp = launch && launch.currency === MARKETS[market].currency ? Math.round(launch.amount * 100) : null;
@@ -121,7 +119,7 @@ export default function OffersTable({ product, title, query, offers, market, pag
   const kits = rows.filter((r) => r.kit && shown.has(r.id));
   const kitWord = pack === "body" ? "Kits: the body with a lens" : "Kits and bundles";
   return (
-    <div className={`grid grid-cols-1 items-start gap-4 ${side ? "lg:grid-cols-[minmax(0,1fr)_300px]" : ""}`}>
+    <div className="flex flex-col gap-4">
       <div className="min-w-0">
         <PinnedMarkets links={pins} product={product} placement="pinned" className="mb-3" />
         {rows.length ? (
@@ -174,12 +172,7 @@ export default function OffersTable({ product, title, query, offers, market, pag
           stores={rows.filter((r) => !r.amazon).map((r) => ({ name: `${r.name}${r.condition && r.condition !== "New" ? ` (${r.condition})` : ""}`, price: price(r.price, r.currency) }))}
         />
       </div>
-      {side && (
-        <div className="flex flex-col gap-4">
-          <EbayPanel product={product} query={query} name={query} offers={offers} market={market} page={page} />
-          <AlsoCheck links={checks} product={product} placement="check" cart={title ? { title, currency: MARKETS[market].currency } : undefined} />
-        </div>
-      )}
+      <AlsoCheck links={checks} product={product} placement="check" cart={title ? { title, currency: MARKETS[market].currency } : undefined} />
     </div>
   );
 }
