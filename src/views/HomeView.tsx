@@ -1,3 +1,4 @@
+import { DayBar } from "@/components/plans/DayBar";
 import { ChristmasBanner } from "@/components/ChristmasBanner";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -259,6 +260,8 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
         </div>
       </Hero>
 
+      {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+      <DayBar place="home" className="pl-daily-home" />
       {featured.length > 0 && (
         <section aria-labelledby="blog-title">
           <SectionHeading id="blog-title" eyebrow="From the blog" title="Best of 2026, with today's prices" href="/guides" link="All posts and guides" />

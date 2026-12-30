@@ -24,6 +24,7 @@ import "@/components/plans/member.css";
 import "@/components/cart/cart.css";
 import "@/components/cart/cart-drawer.css";
 import "@/components/site-reviews/site-reviews.css";
+import "@/components/plans/day-bar.css";
 import localFont from "next/font/local";
 import { JetBrains_Mono } from "next/font/google";
 import { SEASON_BOOT_SCRIPT, CHRISTMAS_FESTIVE_LAYER } from "@/lib/season";
