@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import DealVotes from "@/components/community/DealVotes";
 import type { Metadata } from "next";
 import { Fragment } from "react";
@@ -279,6 +280,7 @@ export default function DealsView({ market: m, blackFriday: bfPage = false, cybe
           </ul>
         </section>
       )}
+      <PremiumLine at="deals" />
       <PriceTraps market={m} />
       <FamilyCluster market={m} />
       {!empty && <AdOrPromo slot={AD_SLOTS.listing} />}
