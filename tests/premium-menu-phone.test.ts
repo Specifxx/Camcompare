@@ -33,3 +33,10 @@ test("the cart, which arrives late, stands left of the Premium button and cannot
   const h = readFileSync(new URL("../src/components/Header.tsx", import.meta.url), "utf8");
   assert.ok(h.indexOf("<CartHeaderLink") < h.indexOf("<AccountHeaderLink"));
 });
+
+test("in the phone menu the word Premium is a link to the page, and only the arrow opens the list (owner, 2026-12-30)", () => {
+  const row = code.slice(code.indexOf("export function PremiumMenuList("));
+  assert.match(row, /<a className="pl-mrow-go" href=\{PLAN_SITE\.plansHref\}/);
+  assert.ok(row.indexOf("pl-mrow-go") < row.indexOf("<details"), "beside the list, never inside its summary");
+  assert.match(css, /\.pl-mrow-go \{[^}]*inset: 0 56px auto 0/);
+});
