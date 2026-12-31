@@ -4,12 +4,13 @@
 // POST /api/community/stories {title, body, verdict?, cover?, tags, products}:
 //      a signed-in member's new story. The owner is told (bounded).
 import { product } from "@/lib/catalog";
+import { cachedStories } from "@/lib/community/cached";
 import { recentPosts } from "@/lib/community/db";
 import { clientIp, fail, guardRead, guardWrite, limiters, logSafe, pageParam, POST_WINDOW_MIN, POSTS_PER_WINDOW, privateJson, publicJson, requireMember, tooMany } from "@/lib/community/http";
 import { notifyOwnerBounded } from "@/lib/community/notify";
 import { isSort, PAGE_MAX, PAGE_SIZE, SLUG_RE } from "@/lib/community/rules";
 import { isStoryTag, PRODUCT_STORIES_MAX, STORIES_PER_DAY, storyExcerpt, storyPath } from "@/lib/community/stories";
-import { createStory, knownProducts, listStories, storiesToday } from "@/lib/community/stories-db";
+import { createStory, knownProducts, storiesToday } from "@/lib/community/stories-db";
 import { firstError, storyInput } from "@/lib/community/validate";
 import { abs } from "@/lib/site";
 
@@ -28,7 +29,7 @@ export async function GET(req: Request) {
   const limit = slug ? PRODUCT_STORIES_MAX : PAGE_SIZE;
   try {
     if (slug && !product(slug)) return publicJson({ ok: true, items: [], hasMore: false });
-    return publicJson({ ok: true, ...(await listStories({ sort, page: pageParam(u.searchParams.get("page"), PAGE_MAX), tag: isStoryTag(tag) ? tag : null, product: slug, limit })) });
+    return publicJson({ ok: true, ...(await cachedStories({ sort, page: pageParam(u.searchParams.get("page"), PAGE_MAX), tag: isStoryTag(tag) ? tag : null, product: slug, limit })) });
   } catch (e) {
     console.error(`community: stories read failed: ${logSafe(e)}`);
     return fail(500, "Stories didn't load. Please try again in a minute.");

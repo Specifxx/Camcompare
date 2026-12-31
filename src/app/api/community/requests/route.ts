@@ -3,12 +3,13 @@
 // POST /api/community/requests {kind, title, body}: a signed-in member's
 //      feature or gear request. The owner is told (bounded) and sets its
 //      status on /admin.
+import { cachedRequests } from "@/lib/community/cached";
 import { recentPosts } from "@/lib/community/db";
 import { clientIp, fail, guardRead, guardWrite, limiters, logSafe, pageParam, POST_WINDOW_MIN, POSTS_PER_WINDOW, privateJson, publicJson, requireMember, tooMany } from "@/lib/community/http";
 import { notifyOwnerBounded } from "@/lib/community/notify";
 import { isRequestStatus, requestKindLabel, REQUESTS_PER_DAY } from "@/lib/community/requests";
 import { isSort, PAGE_MAX } from "@/lib/community/rules";
-import { createRequest, listRequests, requestsToday } from "@/lib/community/stories-db";
+import { createRequest, requestsToday } from "@/lib/community/stories-db";
 import { firstError, requestInput } from "@/lib/community/validate";
 import { abs } from "@/lib/site";
 
@@ -23,7 +24,7 @@ export async function GET(req: Request) {
   if (status && !isRequestStatus(status)) return fail(400, "Unknown status.");
   const sort = isSort(u.searchParams.get("sort")) ? (u.searchParams.get("sort") as "top" | "new") : "top";
   try {
-    return publicJson({ ok: true, ...(await listRequests({ sort, page: pageParam(u.searchParams.get("page"), PAGE_MAX), status: isRequestStatus(status) ? status : null })) });
+    return publicJson({ ok: true, ...(await cachedRequests({ sort, page: pageParam(u.searchParams.get("page"), PAGE_MAX), status: isRequestStatus(status) ? status : null })) });
   } catch (e) {
     console.error(`community: requests read failed: ${logSafe(e)}`);
     return fail(500, "Requests didn't load. Please try again in a minute.");

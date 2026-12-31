@@ -3,7 +3,8 @@
 //      its replies (one level). Nothing about the visitor.
 // POST /api/community/comments {target, body, parentId?}: a signed-in member's
 //      comment or reply. A reply to a reply attaches to its top-level comment.
-import { createComment, getComment, listComments, recentPosts } from "@/lib/community/db";
+import { cachedComments } from "@/lib/community/cached";
+import { createComment, getComment, recentPosts } from "@/lib/community/db";
 import { clientIp, fail, guardRead, guardWrite, limiters, logSafe, pageParam, POST_WINDOW_MIN, POSTS_PER_WINDOW, privateJson, publicJson, requireMember, tooMany } from "@/lib/community/http";
 import { notifyOwnerBounded } from "@/lib/community/notify";
 import { isSort, PAGE_MAX, parseTarget, targetKey } from "@/lib/community/rules";
@@ -22,8 +23,7 @@ export async function GET(req: Request) {
   if (!t) return fail(400, "Unknown discussion.");
   const sort = isSort(u.searchParams.get("sort")) ? (u.searchParams.get("sort") as "top" | "new") : "top";
   try {
-    if (!(await targetExists(t))) return publicJson({ ok: true, items: [], hasMore: false, total: 0 });
-    return publicJson({ ok: true, ...(await listComments(targetKey(t), sort, pageParam(u.searchParams.get("page"), PAGE_MAX))) });
+    return publicJson({ ok: true, ...(await cachedComments(t, sort, pageParam(u.searchParams.get("page"), PAGE_MAX))) });
   } catch (e) {
     console.error(`community: comments read failed: ${logSafe(e)}`);
     return fail(500, "Comments didn't load. Please try again in a minute.");

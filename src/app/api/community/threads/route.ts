@@ -1,7 +1,8 @@
 // GET  /api/community/threads?board=<slug>&sort=top|new&page=1: public,
 //      CDN-cached 30 s; without board, every board.
 // POST /api/community/threads {board, title, body}: a new discussion thread.
-import { createThread, listThreads, recentPosts } from "@/lib/community/db";
+import { cachedThreads } from "@/lib/community/cached";
+import { createThread, recentPosts } from "@/lib/community/db";
 import { clientIp, fail, guardRead, guardWrite, limiters, logSafe, pageParam, POST_WINDOW_MIN, POSTS_PER_WINDOW, privateJson, publicJson, requireMember, tooMany } from "@/lib/community/http";
 import { notifyOwnerBounded } from "@/lib/community/notify";
 import { boardName, isBoard, isSort, PAGE_MAX, threadPath } from "@/lib/community/rules";
@@ -19,7 +20,7 @@ export async function GET(req: Request) {
   if (b && !isBoard(b)) return fail(400, "Unknown board.");
   const sort = isSort(u.searchParams.get("sort")) ? (u.searchParams.get("sort") as "top" | "new") : "new";
   try {
-    return publicJson({ ok: true, ...(await listThreads(isBoard(b) ? b : null, sort, pageParam(u.searchParams.get("page"), PAGE_MAX))) });
+    return publicJson({ ok: true, ...(await cachedThreads(isBoard(b) ? b : null, sort, pageParam(u.searchParams.get("page"), PAGE_MAX))) });
   } catch (e) {
     console.error(`community: threads read failed: ${logSafe(e)}`);
     return fail(500, "Threads didn't load. Please try again in a minute.");

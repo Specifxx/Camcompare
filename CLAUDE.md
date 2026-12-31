@@ -42,7 +42,10 @@ an owner status), public through the API; plus `community_reports`,
 owner, never public, never on `/admin`), private. They are read **at
 request time by client fetches only** (and by the owner's `/admin`), after the static page renders, through
 `/api/community/*` GETs the CDN caches for 30 s (`s-maxage=30,
-stale-while-revalidate=60`) so a busy page costs one query a minute. No page
+stale-while-revalidate=60`). **Behind the CDN they read only the cached answers in
+`src/lib/community/cached.ts`, never the database** (2026-12-31: one query per page view kept
+the free Neon project awake all day and it was cut off for ten days). A write the public can
+see expires them (`changesPublicReads`, `db.ts`); `tests/community-cache.test.ts`. No page
 reads them at build time or server-side, pages stay static, and thread and
 member, thread and story pages are static shells (`/community/t`, `/u`,
 `/stories/p`, via rewrites). A story is noindex (added by the page's script)
