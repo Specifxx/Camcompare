@@ -1,3 +1,4 @@
+import { DayBar } from "@/components/plans/DayBar";
 import { ChristmasBanner } from "@/components/ChristmasBanner";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,6 +10,8 @@ import SearchBox from "@/components/SearchBox";
 import DealVotes from "@/components/community/DealVotes";
 import DealFeed, { type FeedRow } from "@/components/home/DealFeed";
 import JustAnnounced from "@/components/releases/JustAnnounced";
+import { HomeStory, heroTries } from "@/components/home/HomeStory";
+import { SearchTries } from "@/components/home/SearchTries";
 import { Hero, HeroHand, WaysIn } from "@/components/home/Hero";
 import Freshness from "@/components/home/Freshness";
 import MakersNote from "@/components/home/MakersNote";
@@ -241,6 +244,7 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
         <AnswerLine text={wantedLine(wanted, m, generatedAt)} className="hero-sub" />
         <div className="mx-auto mt-5 w-full max-w-2xl text-left">
           <SearchBox market={m} variant="hero" placeholder={`Search ${all.length.toLocaleString("en-US")} cameras & lenses`} />
+          <SearchTries words={heroTries()} />
         </div>
         <p className="mt-3 text-sm text-muted">
           Not sure what to get? <Link href={marketPath(m, "/finder")} prefetch={false} className="font-semibold">Let us help you choose</Link>
@@ -256,6 +260,8 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
         </div>
       </Hero>
 
+      {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+      <DayBar place="home" className="pl-daily-home" />
       {featured.length > 0 && (
         <section aria-labelledby="blog-title">
           <SectionHeading id="blog-title" eyebrow="From the blog" title="Best of 2026, with today's prices" href="/guides" link="All posts and guides" />
@@ -345,13 +351,13 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
                 {
                   // Needs no RRP or price history, so every market with two
                   // stores has some, and something to vote on.
-                  title: "One store clearly cheapest",
+                  title: "Widest gaps between stores",
                   rows: fallback.gaps.map((g) => ({
                     slug: g.slug,
                     vote: `${m}:${g.slug}:store-gap`,
                     right: (
                       <>
-                        <span className="price font-bold text-buy">{price(g.best.price, cur)}</span> <span className="text-xs text-subtle">at {retailer(g.best.retailer)?.name ?? g.best.retailer}</span>
+                        <span className="price font-bold text-buy">{price(g.best.price, cur)}</span>
                         <span className="block text-xs text-win">{g.pct}% under the next store</span>
                       </>
                     ),
@@ -467,6 +473,10 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
       </section>
 
       <InlineAds />
+
+      {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+          main focus (owner, 2026-12-29). */}
+      <HomeStory market={m} wanted={wanted} place={PLACE[m]} />
 
       {/* The site's own star score and approved reviews (owner, 2026-11-03), loaded in the browser; nothing until there is a rating. */}
       <SiteReviews />

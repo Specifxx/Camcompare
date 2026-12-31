@@ -19,8 +19,10 @@ export default function SearchBox({ market, variant = "header", placeholder = "S
   const [active, setActive] = useState(0);
   const box = useRef<HTMLDivElement>(null);
 
+  const asked = useRef(false);
   const load = () => {
-    if (rows) return;
+    if (asked.current) return;
+    asked.current = true;
     fetch("/search-index.json")
       .then((r) => r.json())
       .then((d: SearchRow[]) => setRows(d))
@@ -70,6 +72,7 @@ export default function SearchBox({ market, variant = "header", placeholder = "S
           setOpen(true);
         }}
         onChange={(e) => {
+          load();
           setQ(e.target.value);
           setOpen(true);
         }}

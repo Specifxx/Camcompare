@@ -166,9 +166,11 @@ jobs:
           for f in data/gold data/family data/offers data/price-history data/deal-log data/accessories data/accessory-history data/store-photos.json data/releases.json data/amazon-asins.json data/fx.json; do [ -e "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "no price changes"; else git commit -m "data: prices $(date -u +%FT%H:%MZ) [deploy]" && git pull --rebase origin main && git push; fi
       - name: Price alerts
+        id: alerts
         # Emails confirmed price alerts (scripts/check-alerts.ts). Skips cleanly
-        # until DATABASE_URL and RESEND_API_KEY are GitHub secrets. Never fails
-        # the price job: a broken email send is logged here, not a lost import.
+        # until DATABASE_URL and RESEND_API_KEY are GitHub secrets. A failure
+        # never stops the steps after it; the last step then fails the job, so a
+        # run whose alerts didn't go out is never green (2026-12-31).
         continue-on-error: true
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -180,3 +182,9 @@ jobs:
         run: node -e 'const f=require("./data/gold/gold-US.json");const d=(Date.now()-Date.parse(f.through))/864e5;console.log(f.rows.length+" US rows, "+f.through);if(d>4)process.exit(1)'
       - name: Check sources
         run: npx tsx scripts/check-sources.ts
+      # Keep this last: the prices are committed and checked by now.
+      - name: Price alerts went out
+        if: ${{ !cancelled() && steps.alerts.outcome == 'failure' }}
+        run: |
+          echo "::error::Price alert emails did not go out. The reason is in the 'Price alerts' step above."
+          exit 1

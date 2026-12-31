@@ -3158,3 +3158,149 @@ against today, announcement months); every count is dated in the text, and live 
 - `[[story:name]]` places a block from `src/lib/guide-stories.ts`, drawn by `src/lib/story.ts` and `src/styles/story.css`: plain
   HTML and CSS scroll timelines, no script. Everything is readable without motion, and nothing moves for reduced motion.
 - No rumoured cameras. The CP+ dates are PetaPixel's.
+
+## 2026-12-29 · The home page shows what the site does while you scroll, and the search box can be tried with a tap (owner)
+
+"when you scroll down, it visually like shows you like what our website does ... like the price rows and everything in a very, very like very cool
+dynamic visual way", and "some suggestions in the search bar for people to click on ... it kind of auto fills it".
+
+- `components/home/PriceStory.tsx`, right after the ads under the hero: one still stage, four steps set by the scroll (`use-moving-stage.ts`). A
+  search is typed, the shops' prices arrive, they fall into order with the cheapest on top, then the price line draws. It answers "is this a shop?"
+  by showing: you buy from the store, never from us.
+- Every figure is real and in the shop's own currency: a product four or more independent shops have in stock today, five of them spread from the
+  cheapest up (none over 1.6 times it, so the gap is not flattering), and its recorded daily prices. No eBay or Amazon price is in it. No
+  such product in a market: no section.
+- Only opacity and transform move (the line is revealed by a clip). Nothing is pinned under reduced motion or in a window it does not fit: the steps
+  are buttons then. The scene is hidden from screen readers; the four steps and the link to all the prices are words in the HTML.
+- `components/home/SearchTries.tsx`: up to four searches under the hero's box. A tap types one letter by letter, as keys would, so the box's own list
+  opens. It never sends the search. On a phone the box is not focused, because the keyboard would cover the list.
+- Counted as `home_moving` `story:step:N`, `story:open` and `story:try:N`. The shared files are the same on every site; `story-site.tsx` and
+  `HomeStory.tsx` are each site's own. `tests/price-story.test.ts`.
+- Here: new, body only, at a camera shop's own price; never used, a kit or Amazon. The search index also loads when the box is typed into without a focus.
+- The "Suggested for you" card does not open itself over the story's prices, as over a buy button (`.ps-scene` in `SuggestPanel.tsx`, the same file on the six
+  non-card sites); it opens right after, and its tab stays.
+
+## 2026-12-29 · The scroll story sits after the ads and the products (owner)
+
+"the scroll through demo should come after and all the ads and everything should still be the main focus on the homepage"
+
+- `HomeStory` moves from right under the hero to below the ads, the moving prices, the product rows and the guides, just above the page's closing
+  text and questions. This replaces the place given in the entry above. The story itself and the searches under the search box are unchanged.
+- Never put it above an ad, a price row or a product row again. `tests/home-story-place.test.ts`.
+
+## 2026-12-30 · Price charts: 1 and 7 days free, the full history is Premium (owner)
+
+Bill: "for non-premium accounts, they can only see like a 1-day change and a 7-day change. Whereas for premium users, they get the full
+price history data. So the site should default to a 7-day change", and a press on 30 days, 3 months or All should "show like, get premium now".
+
+- Every chart opens on 7 days, for members too. 30D, 3M and All are shown with a small padlock; a press opens one quiet line in place with a
+  link to `/premium?from=price_history`. It never opens by itself. A range the record cannot fill yet is not offered (3M needs more than 91
+  recorded days), and a product with a week or less has nothing locked. Rules: `src/lib/history-access.ts`, `components/HistoryRanges.tsx`.
+- Pages and the quick view's data are one CDN copy for everyone, so they carry only the last week and the number of recorded days. A member's
+  browser asks for the rest from its own CDN-cached route. The lock is on the page, like the Gold tools: the record itself is no secret.
+- **The paid ranges draw the shops' own prices only**, never eBay's or Amazon's: their terms do not let us sell their data.
+- Market index charts, a member's own collection chart and guide texts are not changed.
+
+## 2026-12-30 · The item page follows the quick view (owner)
+
+"I want that structure for our item pages as well. Right now we have the best price on the item page. I don't like that ... We don't need to
+have that there. Yeah, have the same format, please."
+
+- Left: the photo and the name, the price alert. Right: eBay, the price history, then the price rows. A
+  block with nothing in it is not drawn. A phone reads one column: product, eBay, history, alert, rows.
+- The best-price box and the jump links are gone. The one-line answer under the name stays (search and AI assistants quote it), with one link
+  down to the price rows.
+- The listings are the quick view's own blocks and data: no new call to eBay, never a price row, a rank or "the cheapest".
+- Unchanged: addresses, titles, the h1, JSON-LD, the order of the price rows.
+- `tests/item-page-order.test.ts`.
+
+## 2026-12-30 · Premium opens at once, a dashboard anyone can see, and a 7-day trial (owner)
+
+"if I hover over it, it should have the drop down, yes, but if I click on it, it should take me to the page"; "Let's give people a 7-day trial ...
+we can just say like $0 today"; "a premium dashboard that even non-premium users can see ... a really cool scroll animation"; "it just says my
+watches. It doesn't have any details there."
+
+- The header's Premium is a plain link to `/premium` for everyone. A mouse over it still shows the list; a visitor's Silver lines there open that
+  feature on the dashboard, which says what it does and how to get it.
+- `/premium` opens with the trial button, then every feature with its icon, then the scroll show (`components/plans/PremiumShow.tsx`): one feature
+  at a time on a still stage, moved by opacity and transform (soft focus on a computer only), drawn plainly under reduced motion. Its figures are the shops' own prices.
+- The trial is 7 days, card required, one per person, on Silver and Gold, given by RiftCompare's shared checkout, which also tells us when an
+  account has had it. This replaces "no trials" (11 December).
+- Locked controls lead straight to `/premium`. The signed-out alerts page says what alerts do, what is free and both ways in. One line about
+  Premium follows a set alert (and the deals list, where there is one). No new pop-up.
+- The collection is free, so it is no longer sold as a Premium feature. `tests/premium-open.test.ts`.
+
+## 2026-12-30: Premium in the phone menu opens the page
+
+The live check after the Premium release found that on sites whose phone header has no Premium link, pressing "Premium" in the phone menu
+still only opened a list. The owner asked for the page ("if I click on it, it should take me to the page"), so the word is now a link to
+`/premium` and only the arrow beside it opens the list (`PremiumMenuList`, `tests/premium-menu-phone.test.ts`).
+
+## 2026-12-30: A free day of Premium for coming back (owner)
+
+Bill: "we need a better loyalty system [...] there should be like a progress bar towards like 1 day of premium, and they can claim it".
+
+- One slim row (`components/plans/DayBar.tsx`) shows the points toward a day of Premium, today's check-in and the claim: on the home page under the
+  ads, on the account page and on the Premium pages. 28 points is a day (seven check-ins in a row), one a week at most. The rules live with
+  the shared account service (TCGEmpire `lib/loyalty.ts`, DECISIONS.md same date); this site only draws them and keeps no balance.
+- `DayBar.tsx` and `day-bar.css` are the same file on every site with accounts; only `day-bar-adapter.ts` differs. Change all of them.
+- Nothing opens by itself and nothing is checked in without a press. The page is served with the signed-out row, and every state is as tall.
+  The answer is kept in the browser for an hour, so it costs at most one request an hour and only for someone signed in. A dot on the
+  account link says today's check-in is waiting.
+- Points are never given for pressing an eBay, Amazon or TCGplayer link: Amazon's programme bans it and eBay has not approved it.
+- `tests/day-bar.test.ts`.
+
+## 2026-12-30 · No page spotlights the best price or the store that has it (owner)
+
+"we should not have like an area saying like just specifically spotlighting the best price, like buy from, like cheapest at this site [...] It should be like
+a non-biased price row where you have all the price rows, and we still just have eBay and TCG Play at the very top [...] I think it should be like global
+standard."
+
+- Gone everywhere: a box, sticky bar, button, tile line, answer sentence, FAQ answer, share text or link picture that names one store as the cheapest.
+- In their place: "From $X · N stores" and a link to the price rows. On a phone the bar at the bottom says "See all prices" and goes to the rows.
+- Kept: the rows themselves with the small Best price tag, paid rows on top, lists of deals on several products, carts and basket plans, price alerts.
+- Expect fewer one-tap clicks to stores from the release date: the short cuts to one store are gone. It is not a fault.
+- `tests/no-price-spotlight.test.ts`.
+
+## 2026-12-30 · The Premium page has one order (owner: "the scroll organisation is messy")
+
+Every feature was told twice before the plans, and the plans started more than six screens down on a computer. The page is now, on every site:
+
+- The offer with the price note; "What Premium does"; the four plans; "Not ready for a plan?" (the ways in without one); "Every feature, by plan" with the
+  folded comparison under it; the questions. One heading each, one gap between them.
+- The scroll show keeps the list of its features in view and changes only what is inside one still card. One feature leaves before the next arrives, and each
+  takes about half a screen of scroll. A screen under 620px high, no scripts or reduced motion: plain cards one under the other.
+- `PremiumShow.tsx` and `show.css` are the same files on every site (OP Compare's import differs). `tests/premium-open.test.ts` pins the order.
+
+## 2026-12-31: The community's database is allowed to sleep
+
+From about 22 December comments, stories, votes and requests answered 500 and no price alert email went out: the free Neon project had
+used its month (110 of 100 compute hours; transfer was only 0.03 of 5 GB). It had been awake 435 hours, about 20 a day. It stays up five
+minutes after any query, and nearly every page asks for something (deal votes on every page with deal cards; reviews, comments and
+stories on every product), each address of its own, so a 30-second CDN cache rarely had the answer. Almost all of those answers are "nothing here".
+
+- **Public reads come from cached answers** (`src/lib/community/cached.ts`, Next's data cache, one tag, a day at most). One of them is an
+  index of which products, posts, members and deals have anything at all, so an empty page never asks the database.
+- **Every write the public can see expires them** (`changesPublicReads` in `db.ts`, at the one function every query goes through), so a new
+  comment, vote, hidden post or ban shows as fast as before. An old answer is served while a new one loads.
+- Not chosen: a longer CDN cache (a new comment would show late, and rarely read pages still wake the database), a second free project (it would split
+  the data), a paid plan (not needed for this little traffic).
+- **The price job goes red when the alert emails fail.** It had been green with "402 exceeded the quota" in its log. The prices are still
+  committed and checked first.
+
+## 2026-12-31 · A fast scroll speeds the home page's scroll animations up and skips none (owner)
+
+"if I scroll relatively or moderately fast then it skips a lot of the animations which sucks - it should just speed it up but not skip them".
+Measured: even a steady 500 pixels a second showed step 1 and then nothing until the scroll rested, because a passing scroll was kept from
+changing anything (2026-12-29) and then went straight to the last. That rule is gone.
+
+- `components/home/use-moving-stage.ts` (the same file on every site): the steps follow the scroll one after another, up or down, none left out.
+  When the scroll is quicker than they are, every animation on the stage runs quicker (its playback rate, at most 6 times, no step under 240 ms)
+  and is back at its calm pace once it has caught up. A tap still goes straight there; reduced motion is unchanged.
+- The stage stands still a little longer (56% of a screen for a step of the story, was 42; 44% for a board of moving prices where there is one,
+  was 38), so that a quick scroll has room for all of them.
+- The story's search results had been there before the search was typed (the CSS variable they wait for was out of their reach). They now arrive as
+  it is typed, and the typing is a fifth quicker.
+- Checked at 500 to 5,000 pixels a second, with thumb flicks on a slowed phone and with a wheel: every step shows up to about 1,500 a second and
+  on repeated flicks. A single sweep of three or more screens a second can carry the stage off the screen before its last step.
+  `tests/price-story.test.ts`.

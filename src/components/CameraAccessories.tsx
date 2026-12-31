@@ -34,25 +34,25 @@ export default function CameraAccessories({ slug, market: m }: { slug: string; m
               <p className="text-xs text-muted">{label}</p>
               <p className="truncate font-semibold leading-tight">{row.title}</p>
               <p className="mt-0.5 text-xs text-subtle">
-                Cheapest {one} {forModel ? `for the ${short}` : "for this system"} at {row.retailerName} · {row.condition}
-                {count > 1 ? (
-                  <>
-                    {" · "}
-                    <Link href={marketPath(m, `/accessories/${category}?${forModel ? `camera=${slug}` : `cb=${c.brand}`}`)} prefetch={false} rel="nofollow">
-                      {count} options
-                    </Link>
-                  </>
-                ) : null}
+                {one.charAt(0).toUpperCase() + one.slice(1)} {forModel ? `for the ${short}` : "for this system"} · {row.condition}
+                {count > 1 ? ` · ${count} options` : null}
               </p>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-3">
-              <p className="price font-bold">{price(row.price, row.currency)}</p>
+              <p className="price font-bold">{count > 1 && <span className="text-xs font-normal text-subtle">From </span>}{price(row.price, row.currency)}</p>
+              {/* More than one shop's listing: the button opens them all, never the cheapest one's shop (owner, 2026-12-30). */}
+              {count > 1 ? (
+                <Link href={marketPath(m, `/accessories/${category}?${forModel ? `camera=${slug}` : `cb=${c.brand}`}`)} prefetch={false} rel="nofollow" className="btn-ghost w-24 px-2">
+                  Compare
+                </Link>
+              ) : (
               <div className="w-20 text-right">
                 <OutboundLink href={row.href} retailer={row.retailer} product={slug} placement="camera-accessories" className={`${row.paid ? "btn-buy" : "btn-ghost"} w-full px-2`}>
                   View<span className="sr-only"> at {row.retailerName}</span>
                 </OutboundLink>
                 {row.paid && <p className="mt-0.5 text-[10px] leading-none text-subtle">Paid link</p>}
               </div>
+              )}
             </div>
           </li>
         ))}

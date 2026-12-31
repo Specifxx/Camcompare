@@ -42,7 +42,10 @@ an owner status), public through the API; plus `community_reports`,
 owner, never public, never on `/admin`), private. They are read **at
 request time by client fetches only** (and by the owner's `/admin`), after the static page renders, through
 `/api/community/*` GETs the CDN caches for 30 s (`s-maxage=30,
-stale-while-revalidate=60`) so a busy page costs one query a minute. No page
+stale-while-revalidate=60`). **Behind the CDN they read only the cached answers in
+`src/lib/community/cached.ts`, never the database** (2026-12-31: one query per page view kept
+the free Neon project awake all day and it was cut off for ten days). A write the public can
+see expires them (`changesPublicReads`, `db.ts`); `tests/community-cache.test.ts`. No page
 reads them at build time or server-side, pages stay static, and thread and
 member, thread and story pages are static shells (`/community/t`, `/u`,
 `/stories/p`, via rewrites). A story is noindex (added by the page's script)
@@ -184,6 +187,8 @@ The US is the site root; the others live under `/uk`, `/eu`, `/au` and `/sg`
 **The quick view's order (owner, 2026-12-28: the listings "should be at the very, very top"):** photo, name and cheapest price on the
 left; on the right eBay's stored listings (`EbayListingTiles`), the small price history (`QuickHistory`), then the price rows, then
 alerts, share and specs. `tests/quickview-order.test.ts`.
+**Camera and lens pages the same (owner, 2026-12-30, `ItemTop.tsx`):** left photo, name, the alert; right eBay's listings, price history, the price rows. No
+best-price box (`PriceBox` is gone). `tests/item-page-order.test.ts`.
 
 ## Ads
 
@@ -223,6 +228,19 @@ slugs, which pushes to a `ccr-thumbs-*` branch for review by eye). Never a drawn
   A site never lists, tiles, searches or links a site on the other side (`sameSide` in `lib/family-network.ts`, the same file in every
   repo). A page carries at most ONE link to another site of ours, in the footer, to `/our-sites` (brand names, one URL each).
   A contextual link from a guide to another game is allowed when it is natural; a block repeated on every page is not.
+
+## Price history is a Premium feature (owner, 2026-12-30)
+
+Everyone sees 1D and 7D, 7D first; 30D, 3M and All are locked and a press opens a quiet Premium line in place, never by itself
+(`lib/history-access.ts`, `components/HistoryRanges.tsx`). Never send more than the free week in a page or the quick view's data. A paid
+range draws the shops' own prices only, never eBay's or Amazon's. `tests/history-access.test.ts`.
+
+## No best-price spotlight (owner, 2026-12-30)
+
+"We should not have like an area ... spotlighting the best price, like buy from, like cheapest at this site ... It should be like a non-biased price row where
+you have all the price rows, and we still just have eBay and TCG Play at the very top." No box, sticky bar, button, tile, sentence, title or link picture
+names ONE store as the cheapest or the place to buy. Say "From $X · N stores" and link to the rows. Only the rows name stores, with their small tag; a list
+of deals on several products may name each row's store. `tests/no-price-spotlight.test.ts`.
 
 ## Checks
 

@@ -16,12 +16,13 @@ export const PLAN_SITE = {
   itemHref: (href: string, region?: string) => (/^\/(cameras|lenses)\//.test(href) && region && isMarket(region) ? marketPath(region, href) : href),
   kinds: ["sealed"] as const,
   silver: [
+    { name: "Full Price History", line: "Every price we have on record, not just the last 7 days", icon: "chart", href: "" },
     { name: "No Pop-ups", line: "Not one pop-up ad while you are signed in", icon: "shield", href: "/premium" },
     { name: "One Membership", line: "Silver counts on every one of our sites with Premium", icon: "star", href: "/account" },
   ] satisfies PlanFeature[] as PlanFeature[],
   bullets: {
     bronze: ["Compare prices at every store", "Specs side by side", "Price alerts by email", "Top rows of every Premium tool"],
-    silver: ["No pop-up ads", "One membership for all our sites with Premium", "200 price alerts on our other price sites", "Supports a free, independent site"],
+    silver: ["Full price history on every product", "No pop-up ads", "One membership for all our sites with Premium", "200 price alerts on our other price sites", "Supports a free, independent site"],
     gold: ["Everything in Silver", "Every price move, by day, week or month", "What is selling out, and what is at its lowest", "Stores priced well below the rest", "CSV download of every list"],
     diamond: ["Everything in Gold", "Your prices ranked against every rival", "Stock Gaps: what you should be selling", "Refreshed after every price import", "Verified mark on your store"],
   },
@@ -30,6 +31,7 @@ export const PLAN_SITE = {
       title: "Prices and alerts",
       rows: [
         { name: "Compare prices at every store", cells: [true, true, true, true] },
+        { name: "Price history", cells: ["7 days", "Full", "Full", "Full"] },
         { name: "Specs side by side", cells: [true, true, true, true] },
         { name: "Price alerts by email", cells: [true, true, true, true] },
         { name: "My gear, valued today", cells: [true, true, true, true] },

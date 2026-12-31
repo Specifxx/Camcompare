@@ -26,7 +26,6 @@ const USED_CEILING = 1.35;
 const MIN_DEAL_PCT = 10;
 
 const PLACE: Record<MarketCode, string> = { us: "in the US", uk: "in the UK", eu: "in Europe", au: "in Australia", sg: "in Singapore" };
-const storeName = (o: Offer) => retailer(o.retailer)?.name ?? o.retailer;
 
 /** "December 22, 2026" for the US, "22 December 2026" elsewhere. */
 const dayOf = (m: MarketCode, checkedAt: string) => new Date(checkedAt).toLocaleDateString(m === "us" ? "en-US" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -67,7 +66,7 @@ export function mostWanted(list: readonly Product[], m: MarketCode): Product[] {
 
 const isBody = (p: Product) => "mount" in p && Boolean(p.mount);
 const newSentence = (p: Product, m: MarketCode, best: Offer, stores: number, checkedAt: string) =>
-  `Cheapest store price for a new ${displayName(p, m)}${isBody(p) ? " body" : ""} ${whereAndWhen(m, checkedAt)}: ${price(best.price, MARKETS[m].currency)} at ${storeName(best)}${stores > 1 ? `, in stock at ${stores} stores` : ""}.`;
+  `Cheapest store price for a new ${displayName(p, m)}${isBody(p) ? " body" : ""} ${whereAndWhen(m, checkedAt)}: ${price(best.price, MARKETS[m].currency)}${stores > 1 ? `, in stock at ${stores} stores` : ""}.`;
 
 const typicalUsed = (p: Product, m: MarketCode): number | null => {
   const v = usedValue(historyFor(p.slug, m))?.value ?? null;
@@ -79,7 +78,7 @@ const usedSentence = (p: Product, m: MarketCode, typical: number, checkedAt: str
   `A used ${displayName(p, m)} typically costs ${price(typical, MARKETS[m].currency)} ${PLACE[m]} (asking prices, ${dayOf(m, checkedAt)}).`;
 
 const usedAtStore = (p: Product, m: MarketCode, o: Offer, checkedAt: string) =>
-  `Cheapest store price for a used ${displayName(p, m)}${isBody(p) ? " body" : ""} ${whereAndWhen(m, checkedAt)}: ${price(o.price, MARKETS[m].currency)} at ${storeName(o)}.`;
+  `Cheapest store price for a used ${displayName(p, m)}${isBody(p) ? " body" : ""} ${whereAndWhen(m, checkedAt)}: ${price(o.price, MARKETS[m].currency)}.`;
 
 /** The used price guide's line: the first product of `list` with a typical used price, and today's cheapest store price where it is a sane one. */
 export function usedLine(list: readonly Product[], m: MarketCode, checkedAt: string | null): string | null {
@@ -93,7 +92,7 @@ export function usedLine(list: readonly Product[], m: MarketCode, checkedAt: str
   const row = rows.find((r) => r.store) ?? rows[0];
   if (!row) return null;
   if (row.store && row.store.price === row.typical) return usedAtStore(row.p, m, row.store, checkedAt);
-  return `${usedSentence(row.p, m, row.typical, checkedAt)}${row.store ? ` The cheapest at a store today is ${price(row.store.price, MARKETS[m].currency)} at ${storeName(row.store)}.` : ""}`;
+  return `${usedSentence(row.p, m, row.typical, checkedAt)}${row.store ? ` The lowest at a store today is ${price(row.store.price, MARKETS[m].currency)}.` : ""}`;
 }
 
 /** A list page's line: the first product of `list` (most wanted first) with a backed-up new price; with none in the market, a used one. */
@@ -119,13 +118,13 @@ export function productLine(p: Product, m: MarketCode, checkedAt: string | null)
   return typical ? usedSentence(p, m, typical, checkedAt) : null;
 }
 
-/** "Top picks for vlogging in the US on December 22, 2026: Fujifilm X-T6, $2,099.95 at Camera West; Canon EOS R50 V, …" in the finder's own order. */
+/** "Top picks for vlogging in the US on December 22, 2026: Fujifilm X-T6, $2,099.95; Canon EOS R50 V, …" in the finder's own order. */
 export function picksLine(use: string, list: readonly Product[], m: MarketCode, checkedAt: string | null, max = 2): string | null {
   if (!checkedAt) return null;
   const said = list
     .flatMap((p) => {
       const best = backedNew(offersFor(p.slug, m), launchMinor(p, m));
-      return best ? [`${displayName(p, m)}, ${price(best.price, MARKETS[m].currency)} at ${storeName(best)}`] : [];
+      return best ? [`${displayName(p, m)}, ${price(best.price, MARKETS[m].currency)}`] : [];
     })
     .slice(0, max);
   return said.length ? `Top pick${said.length > 1 ? "s" : ""} for ${use} ${whereAndWhen(m, checkedAt)}: ${said.join("; ")}.` : null;
@@ -140,7 +139,7 @@ export function dealsLine(list: readonly Product[], m: MarketCode, checkedAt: st
     const best = launch ? backedNew(offersFor(p.slug, m), launch) : null;
     const pct = best && launch ? Math.round((1 - best.price / launch) * 100) : 0;
     if (!best || pct < MIN_DEAL_PCT) continue;
-    said.push(`${displayName(p, m)}, ${price(best.price, MARKETS[m].currency)} at ${storeName(best)}, ${pct}% under its launch price`);
+    said.push(`${displayName(p, m)}, ${price(best.price, MARKETS[m].currency)}, ${pct}% under its launch price`);
     if (said.length === max) break;
   }
   return said.length ? `Top camera deal${said.length > 1 ? "s" : ""} ${whereAndWhen(m, checkedAt)}: ${said.join("; ")}.` : null;

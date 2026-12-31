@@ -49,14 +49,12 @@ test("BUG-07: the shared buy button is 44px tall", () => {
   assert.match(css, /\.btn \{\n    @apply inline-flex items-center justify-center gap-1\.5 rounded-xl px-4 py-3/);
 });
 
-test("BUG-08: rows and the hero show 'In stock as of' from the offer's seenAt, never a bare 'In stock'", () => {
+test("BUG-08: rows show 'In stock as of' from the offer's seenAt, never a bare 'In stock'", () => {
   const built = read("src/lib/offer-rows.ts");
   assert.match(built, /seenAt: o\.seenAt/);
   const rows = read("src/components/OfferRows.tsx");
   assert.match(rows, /<SeenAgo at=\{row\.seenAt\} \/>/);
   assert.match(rows, /<SeenAgo at=\{l\.seenAt\} \/>/);
-  const hero = read("src/components/PriceBox.tsx");
-  assert.match(hero, /<SeenAgo at=\{o\.seenAt\} \/>/);
 });
 
 test("Premium ad-free never existed here: no ad-free code to remove", () => {
