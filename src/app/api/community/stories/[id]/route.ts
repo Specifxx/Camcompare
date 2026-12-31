@@ -2,9 +2,10 @@
 // PATCH  /api/community/stories/<id> {title, body, verdict?, cover?, tags, products}: edit your own
 //        (a featured story leaves the featured list until the owner looks again).
 // DELETE /api/community/stories/<id>: delete your own (comments stay under "[deleted]").
+import { cachedStory } from "@/lib/community/cached";
 import { fail, guardRead, guardWrite, logSafe, privateJson, publicJson, requireMember } from "@/lib/community/http";
 import { ID_RE } from "@/lib/community/rules";
-import { deleteStory, editStory, getStory, knownProducts } from "@/lib/community/stories-db";
+import { deleteStory, editStory, knownProducts } from "@/lib/community/stories-db";
 import { firstError, storyInput } from "@/lib/community/validate";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +18,7 @@ export async function GET(req: Request, { params }: Ctx) {
   if (blocked) return blocked;
   if (!ID_RE.test(params.id)) return fail(404, "That story doesn't exist.");
   try {
-    const s = await getStory(params.id);
+    const s = await cachedStory(params.id);
     return s ? publicJson({ ok: true, story: s }) : fail(404, "That story doesn't exist or was removed.");
   } catch (e) {
     console.error(`community: story read failed: ${logSafe(e)}`);

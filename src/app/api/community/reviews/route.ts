@@ -3,7 +3,8 @@
 // POST /api/community/reviews {product, rating 1-5, body}: one review per
 //      member per product; posting again replaces your review.
 import { product } from "@/lib/catalog";
-import { listReviews, recentPosts, upsertReview } from "@/lib/community/db";
+import { cachedReviews } from "@/lib/community/cached";
+import { recentPosts, upsertReview } from "@/lib/community/db";
 import { clientIp, fail, guardRead, guardWrite, limiters, logSafe, pageParam, POST_WINDOW_MIN, POSTS_PER_WINDOW, privateJson, publicJson, requireMember, tooMany } from "@/lib/community/http";
 import { notifyOwnerBounded } from "@/lib/community/notify";
 import { isSort, PAGE_MAX, SLUG_RE } from "@/lib/community/rules";
@@ -22,7 +23,7 @@ export async function GET(req: Request) {
   if (!SLUG_RE.test(slug) || !product(slug)) return fail(400, "Unknown product.");
   const sort = isSort(u.searchParams.get("sort")) ? (u.searchParams.get("sort") as "top" | "new") : "top";
   try {
-    return publicJson({ ok: true, ...(await listReviews(slug, sort, pageParam(u.searchParams.get("page"), PAGE_MAX))) });
+    return publicJson({ ok: true, ...(await cachedReviews(slug, sort, pageParam(u.searchParams.get("page"), PAGE_MAX))) });
   } catch (e) {
     console.error(`community: reviews read failed: ${logSafe(e)}`);
     return fail(500, "Reviews didn't load. Please try again in a minute.");

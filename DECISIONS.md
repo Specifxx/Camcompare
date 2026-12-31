@@ -3262,6 +3262,22 @@ Every feature was told twice before the plans, and the plans started more than s
   takes about half a screen of scroll. A screen under 620px high, no scripts or reduced motion: plain cards one under the other.
 - `PremiumShow.tsx` and `show.css` are the same files on every site (OP Compare's import differs). `tests/premium-open.test.ts` pins the order.
 
+## 2026-12-31: The community's database is allowed to sleep
+
+From about 22 December comments, stories, votes and requests answered 500 and no price alert email went out: the free Neon project had
+used its month (110 of 100 compute hours; transfer was only 0.03 of 5 GB). It had been awake 435 hours, about 20 a day. It stays up five
+minutes after any query, and nearly every page asks for something (deal votes on every page with deal cards; reviews, comments and
+stories on every product), each address of its own, so a 30-second CDN cache rarely had the answer. Almost all of those answers are "nothing here".
+
+- **Public reads come from cached answers** (`src/lib/community/cached.ts`, Next's data cache, one tag, a day at most). One of them is an
+  index of which products, posts, members and deals have anything at all, so an empty page never asks the database.
+- **Every write the public can see expires them** (`changesPublicReads` in `db.ts`, at the one function every query goes through), so a new
+  comment, vote, hidden post or ban shows as fast as before. An old answer is served while a new one loads.
+- Not chosen: a longer CDN cache (a new comment would show late, and rarely read pages still wake the database), a second free project (it would split
+  the data), a paid plan (not needed for this little traffic).
+- **The price job goes red when the alert emails fail.** It had been green with "402 exceeded the quota" in its log. The prices are still
+  committed and checked first.
+
 ## 2026-12-31 · A fast scroll speeds the home page's scroll animations up and skips none (owner)
 
 "if I scroll relatively or moderately fast then it skips a lot of the animations which sucks - it should just speed it up but not skip them".

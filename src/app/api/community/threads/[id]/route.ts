@@ -1,7 +1,8 @@
 // GET    /api/community/threads/<id>: one thread (public, CDN-cached 30 s).
 // PATCH  /api/community/threads/<id> {title, body}: edit your own.
 // DELETE /api/community/threads/<id>: delete your own (replies stay under "[deleted]").
-import { deleteThread, editThread, getThread } from "@/lib/community/db";
+import { cachedThread } from "@/lib/community/cached";
+import { deleteThread, editThread } from "@/lib/community/db";
 import { fail, guardRead, guardWrite, logSafe, privateJson, publicJson, requireMember } from "@/lib/community/http";
 import { ID_RE } from "@/lib/community/rules";
 import { firstError, threadEdit } from "@/lib/community/validate";
@@ -16,7 +17,7 @@ export async function GET(req: Request, { params }: Ctx) {
   if (blocked) return blocked;
   if (!ID_RE.test(params.id)) return fail(404, "That thread doesn't exist.");
   try {
-    const t = await getThread(params.id);
+    const t = await cachedThread(params.id);
     return t ? publicJson({ ok: true, thread: t }) : fail(404, "That thread doesn't exist or was removed.");
   } catch (e) {
     console.error(`community: thread read failed: ${logSafe(e)}`);

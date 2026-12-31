@@ -3,7 +3,8 @@
 // (lib/feedback.ts, lib/alerts.ts). Unlike them this is public,
 // user-generated content, read at request time by client fetches through
 // /api/community/* GETs that the CDN caches for 30 s (DECISIONS.md,
-// 2026-10-17 "Community v1"). No page reads it at build time.
+// 2026-10-17 "Community v1"), and those read it through ./cached.ts, never
+// from here (2026-12-31). No page reads it at build time.
 //
 // Never returned by a public query: email, user ids, session and token rows.
 // Scores are always computed from the votes (never a stored counter, so a
@@ -11,6 +12,7 @@
 // Hidden posts, and every post by a banned member, are left out of every
 // public read; a deleted comment shows as "[deleted]" only while it has replies.
 import { neon } from "@neondatabase/serverless";
+import { revalidateTag } from "next/cache";
 import { isCamExpert, PAGE_SIZE, type Author, type BoardSlug, type CommentItem, type ReviewItem, type ReviewSummary, type Sort, type ThreadItem, type VoteKind, type VoteValue } from "./rules";
 
 export const communityConfigured = () => Boolean(process.env.DATABASE_URL?.trim());
@@ -194,11 +196,31 @@ function ensureTables(s: Sql): Promise<void> {
   return ready;
 }
 
-/** One query against the community tables (created first if needed). For the other community modules (lib/community/stories-db.ts). */
+/** The cache tag on every public answer (./cached.ts). */
+export const COMMUNITY_TAG = "community";
+
+/**
+ * Whether a statement changes what the public sees: any write to a post or
+ * vote, a new username or a ban. Sessions, sign-in links, reports, notices,
+ * gear lists and "last seen" don't.
+ */
+export const changesPublicReads = (text: string) =>
+  /^\s*(INSERT INTO|UPDATE|DELETE FROM)\s+community_(comments|reviews|threads|posts|requests|votes)\b/i.test(text) || /^\s*UPDATE\s+community_users\s+SET\s+(username|banned)\b/i.test(text);
+
+/** One query against the community tables (created first if needed). For the other community modules (lib/community/stories-db.ts). A write the public can see expires the cached answers. */
 export async function q(text: string, params: unknown[] = []): Promise<Record<string, unknown>[]> {
   const s = db();
   await ensureTables(s);
-  return (await s.query(text, params, opts())) as Record<string, unknown>[];
+  const rows = (await s.query(text, params, opts())) as Record<string, unknown>[];
+  if (changesPublicReads(text)) {
+    try {
+      revalidateTag(COMMUNITY_TAG);
+    } catch (e) {
+      // The write itself is saved: never fail it over the cache.
+      console.error(`community: cached answers not expired: ${e instanceof Error ? e.message.slice(0, 120) : "unknown"}`);
+    }
+  }
+  return rows;
 }
 
 const iso = (v: unknown) => (v instanceof Date ? v.toISOString() : v == null ? null : String(v));
@@ -504,13 +526,44 @@ export async function myVotes(userId: string, kind: VoteKind, targets: string[])
   return Object.fromEntries(rows.map((r) => [String(r.target), n(r.value) as VoteValue]));
 }
 
-/** Scores for many deal keys in one query; keys nobody voted on are 0. */
-export async function dealScores(keys: string[]): Promise<Record<string, number>> {
-  const out: Record<string, number> = Object.fromEntries(keys.map((k) => [k, 0]));
-  if (!keys.length) return out;
-  const rows = await q("SELECT v.target, SUM(v.value)::int AS score FROM community_votes v JOIN community_users u ON u.id = v.user_id AND NOT u.banned WHERE v.kind = 'deal' AND v.target = ANY($1::text[]) GROUP BY v.target", [keys]);
-  for (const r of rows) out[String(r.target)] = n(r.score);
-  return out;
+// ---------------------------------------------------------------- what exists at all
+
+export type PublicIndex = {
+  /** Targets with a visible comment ("product:sony-a7-iv"). */
+  commented: string[];
+  /** Products with a visible review. */
+  reviewed: string[];
+  /** Products a visible story names. */
+  storied: string[];
+  /** Visible posts, by id (deleted ones included: they show as "[deleted]"). */
+  threads: string[];
+  stories: string[];
+  requests: string[];
+  /** Usernames, lowercase. */
+  members: string[];
+  /** Deal keys with votes, and their scores. */
+  deals: [string, number][];
+};
+
+/** What has any public content, in one query, so an empty page needs none of its own (./cached.ts). Server-side only. */
+export async function publicIndex(): Promise<PublicIndex> {
+  const visible = (table: string, col: string) => `ARRAY(SELECT DISTINCT p.${col}::text FROM ${table} p JOIN community_users u ON u.id = p.user_id AND NOT u.banned WHERE NOT p.hidden)`;
+  const [r] = await q(`SELECT ${visible("community_comments", "target")} AS commented, ${visible("community_reviews", "product")} AS reviewed,
+    ${visible("community_threads", "id")} AS threads, ${visible("community_posts", "id")} AS stories, ${visible("community_requests", "id")} AS requests,
+    ARRAY(SELECT DISTINCT s.slug FROM community_posts p JOIN community_users u ON u.id = p.user_id AND NOT u.banned, unnest(p.products) AS s(slug) WHERE NOT p.hidden AND NOT p.deleted) AS storied,
+    ARRAY(SELECT username_lower FROM community_users WHERE username_lower IS NOT NULL AND NOT banned) AS members,
+    (SELECT COALESCE(json_agg(json_build_array(d.target, d.score)), '[]') FROM (SELECT v.target, SUM(v.value)::int AS score FROM community_votes v JOIN community_users u ON u.id = v.user_id AND NOT u.banned WHERE v.kind = 'deal' GROUP BY v.target) d) AS deals`);
+  const list = (v: unknown) => (Array.isArray(v) ? v.map(String) : []);
+  return {
+    commented: list(r?.commented),
+    reviewed: list(r?.reviewed),
+    storied: list(r?.storied),
+    threads: list(r?.threads),
+    stories: list(r?.stories),
+    requests: list(r?.requests),
+    members: list(r?.members),
+    deals: (Array.isArray(r?.deals) ? r.deals : []).map((d: unknown[]) => [String(d[0]), n(d[1])]),
+  };
 }
 
 // ---------------------------------------------------------------- rate limits across instances
