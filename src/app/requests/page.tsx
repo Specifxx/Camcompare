@@ -1,3 +1,4 @@
+import { googleRobots } from "@/lib/google-core";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Requests from "@/components/community/Requests";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: "Feedback & requests",
   description: `Ask ${SITE_NAME} to track a store, add a camera or lens, or build a feature, and vote on what others asked for.`,
   alternates: { canonical: "/requests" },
+  ...googleRobots("/requests"),
 };
 
 export default function RequestsPage() {

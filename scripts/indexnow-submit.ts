@@ -1,4 +1,4 @@
-// Submit every URL in the live sitemap to IndexNow (Bing, Yandex, Seznam, Naver)
+// Submit every URL in the live /all-pages.xml (Google's /sitemap.xml is shorter) to IndexNow (Bing, Yandex, Seznam, Naver)
 // so they recrawl now. Run daily by .github/workflows/indexnow-submit.yml, and
 // by hand from Actions.
 //
@@ -25,9 +25,9 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
   const site = (process.env.SITE_URL || "https://www.camcompare.app").replace(/\/+$/, "");
-  const plan = submissionPlan(await sitemapUrls(`${site}/sitemap.xml`, get));
+  const plan = submissionPlan(await sitemapUrls(`${site}/all-pages.xml`, get));
   if (!plan || !plan.urls.length) {
-    console.error(`IndexNow: ${site}/sitemap.xml listed no page URLs — nothing submitted.`);
+    console.error(`IndexNow: ${site}/all-pages.xml listed no page URLs — nothing submitted.`);
     process.exitCode = 1;
     return;
   }

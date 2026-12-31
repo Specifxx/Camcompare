@@ -1,3 +1,4 @@
+import { googleRobots } from "@/lib/google-core";
 import type { Metadata } from "next";
 import MyGear from "@/components/collection/MyGear";
 import { SITE_NAME } from "@/lib/site";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   title: "My gear: what your camera collection is worth",
   description: `Track the cameras and lenses you own like a portfolio: today's estimated used value, gain or loss on what you paid, and value over time, from ${SITE_NAME}'s used and new prices.`,
   alternates: { canonical: "/collection" },
+  ...googleRobots("/collection"),
 };
 
 export default function CollectionPage() {

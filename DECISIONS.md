@@ -3304,3 +3304,15 @@ changing anything (2026-12-29) and then went straight to the last. That rule is 
 - Checked at 500 to 5,000 pixels a second, with thumb flicks on a slowed phone and with a wheel: every step shows up to about 1,500 a second and
   on repeated flicks. A single sweep of three or more screens a second can carry the stage off the screen before its last step.
   `tests/price-story.test.ts`.
+
+## Google reads a short list; every other engine keeps every page (2026-12-31, owner: "less is more")
+
+- Bill: "lets cut down on stuff to make our SEO better - less is more". We listed 2,823 addresses; Google showed 90 of them in 28 days. More than half
+  were the same page again for another country.
+- `lib/google-core.ts` now decides what Google is asked to read: the US edition (cameras announced from 2020, lenses from 2024, comparisons where both
+  products are, lists, guides, /world), each other market's home and camera price comparison, and 54 older US pages somebody reached from Google in 90
+  days (`lib/google-earned.ts`, frozen). About 730 addresses. Accessories, the community, stories, requests and My gear are out.
+- The rest say noindex to Google by name only. They stay live, linked and in `/all-pages.xml`, which IndexNow sends to Bing and the others. Hreflang names
+  only copies Google may read.
+- By market and year announced, never stock or price, so a page does not flip in and out. Off switch: `GOOGLE_CORE_ONLY = false`. Read on 10 and
+  24 January. `tests/google-core.test.ts`.

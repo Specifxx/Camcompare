@@ -4,12 +4,13 @@
 // outside the US are noindex until that market has an offer, and are left
 // out of the hreflang set and the sitemap until then.
 import type { Metadata } from "next";
+import { googleRobots, inGoogleCore } from "./google-core";
 import { MARKET_CODES, MARKETS, marketPath, type MarketCode } from "./markets";
 import { SITE_NAME } from "./site";
 
 export function alternates(path: string, indexable: (m: MarketCode) => boolean = () => true): NonNullable<Metadata["alternates"]> {
   const languages: Record<string, string> = {};
-  for (const m of MARKET_CODES) if (m === "us" || indexable(m)) for (const code of MARKETS[m].hreflang) languages[code] = marketPath(m, path);
+  for (const m of MARKET_CODES) if (m === "us" || (indexable(m) && inGoogleCore(path, m))) for (const code of MARKETS[m].hreflang) languages[code] = marketPath(m, path);
   languages["x-default"] = path;
   return { languages };
 }
@@ -38,6 +39,6 @@ export function pageMeta(opts: {
     alternates: { canonical: url, ...alternates(opts.path, opts.indexable) },
     openGraph: { title: opts.title, description: opts.description, url, siteName: SITE_NAME, type: "website", locale: MARKETS[opts.market].locale.replace("-", "_"), images: [opts.image ?? "/opengraph-image"] },
     twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images: [opts.image ?? "/opengraph-image"] },
-    ...(opts.index === false ? { robots: { index: false, follow: true } } : {}),
+    ...(opts.index === false ? { robots: { index: false, follow: true } } : googleRobots(opts.path, opts.market)),
   };
 }

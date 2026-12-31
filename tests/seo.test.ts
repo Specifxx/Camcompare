@@ -65,7 +65,7 @@ test("every sitemap URL is indexable, self-canonical, and its hreflang points on
     assert.equal(md.alternates?.canonical, path, `canonical of ${path}`);
     for (const href of Object.values(md.alternates?.languages ?? {})) assert.ok(set.has(abs(String(href))), `hreflang ${href} from ${path} is not in the sitemap`);
   }
-  assert.ok(checked > 1000, `resolved ${checked}`);
+  assert.ok(checked > 300, `resolved ${checked}`);
 });
 
 test("a market's page of a product it doesn't list is noindex, out of the sitemap and out of hreflang", async () => {
@@ -170,7 +170,8 @@ test("SEO-9: type and sensor hubs list priced cameras cheapest first, are in the
   const { TYPE_HUBS, SENSOR_HUBS, hubData, hubPath, hubIndexable, HUB_INDEX_MIN } = await import("../src/lib/hubs");
   const { sitemap, home } = await load();
   void home;
-  const urls = new Set((sitemap() as { url: string }[]).map((x) => x.url));
+  void sitemap; // the full list: Google is asked to read the US hubs only (lib/google-core.ts)
+  const urls = new Set(((await import("../src/lib/all-pages")).allPages() as { url: string }[]).map((x) => x.url));
   const { metadataForHub } = await import("../src/components/curated/HubView");
   const mirrorless = TYPE_HUBS.find((h) => h.key === "mirrorless")!;
   const us = hubData(mirrorless, "us");

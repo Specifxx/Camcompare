@@ -1,3 +1,4 @@
+import { googleRobots } from "@/lib/google-core";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Threads from "@/components/community/Threads";
@@ -12,7 +13,7 @@ const find = (slug: string) => BOARDS.find((b) => b.slug === slug);
 export function generateMetadata({ params }: { params: { board: string } }): Metadata {
   const b = find(params.board);
   if (!b) return {};
-  return { title: `${b.name}: community board`, description: b.blurb, alternates: { canonical: `/community/${b.slug}` } };
+  return { title: `${b.name}: community board`, description: b.blurb, alternates: { canonical: `/community/${b.slug}` }, ...googleRobots(`/community/${b.slug}`) };
 }
 
 export default function BoardPage({ params }: { params: { board: string } }) {
