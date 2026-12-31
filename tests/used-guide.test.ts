@@ -8,7 +8,7 @@ import { abs } from "../src/lib/site";
 
 // The views and the sitemap import components with JSX at module level (as in seo.test.ts).
 (globalThis as { React?: unknown }).React = React;
-const load = async () => ({ sitemap: (await import("../src/app/sitemap")).default, ...(await import("../src/views/UsedView")) });
+const load = async () => ({ sitemap: (await import("../src/lib/all-pages")).allPages, ...(await import("../src/views/UsedView")) });
 
 test("the used guide lists only products with a typical used price, most-listed first", async () => {
   const { usedRows } = await load();

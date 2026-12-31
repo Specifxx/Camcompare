@@ -1,3 +1,4 @@
+import { googleRobots } from "@/lib/google-core";
 import type { Metadata } from "next";
 import Stories from "@/components/community/Stories";
 import { STORY_TAGS } from "@/lib/community/stories";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: "Member reviews & stories",
   description: `Hands-on camera and lens reviews, guides, first impressions and deal tips written by ${SITE_NAME} members who own the gear.`,
   alternates: { canonical: "/stories" },
+  ...googleRobots("/stories"),
 };
 
 export default function StoriesPage() {

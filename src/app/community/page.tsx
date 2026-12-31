@@ -1,3 +1,4 @@
+import { googleRobots } from "@/lib/google-core";
 import type { Metadata } from "next";
 import Threads from "@/components/community/Threads";
 import { BOARDS, CAMEXPERT_KARMA, CAMEXPERT_MIN_ACCOUNT_DAYS } from "@/lib/community/rules";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: "Community: camera and lens discussion boards",
   description: `Ask about cameras and lenses, share deals and the story behind your shots, and get advice from other ${SITE_NAME} members.`,
   alternates: { canonical: "/community" },
+  ...googleRobots("/community"),
 };
 
 export default function CommunityPage() {

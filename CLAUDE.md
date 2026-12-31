@@ -131,6 +131,12 @@ The US is the site root; the others live under `/uk`, `/eu`, `/au` and `/sg`
 - **Compare pairs are global.** `/compare/<a>-vs-<b>` pages exist once for
   every market; their price row follows the visitor's market client-side.
 
+## Google reads a short list (owner, 2026-12-31: "less is more")
+
+`lib/google-core.ts` decides which pages Google is asked to read, for the page's robots tag, hreflang (`lib/seo.ts`) and `/sitemap.xml` alike. The rest
+say noindex to Google by name only and stay in `/all-pages.xml` (IndexNow). A new page type goes in `lib/all-pages.ts`; one that does not use `pageMeta`
+spreads `googleRobots(path)`. The rule never reads stock or price. Off switch `GOOGLE_CORE_ONLY`. `tests/google-core.test.ts`.
+
 ## Catalog rules
 
 - **Specs are facts from the maker's spec sheet. Use `null` rather than a

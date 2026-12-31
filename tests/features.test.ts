@@ -61,11 +61,12 @@ test("a switched path is always one site path, never a //host URL", () => {
 });
 
 test("the EU market's hreflang names every EU country, while it is indexable", () => {
-  const all = alternates("/cameras/x").languages as Record<string, string>;
-  assert.equal(all["en-DE"], "/eu/cameras/x");
-  assert.equal(all["en-IE"], "/eu/cameras/x");
-  assert.equal(all["en-GB"], "/uk/cameras/x");
-  assert.equal(all["x-default"], "/cameras/x");
+  // A page every market keeps in Google (lib/google-core.ts): the camera pages of the other markets are the US page again.
+  const all = alternates("/compare-camera-prices").languages as Record<string, string>;
+  assert.equal(all["en-DE"], "/eu/compare-camera-prices");
+  assert.equal(all["en-IE"], "/eu/compare-camera-prices");
+  assert.equal(all["en-GB"], "/uk/compare-camera-prices");
+  assert.equal(all["x-default"], "/compare-camera-prices");
   const usOnly = alternates("/cameras/x", () => false).languages as Record<string, string>;
   assert.deepEqual(Object.keys(usOnly).sort(), ["en-US", "x-default"]);
 });

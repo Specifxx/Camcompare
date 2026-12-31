@@ -1,3 +1,4 @@
+import { googleRobots } from "@/lib/google-core";
 import type { Metadata } from "next";
 import AnswerLine from "@/components/AnswerLine";
 import { FollowLink } from "@/components/ComparePrices";
@@ -27,7 +28,7 @@ export function pairMetadata(pair: string): Metadata {
     title: `${a.item.name} vs ${b.item.name}: specs and prices compared`,
     description: `${a.item.name} (${blurb(a)}) or ${b.item.name} (${blurb(b)})? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.`,
     alternates: { canonical: `/compare/${pairSlug(a.item, b.item)}` },
-    ...(isIndexedPair(a, b) ? {} : { robots: { index: false, follow: true } }),
+    ...(isIndexedPair(a, b) ? googleRobots(`/compare/${pairSlug(a.item, b.item)}`) : { robots: { index: false, follow: true } }),
   };
 }
 
