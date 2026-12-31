@@ -1,7 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { anyCamera, args, segments, specDefs, topSlugs } from "../src/lib/guide-blocks";
+import { STORIES } from "../src/lib/guide-stories";
 import { guides } from "../src/lib/guides";
+import { hasLicensedThumb } from "../src/lib/images";
 import { product } from "../src/lib/catalog";
 
 test("a block is a whole line; everything else is Markdown, in order", () => {
@@ -33,5 +35,15 @@ test("every product a post names exists in the catalog, and every post has a dat
     for (const m of g.body.matchAll(/^\[\[(picks|specs):([^\]|]+)/gm)) for (const slug of m[2].split(",")) assert.ok(anyCamera(slug.trim()), `${g.slug}: unknown product ${slug}`);
     if (g.hero) assert.ok(anyCamera(g.hero), `${g.slug}: unknown hero ${g.hero}`);
     for (const m of g.body.matchAll(/\]\(\/guides\/([a-z0-9-]+)\)/g)) assert.ok(guides().some((x) => x.slug === m[1]), `${g.slug}: links to missing guide ${m[1]}`);
+  }
+});
+
+test("every story block a post places exists, and every photo in one is a licensed thumbnail of a product page", () => {
+  const used = guides().flatMap((g) => [...g.body.matchAll(/^\[\[story:([^\]]+)\]\]/gm)].map((m) => m[1]));
+  assert.deepEqual(used.filter((n) => !STORIES[n]), []);
+  assert.deepEqual(Object.keys(STORIES).filter((n) => !used.includes(n)), []);
+  for (const html of Object.values(STORIES)) for (const m of html.matchAll(/\/cameras\/([a-z0-9-]+)"/g)) {
+    assert.ok(product(m[1]), m[1]);
+    assert.ok(hasLicensedThumb(m[1]), m[1]);
   }
 });

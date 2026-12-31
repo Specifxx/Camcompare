@@ -871,6 +871,8 @@ html[data-wall="list"] .cam-cell .cam-card { flex: 1; min-width: 0; }
 .more-row[data-open] > .more-btn { margin-top: .625rem; }
 .more-row[data-open] > .more-btn svg { transform: rotate(180deg); }
 
+/* Scroll-driven blocks in guides (src/styles/story.css) take the site's own colours. */
+.st { --st-accent: rgb(var(--c-accent)); --st-page: rgb(var(--c-bg)); }
 /* story:start (owner, 2026-12-29: "when you scroll down, it visually like shows you like what our website does ... like the price rows and
    everything"). One real product on one still stage (components/home/PriceStory.tsx): typed, compared, put in order, charted. `data-step` says
    which of the four; the page's scroll sets it (use-moving-stage.ts). Only opacity and transform move, never a blur or a photo's size. */

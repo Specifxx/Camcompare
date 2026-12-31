@@ -3149,6 +3149,16 @@ and then you have all the price history, and then you have the price row". Quick
 - With no listing the block is one slim tagged "Search eBay" line. Fewer than two days of prices, no chart.
 - The chart reads the product page's own static file (`/history/<market>/<slug>.json`). Placement ids are unchanged; no eBay call.
 
+## The new-year guide, and scroll-driven blocks in guides (2026-12-29)
+
+Bill, 29 Dec: guides for the new year on every site, "make them really cool, dynamic, like have some scroll animations".
+`/guides/when-to-buy-a-camera-2027` answers one question with our own counts of 28 December (launch price against today, Black Friday
+against today, announcement months); every count is dated in the text, and live prices use the usual `{{price:}}` tokens.
+
+- `[[story:name]]` places a block from `src/lib/guide-stories.ts`, drawn by `src/lib/story.ts` and `src/styles/story.css`: plain
+  HTML and CSS scroll timelines, no script. Everything is readable without motion, and nothing moves for reduced motion.
+- No rumoured cameras. The CP+ dates are PetaPixel's.
+
 ## 2026-12-29 · The home page shows what the site does while you scroll, and the search box can be tried with a tap (owner)
 
 "when you scroll down, it visually like shows you like what our website does ... like the price rows and everything in a very, very like very cool
