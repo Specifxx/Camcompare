@@ -1,5 +1,6 @@
 "use client";
 // The visitor's membership as this browser knows it, the header link, the account page and the no-pop-up gate (one file, client only).
+import { TrialNote } from "@/components/plans/TrialNote";
 import { CheckInDot, DayBar } from "@/components/plans/DayBar";
 import { useEffect, useState, type ReactNode } from "react";
 import { emailSignInLink, codeFromHash, openBilling, readStored, refreshPremium, signInWithCode, trackPremium, untilLine, writeStored, type StoredPremium } from "@/lib/premium-member";
@@ -79,6 +80,7 @@ export function AccountPanel() {
   if (p.status === "out") {
     return (
       <>
+        <TrialNote />
         <p>
           One account, free, for every one of our sites that has accounts. <a className="underline" href="/premium">See what Silver, Gold and Diamond add</a>.
         </p>
@@ -108,11 +110,19 @@ export function AccountPanel() {
   );
 }
 
+/** The page an emailed link carries as &n= (the one they were going to), or null. */
+function carried(hash: string): string | null {
+  const n = /[#&]n=([^&]+)/.exec(hash)?.[1];
+  const p = n ? decodeURIComponent(n) : "";
+  return /^\/(?!\/)[\w\-/?=&.]*$/.test(p) ? p : null;
+}
+
 /** /account/verify: takes the sign-in code out of the link's fragment, signs in, and goes on. */
 export function VerifyLink() {
   const [msg, setMsg] = useState("Signing you in…");
   useEffect(() => {
     const c = codeFromHash(location.hash);
+    const to = carried(location.hash);
     history.replaceState(null, "", location.pathname);
     if (!c) {
       setMsg("That sign-in link isn't valid. Ask for a new one on the account page.");
@@ -123,7 +133,7 @@ export function VerifyLink() {
       let next = "/account";
       try { next = sessionStorage.getItem("acct_next") || next; sessionStorage.removeItem("acct_next"); } catch { /* fine */ }
       trackPremium("signin_complete", { method: "email" });
-      location.replace(/^\/[a-z]/.test(next) ? next : "/account");
+      location.replace(to ?? (/^\/[a-z]/.test(next) ? next : "/account"));
     });
   }, []);
   return <p aria-live="polite">{msg}</p>;
