@@ -3,6 +3,7 @@ import { useCallback, useState, type CSSProperties, type ReactNode } from "react
 import { pressLocked } from "@/lib/feature-lock";
 import { DEFAULT_RANGE, FREE_HISTORY_DAYS, daysOf, isFreeRange, rangesFor, type HistoryRange } from "@/lib/history-access";
 import { PREMIUM_PRICE_LINE } from "@/lib/premium-member";
+import { SaleTail } from "@/components/plans/sale";
 import { usePremium } from "@/components/premium/usePremium";
 
 // The buttons above a price chart, and who may press them (owner, 2026-12-30; lib/history-access.ts). 1D and 7D (the default) are
@@ -89,7 +90,7 @@ export function HistoryRanges<T>({
       {asked && (
         <div role="status" data-history-offer="" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".5rem .9rem", border: `1px solid ${tint(18)}`, borderRadius: 12, padding: ".65rem .8rem", marginBottom: ".75rem", fontSize: ".875rem", lineHeight: 1.45 }}>
           <span style={{ flex: "1 1 13rem", minWidth: 0 }}>
-            <strong style={{ fontWeight: 650 }}>See the full price history{since ? ` since ${longDay(since)}` : ""}.</strong> Part of Premium: {PREMIUM_PRICE_LINE}.
+            <strong style={{ fontWeight: 650 }}>See the full price history{since ? ` since ${longDay(since)}` : ""}.</strong> Part of Premium: {PREMIUM_PRICE_LINE}.<SaleTail />
           </span>
           {/* A plain link on purpose: next/link would prefetch the page for everyone who presses. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
