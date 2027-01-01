@@ -253,9 +253,8 @@ export default function HomeView({ market: m }: { market: MarketCode }) {
             · {all.length.toLocaleString("en-US")} cameras &amp; lenses · {storeCount} stores in {PLACE[m]} · prices in {cur}
           </span>
         </p>
-        {/* On a phone the market chips pushed every product below the first screen (2026-12-16, "clunky"); the header's market
-            switcher stays. */}
-        <div className="mt-5 hidden sm:block">
+        {/* The region row, on phones too (owner, 2027-01-01): one line under the search, globals.css `region-strip`. */}
+        <div className="region-strip sm:mt-5">
           <MarketChips current={m} />
         </div>
       </Hero>
