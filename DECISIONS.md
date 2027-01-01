@@ -3336,3 +3336,18 @@ Owner: "lets give a new year discount for premium".
   are stored for hours, so the browser reads the clock (`components/plans/sale.tsx`).
 - Why 20%: it brings back last year's yearly price without going under what members who joined before 1 January pay.
 - RiftCompare's checkout takes it off for this site, so this must not go live before RiftCompare's. `tests/premium-sale.test.ts`.
+
+## 2027-01-01: Silver's next price rise is 1 March 2027, and product pages say what Premium does (owner)
+
+Owner: "lets get more people to pay for premium. Also the prices should have increased by now. Can we schedule the next price increase for
+March 2027 please?" He set the month; the figures and the day are ours, and the 1 January rise (to US$5.99 / 49.99) did happen on time.
+
+- From 1 March 2027, 00:00 Sydney, a NEW Silver member pays US$6.99 a month or US$59.99 a year, and a Month Pass is US$7.99 (it must cost more
+  than a month of the plan). Gold, Diamond and the other passes stay. Nobody already paying is re-priced.
+- It happens by the clock, with no release that day: `lib/plans.ts` (the same file on every site). RiftCompare's checkout charges for this site by the same clock.
+- The note about it shows from 1 to 28 February only. Two months of "going up soon" is noise, and January already has the New Year offer.
+- Why so few paid: the plan page sells, but hardly anyone saw it (RiftCompare 42, MTG Compare 33, DexCompare 28 visitors in two weeks). Most
+  visitors only see a product page, so one quiet line sits under its price rows (`PremiumLine at="item"`). Never above a price, no pop-up, gone
+  for a member.
+- `premium_press` in Vercel counts a press on any Premium link, with where it was. Google's count misses visitors who refuse its cookies.
+- Read two weeks after it goes live: presses, visits to /premium, checkouts. No presses on the line, and it goes. `tests/premium-item-line.test.ts`.
