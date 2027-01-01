@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import { historyFor, product as getProduct } from "@/lib/catalog";
 import { productEbayCategory, productEbayLinks } from "@/lib/ebay-links";
 import { MARKETS, type MarketCode } from "@/lib/markets";
@@ -34,7 +35,7 @@ export default function ItemTop({ gallery, head, actions, ebay, slug, market, ro
             </div>
           </section>
         )}
-        <section id="prices" data-item="rows" className="order-5 min-w-0 scroll-mt-28 lg:order-none">{rows}</section>
+        <section id="prices" data-item="rows" className="order-5 min-w-0 scroll-mt-28 lg:order-none">{rows}<PremiumLine at="item" /></section>
       </div>
     </div>
   );
