@@ -1,0 +1,17 @@
+name: probe-community
+on:
+  push:
+    branches: [claude/project-thread-9q2u24]
+    paths: [.github/workflows/probe-community.yml]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read six public community answers, twice
+        run: |
+          for n in 1 2; do for p in "comments?target=product:sony-a7-iv" "reviews?product=sony-a7-iv" "threads" "stories" "requests" "deals?keys=us:sony-a7-iv:new"; do
+            curl -sL -m 25 -o /tmp/b -w "$n %{http_code} %{time_total}s $p " "https://camcompare.app/api/community/$p" || true
+            head -c 160 /tmp/b | tr '\n' ' '; echo
+          done; sleep 3; done
