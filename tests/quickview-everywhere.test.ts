@@ -35,8 +35,8 @@ test("a deal row's price column cannot push the row past a phone's width", () =>
   assert.match(read("src/views/DealsView.tsx"), /className="max-w-\[46%\] shrink-0 text-right text-sm">\{right\}/);
 });
 
-test("the phone home leads with search and departments: the market chips show from sm up, the long note sits with the deals", () => {
+test("the phone home leads with search and departments: the market chips are one line under it, the long note sits with the deals", () => {
   const home = read("src/views/HomeView.tsx");
   assert.ok(home.indexOf("<MakersNote") > home.indexOf("</Hero>"));
-  assert.match(home, /className="mt-5 hidden sm:block">\s*<MarketChips/);
+  assert.match(home, /className="region-strip sm:mt-5">\s*<MarketChips/);
 });
