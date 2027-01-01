@@ -4,11 +4,12 @@ import { pressLocked } from "@/lib/feature-lock";
 import { DEFAULT_RANGE, FREE_HISTORY_DAYS, daysOf, isFreeRange, rangesFor, type HistoryRange } from "@/lib/history-access";
 import { PREMIUM_PRICE_LINE } from "@/lib/premium-member";
 import { SaleTail } from "@/components/plans/sale";
+import { TrialStart, TrialWords } from "@/components/plans/trial-start";
 import { usePremium } from "@/components/premium/usePremium";
 
 // The buttons above a price chart, and who may press them (owner, 2026-12-30; lib/history-access.ts). 1D and 7D (the default) are
-// everyone's. 30D, 3M and All carry a padlock for a visitor without Premium: a press says what Premium adds, in place, with one link
-// straight to /premium; nothing opens by itself. A member's press fetches the full series (`src`), which the page itself never carries.
+// everyone's. 30D, 3M and All carry a padlock for a visitor without Premium: a press says what Premium adds, in place, with one button
+// straight to the free trial; nothing opens by itself. A member's press fetches the full series (`src`), which the page itself never carries.
 // The same file on Compare Empire, Scent, Figure, Brick, Cam, Wargame and SportsCard: it is drawn in the page's own text colour.
 
 const tint = (pct: number) => `color-mix(in srgb, currentColor ${pct}%, transparent)`;
@@ -90,13 +91,9 @@ export function HistoryRanges<T>({
       {asked && (
         <div role="status" data-history-offer="" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".5rem .9rem", border: `1px solid ${tint(18)}`, borderRadius: 12, padding: ".65rem .8rem", marginBottom: ".75rem", fontSize: ".875rem", lineHeight: 1.45 }}>
           <span style={{ flex: "1 1 13rem", minWidth: 0 }}>
-            <strong style={{ fontWeight: 650 }}>See the full price history{since ? ` since ${longDay(since)}` : ""}.</strong> Part of Premium: {PREMIUM_PRICE_LINE}.<SaleTail />
+            <strong style={{ fontWeight: 650 }}>See the full price history{since ? ` since ${longDay(since)}` : ""}.</strong> Part of Premium: <TrialWords line={PREMIUM_PRICE_LINE} />.<SaleTail />
           </span>
-          {/* A plain link on purpose: next/link would prefetch the page for everyone who presses. */}
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href="/premium?from=price_history" style={{ display: "inline-flex", alignItems: "center", minHeight: 40, padding: "0 .9rem", borderRadius: 9, border: `1px solid ${tint(35)}`, color: "inherit", fontWeight: 650, textDecoration: "none" }}>
-            Get Premium
-          </a>
+          <TrialStart surface="gate:price-history" href="/premium?from=price_history" style={{ background: "transparent", font: "inherit", cursor: "pointer", display: "inline-flex", alignItems: "center", minHeight: 40, padding: "0 .9rem", borderRadius: 9, border: `1px solid ${tint(35)}`, color: "inherit", fontWeight: 650, textDecoration: "none" }} />
           <button type="button" onClick={() => setAsked(null)} style={{ minHeight: 40, padding: 0, border: 0, background: "transparent", color: "inherit", font: "inherit", fontWeight: 600, opacity: 0.78, cursor: "pointer" }}>
             Not now
           </button>
