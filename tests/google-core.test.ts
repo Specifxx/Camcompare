@@ -43,7 +43,7 @@ test("a product is in by the year it was announced, or because somebody reached 
 test("a page kept from Google stays open to every other engine, and a kept page says nothing of its own", () => {
   assert.deepEqual(googleRobots("/cameras"), {});
   assert.deepEqual(googleRobots("/community"), { robots: NOT_FOR_GOOGLE });
-  assert.deepEqual(NOT_FOR_GOOGLE, { index: true, follow: true, googleBot: { index: false, follow: true } });
+  assert.deepEqual(NOT_FOR_GOOGLE, { index: true, follow: true, googleBot: "none" });
   const meta = (market: "us" | "uk", index?: boolean) => pageMeta({ title: "t", description: "d", path: "/deals", market, index });
   assert.equal(meta("us").robots, undefined);
   assert.deepEqual(meta("uk").robots, NOT_FOR_GOOGLE);
@@ -53,4 +53,13 @@ test("a page kept from Google stays open to every other engine, and a kept page 
 test("hreflang names only copies Google may read", () => {
   assert.deepEqual(Object.keys(alternates("/deals").languages!).sort(), ["en-US", "x-default"]);
   assert.ok(Object.keys(alternates("/").languages!).includes("en-GB"));
+});
+
+test("the Google-only tag never spells out noindex: Brave (Claude's search) drops a page whose <head> holds the word", () => {
+  const files = ["src/lib/google-core.ts"];
+  for (const f of files) {
+    const code = readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+    assert.match(code, /googleBot: "none"/, f);
+    assert.doesNotMatch(code, /googleBot: \{ index: false|name="googlebot" content="noindex/, f);
+  }
 });
