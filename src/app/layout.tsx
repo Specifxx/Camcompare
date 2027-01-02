@@ -1,7 +1,7 @@
 import { KEEP_PAGE_SCRIPT } from "@/lib/keep-page";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
+import { HumanAnalytics } from "@/components/HumanAnalytics";
 import { ShareArrival } from "@/components/ShareArrival";
 import FeedbackButton from "@/components/FeedbackButton";
 import { RateCard } from "@/components/site-reviews/RateCard";
@@ -117,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AdRouteGate><NoPopupsForPremium><PhoneDock /></NoPopupsForPremium></AdRouteGate>
         <AdRouteGate><SuggestedForYou /></AdRouteGate>
         <Reveal />
-        <Analytics />
+        <HumanAnalytics />
         <AdSeenTracker />
         <ShareArrival />
         {ADSENSE && <Script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}`} crossOrigin="anonymous" strategy="lazyOnload" />}

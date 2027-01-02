@@ -3419,3 +3419,15 @@ menu behind it, and it now stands on lists, by the price rows, in the quick view
 - The choices are the site's own `MARKET_CODES`: a region added or closed changes every switch with no edit.
 - It uses the header's own way of switching, so the pick is remembered and the page reprices or moves to the same page in that region.
 - Never a pop-up, a banner or a heading, and no price is converted. 32px to the eye, 44px to a finger.
+
+## 2027-01-02: Visitor counting starts when a person does something
+
+Bill: "whats going on today? This is a huge issue can we fix please? I cant sustain this amount of cost"; "make sure you fix the other sites too". On 1 January a fleet of
+robots running real Chrome opened some 200,000 TCG Prices card pages; each fired paid Vercel Web Analytics events, US$25 in a day. Of its sampled visits 73,000
+loaded a page and 177 ever moved a mouse, scrolled, tapped or typed.
+
+- `components/HumanAnalytics.tsx` and `lib/human-visit.ts` (the same files on every site) load Vercel's script only at the first real tap, key, scroll or mouse
+  move. What came before (the page view, its source, test exposures) is held and sent then. A tab sends at most 300 events.
+- Nobody is blocked and no link, tag, price or page waits for it. A person who leaves without touching anything is no longer counted, so visitor numbers step down
+  on the day this goes live; buy clicks do not. Compare rates across that day with care.
+- `tests/human-analytics.test.ts` fails a bare `<Analytics>`.
