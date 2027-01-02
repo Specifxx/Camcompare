@@ -256,6 +256,11 @@ site, so every price table and quick view opens with eBay, then Amazon, always (
 with "Check on eBay / Amazon" and never an invented number. Those two buttons are green, every other store's is grey (`lib/buy-button.ts`). Amazon only ever shows its API's price.
 Replaces every older line on button words and colours and on hiding an unpriced row. `tests/three-rows.test.ts`.
 
+## Visitor counting waits for a person (owner, 2027-01-02)
+
+Vercel bills every page view and event, and a bot flood cost US$25 in a day. `components/HumanAnalytics.tsx` (the same file on every site) sends nothing until the
+visitor's first tap, key, scroll or mouse move. Never mount `<Analytics>` itself. `tests/human-analytics.test.ts`.
+
 ## Checks
 
 ```
