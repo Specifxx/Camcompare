@@ -294,7 +294,7 @@ export const structuredSource = (retailerKey: string): PriceSource => ({
         const cond = fromTitle !== "new" ? fromTitle : (l.condition ?? "new");
         if (!r.conditions.includes(cond) || !plausiblePrice(m.product, cond, l.price / 100, currency, m.via)) continue;
         const kit = m.kit && m.kind === "camera" ? kitLensOf(l.title, index, lenses, m.product) : null;
-        offers.push({
+        addOnce(offers, {
           product: m.product.slug,
           kind: m.kind,
           retailer: r.key,
@@ -326,6 +326,11 @@ export const structuredSource = (retailerKey: string): PriceSource => ({
     return { status: "ok", offers: cheapestPerProduct(offers), covered: [...covered], note, accessories };
   },
 });
+
+/** Some shops state one product several times on its page (Ace Photo: three times): one row, not three the same. */
+export function addOnce(offers: Offer[], o: Offer): void {
+  if (!offers.some((x) => x.url === o.url && x.product === o.product && x.title === o.title && x.condition === o.condition && x.price === o.price && x.inStock === o.inStock)) offers.push(o);
+}
 
 /** Sitemap URLs whose slug reads as a camera accessory, rotated per run, up to `n`. */
 function spareAccessoryUrls(pages: Set<string>, keep: (u: string) => boolean, origin: string, robots: string, filter: RegExp | undefined, n: number, slot: number): [string, string][] {

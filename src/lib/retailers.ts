@@ -159,6 +159,9 @@ export const RETAILERS: Retailer[] = [
   // Structured data (JSON-LD) on their product pages; robots.txt allows them.
   dealer({ key: "precision-camera", name: "Precision Camera", market: "us", country: "US", site: "https://www.precision-camera.com", network: null, ...pages({ sitemaps: ["https://www.precision-camera.com/xmlsitemap.php?type=products&page=1", "https://www.precision-camera.com/xmlsitemap.php?type=products&page=2"] }), conditions: ["new", "used"] }),
   dealer({ key: "dodd-camera", name: "Dodd Camera", market: "us", country: "US", site: "https://doddcamera.com", network: null, ...pages(), conditions: ["new", "used"] }),
+  // Asked to be listed 2026-11-30: a shop in Ashburn, Virginia, on BigCommerce. Its robots.txt asks for 10 s between
+  // pages and the reader keeps to it: 130 pages is about 22 minutes, and all its products come round inside 72 hours.
+  dealer({ key: "ace-photo", name: "Ace Photo", market: "us", country: "US", site: "https://acephoto.net", network: null, ...pages({ sitemaps: [1, 2, 3, 4].map((n) => `https://acephoto.net/xmlsitemap.php?type=products&page=${n}`), budget: 130 }), conditions: ["new", "used"] }),
   // Big-store gap research 2026-11-04 (DECISIONS.md): Shopify feeds read on a runner, robots.txt allows products.json.
   dealer({ key: "glazers-camera", name: "Glazer's Camera", market: "us", country: "US", site: "https://www.glazerscamera.com", network: null, ...shop("https://www.glazerscamera.com"), conditions: ["new", "used"], searchUrl: (q) => `https://www.glazerscamera.com/search?q=${enc(q)}` }),
   dealer({ key: "ritz-camera", name: "Ritz Camera", market: "us", country: "US", site: "https://ritzcamera.com", network: null, ...shop("https://ritzcamera.com"), searchUrl: (q) => `https://ritzcamera.com/search?q=${enc(q)}` }),
