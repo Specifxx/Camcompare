@@ -3,6 +3,7 @@
 // newest first, each with the stores in this market that take orders for
 // what it names. Static: built from committed files, no revalidate, no server
 // reads; comments and alerts are client fetches after the page loads.
+import { buyButtonClass, DEAL_LABEL } from "@/lib/buy-button";
 import { Flag } from "@/components/Flag";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -89,9 +90,9 @@ function Stores({ r, m }: { r: Release; m: MarketCode }) {
             </div>
             <StateBadge state={state} />
             <span className={`price w-20 shrink-0 text-right text-sm font-bold ${state === "out" ? "text-muted" : ""}`}>{price(o.price, cur)}</span>
-            <div className="w-16 shrink-0 text-right">
-              <OutboundLink href={href} retailer={o.retailer} product={o.product} placement="releases" className={`${paid ? "btn-buy" : "btn-ghost"} w-full px-2 text-xs`}>
-                {state === "preorder" ? "Preorder" : state === "in_stock" ? "Buy" : "View"}
+            <div className="w-[5.5rem] shrink-0 text-right">
+              <OutboundLink href={href} retailer={o.retailer} product={o.product} placement="releases" className={`${buyButtonClass(o.retailer)} w-full whitespace-nowrap px-2 text-xs`}>
+                {state === "out" ? "View" : DEAL_LABEL}
                 <span className="sr-only"> at {retailer(o.retailer)?.name ?? o.retailer}</span>
               </OutboundLink>
               {paid && <p className="mt-0.5 text-[10px] leading-none text-subtle">Paid link</p>}

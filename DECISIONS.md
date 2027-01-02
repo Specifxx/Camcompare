@@ -3399,3 +3399,13 @@ The stored feedback was read once the database answered again. Five shops had as
 - **One row per product.** Its pages state each product three times, which gave three rows the same (`addOnce`, `tests/structured-repeats.test.ts`).
 - **Not added:** Reboot Hub and Lambda Grove sell from Hong Kong, which is not a market here; RK Deals sells only in India; Silverll (AU)
   sells older compact cameras, none of them in the catalogue.
+
+## 2027-01-02: eBay and Amazon always open the price rows; one "View deal" button
+
+Bill, 2 January 2027: "EVEN IF THERE ISNT A PRICE - THE TOP THREE ROWS SHOULD BE 1. TCGPLAYER, 2. EBAY, 3. AMAZON - AND IF THERE IS NO PRICE JUST MAKE THE BUTTON SAY
+"CHECK ON XXX"", "ALL OTHER VIEW DEALS SHOULD BE GREY - BUT THE EBAY AND TCG PLAYER AND AMAZON ONES ARE GREEN", on all our sites. TCGplayer does not sell what this
+site compares, so here it is eBay, then Amazon.
+
+- Both rows are always drawn, each a tagged link; with no price the button says where it goes and no number is made up.
+- Amazon had been drawn only with a live price (12 November); it now keeps its place with a tagged link, also in the quick view. Singapore has no eBay or Amazon programme, so neither row there.
+- One button, two colours, same words: `lib/buy-button.ts`, pinned by `tests/three-rows.test.ts`. Green is no claim of being cheapest: the small tags still say that.

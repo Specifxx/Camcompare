@@ -1,3 +1,4 @@
+import { buyButtonClass, checkButtonLabel } from "@/lib/buy-button";
 import { PremiumLine } from "@/components/plans/PremiumLine";
 import { historyFor, product as getProduct } from "@/lib/catalog";
 import { productEbayCategory, productEbayLinks } from "@/lib/ebay-links";
@@ -59,8 +60,8 @@ export function ItemEbay({ product, query, name, offers, market, page }: { produ
         <h2 className="h-section">{listings.length > 0 ? `Live listings on ${r.name}` : r.name}</h2>
         <span className="text-xs text-muted">Ad</span>
         {all && (
-          <OutboundLink href={all.href} retailer={r.key} product={product} placement="product-ebay-all" className="ml-auto whitespace-nowrap py-2 text-sm font-semibold">
-            Search eBay →
+          <OutboundLink href={all.href} retailer={r.key} product={product} placement="product-ebay-all" className={`${buyButtonClass("ebay")} ml-auto whitespace-nowrap`}>
+            {checkButtonLabel("ebay")}
           </OutboundLink>
         )}
       </div>

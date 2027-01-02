@@ -1,5 +1,6 @@
 // A guide or blog post: its Markdown, with each `[[block:args]]` line drawn
 // from today's catalog and offers (lib/guide-blocks.ts). Server component.
+import { buyButtonClass, DEAL_LABEL } from "@/lib/buy-button";
 import Link from "next/link";
 import OutboundLink from "@/components/OutboundLink";
 import ProductThumb from "@/components/ProductThumb";
@@ -88,9 +89,10 @@ function Picks({ rows, page, start }: { rows: PickRow[]; page: string; start: nu
                 <>
                   <span className="text-xs text-subtle">New from </span>
                   <span className="price font-bold text-buy">{price(o.price, cur)}</span>
-                  <OutboundLink href={href} retailer={o.retailer} product={r.slug} placement="guide-pick" className={`${paid ? "btn-buy" : "btn-ghost"} ml-2 px-3 py-1 text-xs`}>
-                    {retailer(o.retailer)?.name ?? o.retailer}
+                  <OutboundLink href={href} retailer={o.retailer} product={r.slug} placement="guide-pick" className={`${buyButtonClass(o.retailer)} ml-2 px-3 py-1 text-xs`}>
+                    {DEAL_LABEL}<span className="sr-only"> at {retailer(o.retailer)?.name ?? o.retailer}</span>
                   </OutboundLink>
+                  <p className="mt-0.5 text-xs text-subtle">at {retailer(o.retailer)?.name ?? o.retailer}</p>
                   {paid && <p className="mt-0.5 text-[10px] leading-none text-subtle">Paid link</p>}
                 </>
               ) : (

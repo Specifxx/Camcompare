@@ -1,7 +1,8 @@
 import { historyFor, launchPrice, product as getProduct } from "@/lib/catalog";
 import { MARKETS, type MarketCode } from "@/lib/markets";
 import { AMAZON_MAX_AGE_H, type Offer } from "@/lib/offers";
-import { alsoCheckLinks, ebayRows, ebaySearch, offerRows, packKind } from "@/lib/offer-rows";
+import { DEAL_LABEL } from "@/lib/buy-button";
+import { alsoCheckLinks, amazonCheck, ebayRows, ebaySearch, offerRows, packKind } from "@/lib/offer-rows";
 import { price } from "@/lib/format";
 import type { OfferRow } from "@/lib/quickview";
 import { usedValue } from "@/lib/value";
@@ -44,10 +45,11 @@ export default function OffersTable({ product, title, query, offers, market, pag
   // eBay has its own card (ItemTop.tsx) with used, new and sold searches, so it is not in "Also check".
   // Amazon is pinned above the rows instead (PinnedMarkets): with its live price when it has one.
   const allChecks = alsoCheckLinks({ product, query, offers, market, page, amazonAsin, placement: "pinned", amazonShown: false, ebay: false });
-  // Amazon is pinned only with a real price (owner, 2026-11-12), never as an "Also check" link.
   const checks = allChecks;
+  // With no Amazon price, its row is a tagged link with a "Check on Amazon" button (owner, 2027-01-02).
   const amazonRow = rows.find((r) => r.amazon && r.inStock && !r.kit) ?? rows.find((r) => r.amazon);
-  // eBay first, Amazon second (owner, 2026-10-30), as on every sister site.
+  const amazonLink = amazonRow ? null : amazonCheck(product, query, market, page, "product-amazon-pinned", amazonAsin);
+  // eBay first, Amazon second, always (owner, 2026-10-30, 2027-01-02).
   const pins = [
     ebayPin(ebayFor(market)?.name ?? "eBay", listings[0], ebaySearch(query, market, page, "product-ebay-pinned"), title, { currency: MARKETS[market].currency, image: `/products/${product}.webp` }),
     amazonRow
@@ -57,7 +59,7 @@ export default function OffersTable({ product, title, query, offers, market, pag
           href: amazonRow.href,
           paid: amazonRow.paid,
           note: [amazonRow.condition, amazonRow.kit ? amazonRow.pack : null].filter(Boolean).join(" · "),
-          cta: "View",
+          cta: DEAL_LABEL,
           price: amazonRow.seenAt ? <TimedPrice text={price(amazonRow.price, amazonRow.currency)} seenAt={amazonRow.seenAt} maxAgeH={AMAZON_MAX_AGE_H} /> : price(amazonRow.price, amazonRow.currency),
           inStock: amazonRow.inStock,
           seenAt: amazonRow.seenAt,
@@ -65,7 +67,9 @@ export default function OffersTable({ product, title, query, offers, market, pag
           // The cart list keeps Amazon's price 24 hours at most (lib/cart-list.ts), as the row does.
           cart: title && amazonRow.inStock ? { href: amazonRow.href, productUrl: amazonRow.href, storeName: amazonRow.name, title, detail: amazonRow.condition || null, priceCents: amazonRow.price, currency: amazonRow.currency, image: `/products/${product}.webp` } : null,
         }
-      : null,
+      : amazonLink
+        ? { ...amazonLink, vote: amazonLink.href, cart: title ? { href: amazonLink.href, productUrl: amazonLink.href, storeName: amazonLink.name, title, detail: "Search results", priceCents: 0, currency: MARKETS[market].currency, image: `/products/${product}.webp` } : null }
+        : null,
   ].filter(Boolean) as PinnedLink[];
   // The plain best price's "i" hint names the eBay row, only when the pinned list has one (lib/best-tag.ts).
   const ebayHint = bestPriceHint(pins.filter((x) => retailer(x.retailer)?.ebay).map(() => ({ brand: "ebay" })));

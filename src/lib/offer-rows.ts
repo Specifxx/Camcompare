@@ -13,6 +13,7 @@
 import { accessoryImageUrl } from "./accessory-format";
 import { affiliateUrl, amazonTag, isPaid, subId } from "./affiliate";
 import { asinFor } from "./amazon-asins";
+import { checkButtonLabel } from "./buy-button";
 import { brandName, displayName, historyFor, launchPrice, offersGeneratedAt, offersFor, type AnyProduct } from "./catalog";
 import { cameraHighlights, cardSubline, lensHighlights } from "./highlights";
 import { MARKETS, marketPath, type MarketCode } from "./markets";
@@ -180,8 +181,20 @@ export function ebaySearch(query: string, m: MarketCode, page: string, placement
     // Listings come with the campaign the daily import ran with, even before Vercel has it.
     paid: isPaid(r.key, href) || listings.some((o) => o.paid),
     note: "New and used listings, including auctions",
-    cta: listings.length ? "See all on eBay" : "Search eBay",
+    cta: checkButtonLabel("ebay"),
   };
+}
+
+/**
+ * Amazon's tagged link where we hold no price (owner, 2027-01-02: eBay and Amazon are always the first two rows): the product's own page when we
+ * know its ASIN, else a search for its exact name. Null where Amazon pays us nothing (Singapore). Never a price.
+ */
+export function amazonCheck(slug: string, query: string, m: MarketCode, page: string, placement: string, asin?: string): CheckLink | null {
+  const r = retailersFor(m).find((x) => x.amazon && amazonTag(x.key));
+  if (!r?.searchUrl) return null;
+  const known = asinFor(slug, r.amazon!.marketplace, asin);
+  const href = affiliateUrl(r.key, known ? `https://${r.amazon!.marketplace}/dp/${known}` : r.searchUrl(query), subId(page, placement));
+  return { retailer: r.key, name: r.name, href, paid: isPaid(r.key, href), note: "New, from Amazon and its sellers: the price shows there", cta: checkButtonLabel("amazon") };
 }
 
 /**
@@ -243,7 +256,8 @@ export function quickViewData(p: AnyProduct, m: MarketCode, offers: Offer[] = of
     rows: offerRows(offers, { page, placement: "quickview", pack, withAmazon: false, tags }),
     // Always where eBay has a programme: live listings when there are some, and the used and sold searches.
     ebay: eb && ebLinks ? { name: eb.name, listings, all: listings.length ? ebaySearch(query, m, page, "qv-ebay-all", listings) : null, search: listings.length ? null : ebaySearch(query, m, page, "qv-ebay-pinned"), used: ebLinks.used, sold: ebLinks.sold } : null,
-    alsoCheck: alsoCheckLinks({ product: slug, query, offers, market: m, page, amazonAsin: p.item.amazonAsin, placement: "quickview-check", amazonShown: false, ebay: false }),
+    // Amazon's link, never its price, for the quick view's second row.
+    alsoCheck: [amazonCheck(slug, query, m, page, "quickview-amazon", p.item.amazonAsin), ...alsoCheckLinks({ product: slug, query, offers, market: m, page, amazonAsin: p.item.amazonAsin, placement: "quickview-check", amazonShown: false, ebay: false })].filter((x): x is CheckLink => !!x),
     updated,
     mounts: p.kind === "lens" ? p.item.mounts.length : 1,
     rrp: rrpMinor(p, m),

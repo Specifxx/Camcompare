@@ -9,7 +9,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import OutboundLink from "@/components/OutboundLink";
-import { retailerButtonClass } from "@/components/OfferRows";
+import { buyButtonClass, DEAL_LABEL } from "@/lib/buy-button";
 import ProductThumb from "@/components/ProductThumb";
 import { price } from "@/lib/format";
 import type { Currency, MarketCode } from "@/lib/markets";
@@ -194,8 +194,8 @@ function FeedItem({ r, m, currency, now, i }: { r: FeedRow; m: MarketCode; curre
         ) : (
           r.buy && (
             <span className="text-center">
-              <OutboundLink href={r.buy.href} retailer={r.buy.retailer} product={r.slug} placement="home-feed" className={`${retailerButtonClass(r.buy.retailer, r.buy.paid)} whitespace-nowrap px-4`}>
-                Go to deal
+              <OutboundLink href={r.buy.href} retailer={r.buy.retailer} product={r.slug} placement="home-feed" className={`${buyButtonClass(r.buy.retailer)} whitespace-nowrap px-4`}>
+                {DEAL_LABEL}
               </OutboundLink>
               {r.buy.paid && <span className="mt-0.5 block text-[10px] leading-none text-subtle">Paid link</span>}
             </span>

@@ -185,7 +185,7 @@ spreads `googleRobots(path)`. The rule never reads stock or price. Off switch `G
   exactly like a store row (owner, 2026-11-01) and labelled "Ad". They are outside the sort, never
   "Best price", and the store rows below keep their price order.
   Owner, 2026-12-05: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain;
-  no coloured or larger pinned rows. The in-content ad block and the phone dock are labelled "Ad", not "Sponsored".
+  no larger pinned rows (buttons: "Two rows first, one button" below). The in-content ad block and the phone dock are labelled "Ad", not "Sponsored".
 - **New feed retailers.** After adding one, run
   `npx tsx scripts/sync-workflow-feeds.ts` so the daily workflow gets its
   `FEED_URL_*` secret.
@@ -247,6 +247,14 @@ range draws the shops' own prices only, never eBay's or Amazon's. `tests/history
 you have all the price rows, and we still just have eBay and TCG Play at the very top." No box, sticky bar, button, tile, sentence, title or link picture
 names ONE store as the cheapest or the place to buy. Say "From $X · N stores" and link to the rows. Only the rows name stores, with their small tag; a list
 of deals on several products may name each row's store. `tests/no-price-spotlight.test.ts`.
+
+## Two rows first, one button (owner, 2027-01-02)
+
+"CAN WE MAKE THE BUTTON THE SAME - View Deal ... ALL OTHER VIEW DEALS SHOULD BE GREY - BUT THE EBAY AND TCG PLAYER AND AMAZON ONES ARE GREEN"; "EVEN IF THERE ISNT A
+PRICE - THE TOP THREE ROWS SHOULD BE 1. TCGPLAYER, 2. EBAY, 3. AMAZON - AND IF THERE IS NO PRICE JUST MAKE THE BUTTON SAY "CHECK ON XXX"". No TCGplayer on this
+site, so every price table and quick view opens with eBay, then Amazon, always (where that programme pays us in the region). A price: "View deal". None: a tagged link
+with "Check on eBay / Amazon" and never an invented number. Those two buttons are green, every other store's is grey (`lib/buy-button.ts`). Amazon only ever shows its API's price.
+Replaces every older line on button words and colours and on hiding an unpriced row. `tests/three-rows.test.ts`.
 
 ## Checks
 
