@@ -17,6 +17,7 @@ import { pageMeta } from "@/lib/seo";
 import { summarizeCamera } from "@/lib/summary";
 import { LIST_MARKET } from "@/lib/hubs";
 import { USE_KEYS, USE_INDEX_MIN, picksForUse } from "@/lib/uses";
+import { RegionLine } from "@/components/RegionLine";
 
 export { USE_KEYS, USE_INDEX_MIN, picksForUse };
 
@@ -75,6 +76,7 @@ export default function UseView({ use, market: m }: { use: Use; market: MarketCo
             </Link>
           ))}
         </nav>
+        <RegionLine />
       </ListHead>
       <section aria-labelledby="top-h">
         <h2 id="top-h" className="h-section">

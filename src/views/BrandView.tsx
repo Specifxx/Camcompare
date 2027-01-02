@@ -15,6 +15,7 @@ import { pageMeta, titleRoom } from "@/lib/seo";
 import { summarizeCamera, summarizeLens } from "@/lib/summary";
 import { typeLabel } from "@/lib/specs/definitions";
 import { breadcrumb, ldJson } from "@/lib/jsonld";
+import { RegionLine } from "@/components/RegionLine";
 
 export const liveBrands = () => brands().filter((b) => publishedCameras().some((c) => c.brand === b.slug) || publishedLenses().some((l) => l.brand === b.slug));
 
@@ -35,6 +36,7 @@ export function BrandsIndex({ market: m }: { market: MarketCode }) {
   return (
     <div>
       <h1 className="list-h1">Brands</h1>
+      <RegionLine className="mb-4" />
       <ul className="line-up">
         {list.map((b) => (
           <li key={b.slug}>
@@ -132,6 +134,7 @@ export default function BrandView({ slug, market: m }: { slug: string; market: M
             <Link key={mt.slug} href={marketPath(m, `/mounts/${mt.slug}`)} className="chip-link">{mt.name}</Link>
           ))}
         </div>
+        <RegionLine />
       </ListHead>
       {camGroups.map((g) => (
         <section key={g.title}>

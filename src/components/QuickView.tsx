@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { price } from "@/lib/format";
-import { marketFromPath } from "@/lib/market-client";
+import { marketFromPath, rememberMarket, switchMarketPath } from "@/lib/market-client";
 import { isMarket, MARKETS, type MarketCode } from "@/lib/markets";
 import { quickViewFile, viewParam, withView, type QuickViewData } from "@/lib/quickview";
 import { AlsoCheck, EbayListingTiles, OfferRowItem, PinnedMarkets, ebayBeatsBest, ebayPin, type PinnedLink } from "./OfferRows";
@@ -26,6 +26,7 @@ import OutboundLink from "./OutboundLink";
 import QuickHistory from "./QuickHistory";
 import PriceAlert from "./PriceAlert";
 import ShareButton from "./ShareButton";
+import { RegionSelect } from "./RegionLine";
 
 /** eBay then Amazon pinned above the rows (owner, 2026-10-30). Amazon is the product page's tagged link (its ASIN page or
  *  search, from the quick view file's alsoCheck), never its price (owner, 2026-11-06: a visitor-opened view of this one
@@ -83,6 +84,13 @@ export function openQuickView(t: Target, from?: HTMLElement | null) {
   const { pathname, search, hash } = window.location;
   window.history.pushState({ qv: t.slug }, "", withView(pathname, search, hash, t.slug));
   setCurrent(t);
+}
+
+/** The open quick view's product in another market, in place: the page under it and its address stay as they are. */
+function moveQuickView(t: Target, to: MarketCode) {
+  rememberMarket(to);
+  const href = t.href ? switchMarketPath(t.href.split(/[?#]/)[0], to) : undefined;
+  setCurrent({ ...t, market: to, href });
 }
 
 export function closeQuickView() {
@@ -349,10 +357,11 @@ function Dialog({ target }: { target: Target }) {
               )}
               <QuickHistory slug={data.slug} market={m} />
               <section aria-labelledby="qv-prices">
-                <div className="mb-2 flex items-baseline justify-between gap-3">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
                   <h3 id="qv-prices" className="font-bold">
                     Prices in {MARKETS[m].name}
                   </h3>
+                  <RegionSelect current={m} place="quickview" onPick={(to) => moveQuickView(target, to)} />
                   {data.updated && <span className="text-[11px] text-subtle">Checked {new Date(data.updated).toUTCString().slice(5, 16)}</span>}
                 </div>
                 <PinnedMarkets links={qvPins(data, !!ebayBeatsBest(data.ebay?.listings[0], data.rows))} product={data.slug} placement="qv-pinned" className="mb-2" />

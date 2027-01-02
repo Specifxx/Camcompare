@@ -12,6 +12,7 @@ import { itemListLd, ldJson } from "@/lib/jsonld";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
 import { summarizeCamera, summarizeLens } from "@/lib/summary";
+import { RegionLine } from "@/components/RegionLine";
 
 export function browseMetadata(kind: "camera" | "lens", m: MarketCode): Metadata {
   return kind === "camera"
@@ -35,6 +36,7 @@ export default function BrowseView({ kind, market: m }: { kind: "camera" | "lens
       <p className="mt-2 text-sm text-muted">
         {list.length} {kind === "camera" ? "cameras" : "lenses"}, prices for {MARKETS[m].name}. Tick up to four to compare them side by side.
       </p>
+        <RegionLine />
       </ListHead>
       {kind === "camera" ? (
         <Browser kind="camera" items={publishedCameras().map((c) => summarizeCamera(c, m))} brands={brandOpts} mounts={mountOpts} market={m} />

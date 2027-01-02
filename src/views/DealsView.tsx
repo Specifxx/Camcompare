@@ -25,6 +25,7 @@ import { usedValue } from "@/lib/value";
 import { blackFriday, cyberMonday, holidayFaq, longDate, seasonYear } from "@/lib/black-friday";
 import { FamilyCluster } from "@/components/FamilyCluster";
 import { CORE_SALES, saleIntro, salesInSeason, saleYear, SALE_SEASONS, type SaleSlug, saleIndexable } from "@/lib/sale-seasons";
+import { RegionLine } from "@/components/RegionLine";
 
 /**
  * Today's top bargains in a market: new under its launch RRP, used under the
@@ -194,6 +195,7 @@ export default function DealsView({ market: m, blackFriday: bfPage = false, cybe
           From our own record of the lowest in-stock price at each retailer: today against the launch RRP, the typical used price and a week ago. No sponsored placements.
           {updated ? ` Prices checked ${new Date(updated).toUTCString().slice(5, 16)}.` : ""}
         </p>
+            <RegionLine />
         <p className="mt-1 text-sm"><Link href={marketPath(m, "/board")} prefetch={false}>Deals board (plain HTML)</Link>{inSeason.map((s) => <Fragment key={s.slug}> · <Link href={marketPath(m, `/${s.slug}`)} prefetch={false}>{s.linkLabel}</Link></Fragment>)}</p>
       </div>
       {empty && (
@@ -319,6 +321,7 @@ function CyberMondayHead({ m, line }: { m: MarketCode; line: React.ReactNode }) 
         updates with every price check through the sales. We only see what a retailer asks when we read its prices, so check the price on its page before you buy.{" "}
         <Link href={marketPath(m, "/deals")} prefetch={false}>All deals</Link> · <Link href={marketPath(m, "/black-friday")} prefetch={false}>Black Friday deals</Link> · <Link href="/guides/camera-black-friday-deals-2026" prefetch={false}>What&apos;s really cheaper this Black Friday</Link>
       </p>
+      <RegionLine />
     </>
   );
 }
@@ -336,6 +339,7 @@ function BlackFridayHead({ m, line }: { m: MarketCode; line: React.ReactNode }) 
         updates with every price check through the sales. We only see what a retailer asks when we read its prices, so check the price on its page before you buy.{" "}
         <Link href={marketPath(m, "/deals")} prefetch={false}>All deals</Link> · <Link href={marketPath(m, "/cyber-monday")} prefetch={false}>Cyber Monday deals</Link> · <Link href="/guides/camera-black-friday-deals-2026" prefetch={false}>What&apos;s really cheaper this Black Friday</Link>
       </p>
+      <RegionLine />
     </>
   );
 }
@@ -351,6 +355,7 @@ function SaleHead({ m, slug, line }: { m: MarketCode; slug: SaleSlug; line: Reac
         prices, so check the price on its page before you buy.{" "}
         <Link href={marketPath(m, "/deals")} prefetch={false}>All deals</Link> · <Link href={marketPath(m, "/black-friday")} prefetch={false}>Black Friday deals</Link>
       </p>
+      <RegionLine />
     </>
   );
 }

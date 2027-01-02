@@ -12,6 +12,7 @@ import { pageMeta } from "@/lib/seo";
 import { sensorLabel } from "@/lib/specs/definitions";
 import { summarizeCamera, summarizeLens } from "@/lib/summary";
 import { breadcrumb, ldJson } from "@/lib/jsonld";
+import { RegionLine } from "@/components/RegionLine";
 
 export const liveMounts = () => mounts().filter((mt) => publishedCameras().some((c) => c.mount === mt.slug) || publishedLenses().some((l) => l.mounts.includes(mt.slug)));
 
@@ -51,6 +52,7 @@ export default function MountView({ slug, market: m }: { slug: string; market: M
             <Link key={b} href={marketPath(m, `/brands/${b}`)} className="chip-link">{brandName(b)}</Link>
           ))}
         </div>
+        <RegionLine />
       </ListHead>
       {bodies.length > 0 && (
         <section>
@@ -85,6 +87,7 @@ export function MountsIndex({ market: m }: { market: MarketCode }) {
   return (
     <div>
       <h1 className="list-h1">Camera systems</h1>
+      <RegionLine className="mb-4" />
       <ul className="line-up">
         {list.map(({ mt, face, bodies, lenses }) => (
           <li key={mt.slug}>

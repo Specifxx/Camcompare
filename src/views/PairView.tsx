@@ -13,6 +13,7 @@ import type { Camera, Lens } from "@/lib/catalog/schema";
 import { breadcrumb, ldJson } from "@/lib/jsonld";
 import { SPEC_GROUPS, keyDifferences, sensorLabel } from "@/lib/specs/definitions";
 import { LENS_SPEC_GROUPS, apertureLabel, focalLabel } from "@/lib/specs/lens";
+import { RegionLine } from "@/components/RegionLine";
 
 // One URL per pair for every market: the specs don't change by country.
 // Prices are server-rendered for the US and switch to the visitor's market in
@@ -52,6 +53,7 @@ export default function PairView({ pair }: { pair: string }) {
         </h1>
         <AnswerLine text={verdict.short} />
         <p className="mt-1 text-sm text-muted">Every published spec side by side, with today&apos;s lowest prices for the market you&apos;ve chosen.</p>
+        <RegionLine />
       </div>
       {diffs.length > 0 && (
         <section className="card p-4">

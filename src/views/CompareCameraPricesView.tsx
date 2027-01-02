@@ -19,6 +19,7 @@ import { pageMeta } from "@/lib/seo";
 import { summarizeCamera, type CameraSummary } from "@/lib/summary";
 import { priceOf } from "@/lib/summary-types";
 import { liveBrands } from "@/views/BrandView";
+import { RegionLine } from "@/components/RegionLine";
 
 const PLACE: Record<MarketCode, string> = {
   us: "the US",
@@ -174,6 +175,7 @@ export default function CompareCameraPricesView({ market: m, brandSlug }: { mark
           refurbished and used side by side, with each store&apos;s own price and no converted prices.
           {updated ? ` Prices updated ${updated}.` : ""}
         </p>
+        <RegionLine />
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
           <Link href={marketPath(m, "/cameras")} className="btn-ghost">Browse all cameras</Link>
           <Link href={marketPath(m, "/finder")} className="btn-ghost">Camera finder</Link>
