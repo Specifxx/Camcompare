@@ -3388,3 +3388,14 @@ premium because that's our stable source of income ... do everything in our powe
   beside it. It used to open /premium, where the same button waited. An account that has had its free days is no longer told "7 days free" there.
 - **Nothing more is given away.** The day still takes 28 points, one a week, never for a member on a plan. No pop-up, no email. Presses are
   counted as `nudge:free-day` and `gate:price-history`. `tests/keep-the-day.test.ts`.
+
+## 2027-01-02: Ace Photo added; the other shops that asked are not
+
+The stored feedback was read once the database answered again. Five shops had asked to be listed.
+
+- **Ace Photo (acephoto.net, US), added.** A walk-in camera shop in Ashburn, Virginia. Prices and stock come from its own product pages
+  (`sources/structured.ts`). A trial read of 24 pages on 2 Jan 2027 matched every one to the right product, new and used. Folders named
+  "do-not-use" and "holding" in its addresses are only its own filing: those pages have an Add to Cart button.
+- **One row per product.** Its pages state each product three times, which gave three rows the same (`addOnce`, `tests/structured-repeats.test.ts`).
+- **Not added:** Reboot Hub and Lambda Grove sell from Hong Kong, which is not a market here; RK Deals sells only in India; Silverll (AU)
+  sells older compact cameras, none of them in the catalogue.

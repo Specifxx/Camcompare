@@ -114,6 +114,7 @@ priced in another currency is refused.
 | Leica Store Miami | US | Shopify products.json (no setup) | none known | — |
 | Precision Camera | US | Structured data on its product pages (no setup) | none known | — |
 | Dodd Camera | US | Structured data on its product pages (no setup) | none known | — |
+| Ace Photo | US | Structured data on its product pages (no setup) | none known | — |
 | MPB ★ | US | Product feed `FEED_URL_MPB` | Partnerize | `AFFILIATE_DEEPLINK_MPB` |
 | KEH | US | Product feed `FEED_URL_KEH` | Awin | `AFFILIATE_DEEPLINK_KEH` |
 | eBay.com | US | Browse API (`EBAY_CLIENT_ID/SECRET`) | eBay Partner Network | EPN campaign 5339155912 (in the code) |
