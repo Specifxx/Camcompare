@@ -18,6 +18,7 @@ import { summarizeCamera } from "@/lib/summary";
 import EbayText from "@/components/ebay/EbayText";
 import { ebayLink } from "@/lib/ebay-links";
 import { retailerQuery } from "@/lib/offer-rows";
+import { RegionLine } from "@/components/RegionLine";
 
 export function digicamsMetadata(m: MarketCode): Metadata {
   return pageMeta({
@@ -52,6 +53,7 @@ export default function DigicamsView({ market: m }: { market: MarketCode }) {
           ))}
           {older.length > 0 && <a href="#older">Older digicams, used</a>}
         </nav>
+        <RegionLine />
       </ListHead>
       {older.length > 0 && (
         <section id="older" aria-labelledby="older-h">

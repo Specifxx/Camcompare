@@ -13,6 +13,7 @@ import { lowest } from "@/lib/offers";
 import { retailer } from "@/lib/retailers";
 import { pageMeta } from "@/lib/seo";
 import { usedValue, type UsedValue } from "@/lib/value";
+import { RegionLine } from "@/components/RegionLine";
 
 /**
  * The used price guide (DECISIONS.md, "Used price guide", 2026-10-27): every
@@ -116,6 +117,7 @@ export default function UsedView({ market: m }: { market: MarketCode }) {
         <p className="mt-1 text-sm">
           Selling? Price yours near the typical figure. Buying? Anything under it is worth a look: see <Link href={marketPath(m, "/deals")} prefetch={false}>today&apos;s used deals</Link>.
         </p>
+        <RegionLine />
       </ListHead>
       {empty && (
         <p className="card p-6 text-sm text-muted">

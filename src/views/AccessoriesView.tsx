@@ -16,6 +16,7 @@ import { price } from "@/lib/format";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumb, ldJson } from "@/lib/jsonld";
+import { RegionLine } from "@/components/RegionLine";
 
 
 export function accessoriesMetadata(m: MarketCode): Metadata {
@@ -43,6 +44,7 @@ export default function AccessoriesView({ market: m }: { market: MarketCode }) {
           Gimbals, cages, drones, monitors, recorders, transmitters, batteries, cables, flashes, tripods, bags, filters, lights, microphones, cards and drives from the camera shops we already check for camera prices, sorted by price. Filter by accessory brand or by the camera it fits, and compare brands side by side. No sponsored placements.
           {updated ? ` Prices checked ${new Date(updated).toUTCString().slice(5, 16)}.` : ""}
         </p>
+        <RegionLine />
       </div>
       {!listed && (
         <p className="card p-6 text-sm text-muted">
@@ -132,6 +134,7 @@ export function AccessoryCategoryView({ category, market: m }: { category: strin
           {SYSTEM_CATEGORIES.has(category) ? " The system is the camera maker whose TTL the flash or trigger speaks, from its model code (V1-S, X2T-C…) or its title." : ""}
           {" "}A camera is only listed where the title names it with its brand.
         </p>
+        <RegionLine />
       </div>
       {perGb && <PerGbTrend history={history} category={category} currency={MARKETS[m].currency} formatName={(f) => formatLabel(category, f) ?? f} />}
       {rows.length > 0 && (

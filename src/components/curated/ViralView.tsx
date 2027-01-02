@@ -18,6 +18,7 @@ import { summarizeCamera } from "@/lib/summary";
 import EbayText from "@/components/ebay/EbayText";
 import { ebayLink } from "@/lib/ebay-links";
 import { retailerQuery } from "@/lib/offer-rows";
+import { RegionLine } from "@/components/RegionLine";
 
 const cams = () => viralCameras().map((v) => v.camera);
 
@@ -45,6 +46,7 @@ export default function ViralView({ market: m }: { market: MarketCode }) {
           about. Today&apos;s cheapest new and used prices in {MARKETS[m].name}, and where stores list them as backordered. Picked by us, updated {updated}. More compacts:{" "}
           <Link href={marketPath(m, "/digicams")} prefetch={false}>digicams</Link>.
         </p>
+        <RegionLine />
       </ListHead>
       <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {list.map(({ camera: c, why }, i) => {

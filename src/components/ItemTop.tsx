@@ -10,6 +10,7 @@ import { EbayListingTiles } from "./OfferRows";
 import OutboundLink from "./OutboundLink";
 import PriceHistory from "./PriceHistory";
 import EbayText from "./ebay/EbayText";
+import { RegionLine } from "@/components/RegionLine";
 
 /**
  * The top of a camera or lens page, in the quick view's order (owner, 2026-12-30: "I want that structure for our item pages as
@@ -36,7 +37,7 @@ export default function ItemTop({ gallery, head, actions, ebay, slug, market, ro
             </div>
           </section>
         )}
-        <section id="prices" data-item="rows" className="order-5 min-w-0 scroll-mt-28 lg:order-none">{rows}<PremiumLine at="item" /></section>
+        <section id="prices" data-item="rows" className="order-5 min-w-0 scroll-mt-28 lg:order-none"><RegionLine place="prices" className="mb-3" />{rows}<PremiumLine at="item" /></section>
       </div>
     </div>
   );

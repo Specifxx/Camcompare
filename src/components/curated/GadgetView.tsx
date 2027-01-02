@@ -16,6 +16,7 @@ import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
 import { summarizeCamera } from "@/lib/summary";
 import EbayText from "@/components/ebay/EbayText";
+import { RegionLine } from "@/components/RegionLine";
 
 const COPY: Record<GadgetType, { title: string; h1: string; description: (market: string) => string; intro: string; ebayQuery: string; ebayCategory: number | null | undefined }> = {
   drone: {
@@ -76,6 +77,7 @@ export default function GadgetView({ type: t, market: m }: { type: GadgetType; m
             </EbayText>
           )}
         </nav>
+        <RegionLine />
       </ListHead>
       {groups.length === 0 && <p className="text-sm text-muted">None listed yet: their photos and prices arrive with the next price update.</p>}
       {groups.map((g) => (

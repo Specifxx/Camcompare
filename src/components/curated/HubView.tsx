@@ -12,6 +12,7 @@ import { breadcrumb, ldJson } from "@/lib/jsonld";
 import { fanOf } from "@/lib/list-fan";
 import { MARKETS, marketPath, type MarketCode } from "@/lib/markets";
 import { pageMeta } from "@/lib/seo";
+import { RegionLine } from "@/components/RegionLine";
 
 export const isHub = (kind: HubKind, key: string) => hubFor(kind, key) !== undefined;
 export const hubKeys = (kind: HubKind) => hubsOf(kind).map((h) => h.key);
@@ -65,6 +66,7 @@ export default function HubView({ kind, hubKey, market: m }: { kind: HubKind; hu
             ))}
           </nav>
         )}
+        <RegionLine />
       </ListHead>
       <section aria-labelledby="hub-list-h">
         <h2 id="hub-list-h" className="h-section">
