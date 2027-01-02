@@ -17,6 +17,7 @@ import { isMarket, MARKETS, type MarketCode } from "@/lib/markets";
 import { quickViewFile, viewParam, withView, type QuickViewData } from "@/lib/quickview";
 import { AlsoCheck, EbayListingTiles, OfferRowItem, PinnedMarkets, ebayBeatsBest, ebayPin, type PinnedLink } from "./OfferRows";
 import { retailer } from "@/lib/retailers";
+import { buyButtonClass, checkButtonLabel } from "@/lib/buy-button";
 import { bestPriceHint } from "@/lib/best-tag";
 import EbayText from "./ebay/EbayText";
 import ProductThumb from "./ProductThumb";
@@ -33,7 +34,7 @@ import ShareButton from "./ShareButton";
 const qvPins = (d: QuickViewData, cheapest = false): PinnedLink[] => {
   const ebay = d.ebay ? ebayPin(d.ebay.name, d.ebay.listings[0], d.ebay.all ?? d.ebay.search ?? null, d.name, { currency: d.currency, image: `/products/${d.slug}.webp` }) : null;
   const a = d.alsoCheck.find((l) => retailer(l.retailer)?.amazon);
-  const amazon: PinnedLink | null = a ? { ...a, note: "Also check on Amazon: new, sold by Amazon and its sellers, the price shows there", cta: "Check Amazon", vote: a.href, cart: { href: a.href, productUrl: a.href, storeName: a.name, title: d.name, detail: "Search results", priceCents: 0, currency: d.currency, image: `/products/${d.slug}.webp` } } : null;
+  const amazon: PinnedLink | null = a ? { ...a, vote: a.href, cart: { href: a.href, productUrl: a.href, storeName: a.name, title: d.name, detail: "Search results", priceCents: 0, currency: d.currency, image: `/products/${d.slug}.webp` } } : null;
   if (ebay && cheapest) ebay.cheapest = true;
   return [ebay, amazon].filter(Boolean) as PinnedLink[];
 };
@@ -332,8 +333,8 @@ function Dialog({ target }: { target: Target }) {
                     <h3 className="font-bold">{data.ebay.name}</h3>
                     <span className="text-xs text-muted">{data.ebay.listings.length > 0 ? "Ad · live listings" : "Ad"}</span>
                     {search && (
-                      <OutboundLink href={search.href} retailer={search.retailer} product={data.slug} placement="qv-ebay-all" className="ml-auto whitespace-nowrap py-1.5 text-sm font-semibold">
-                        Search eBay →
+                      <OutboundLink href={search.href} retailer={search.retailer} product={data.slug} placement="qv-ebay-all" className={`${buyButtonClass("ebay")} ml-auto whitespace-nowrap`}>
+                        {checkButtonLabel("ebay")}
                       </OutboundLink>
                     )}
                   </div>

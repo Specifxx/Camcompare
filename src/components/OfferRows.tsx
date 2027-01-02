@@ -6,6 +6,7 @@ import { price } from "@/lib/format";
 import type { CheckLink, OfferRow } from "@/lib/quickview";
 import { retailer } from "@/lib/retailers";
 import { rowWarning } from "@/lib/rrp";
+import { buyButtonClass, checkButtonLabel, DEAL_LABEL } from "@/lib/buy-button";
 import { isPlainBest } from "@/lib/best-tag";
 import OutboundLink from "./OutboundLink";
 import { StoreVote } from "./StoreVote";
@@ -13,13 +14,6 @@ import AccessoryThumb from "./AccessoryThumb";
 import { CartAddButton } from "./cart/CartAddButton";
 import { BestTag } from "./BestTag";
 import SeenAgo, { LastCheckedAgo } from "./SeenAgo";
-
-/** Filled button for a link that earns, outlined for the rest. eBay wears the same button as every store (owner, 2026-11-01:
- *  "blend in"); Amazon's is the site's own buy button too (mobile fixes 2026-12-02, DexCompare BUG-02: the amber Amazon button is gone). */
-export function retailerButtonClass(key: string, paid: boolean): string {
-  if (!paid) return "btn-ghost";
-  return "btn-buy";
-}
 
 const PaidNote = ({ paid }: { paid: boolean }) => (paid ? <p className="mt-0.5 text-xs leading-none text-subtle">Paid link</p> : null);
 
@@ -115,9 +109,9 @@ export function OfferRowItem({ row, product, title, placement, priceNode, dense 
         )}
       </div>
       {cart && <CartAddButton {...cart} className="hidden shrink-0 text-muted sm:inline-flex" />}
-      <div className={`${dense ? "w-[4.5rem]" : "w-20 sm:w-24"} shrink-0 text-right`}>
-        <OutboundLink href={row.href} retailer={row.retailer} product={product} placement={placement} className={`${retailerButtonClass(row.retailer, row.paid)} w-full ${dense ? "px-2" : ""}`}>
-          View<span className="sr-only"> at {row.name}</span>
+      <div className={`${dense ? "w-[5.5rem]" : "w-[5.5rem] sm:w-24"} shrink-0 text-right`}>
+        <OutboundLink href={row.href} retailer={row.retailer} product={product} placement={placement} className={`${buyButtonClass(row.retailer)} w-full whitespace-nowrap px-2`}>
+          {row.inStock ? DEAL_LABEL : "View"}<span className="sr-only"> at {row.name}</span>
         </OutboundLink>
         <PaidNote paid={row.paid} />
       </div>
@@ -165,8 +159,8 @@ export function AlsoCheck({ links, product, placement, className = "", cart }: {
               <p className="text-xs text-subtle">{l.note}</p>
             </div>
             <div className="shrink-0 text-right">
-              <OutboundLink href={l.href} retailer={l.retailer} product={product} placement={placement} className={`${retailerButtonClass(l.retailer, l.paid)} whitespace-nowrap`}>
-                {l.cta}
+              <OutboundLink href={l.href} retailer={l.retailer} product={product} placement={placement} className={`${buyButtonClass(l.retailer)} whitespace-nowrap`}>
+                {checkButtonLabel(retailer(l.retailer)?.amazon ? "amazon" : retailer(l.retailer)?.ebay ? "ebay" : l.name)}
               </OutboundLink>
               <PaidNote paid={l.paid} />
             </div>
@@ -179,7 +173,7 @@ export function AlsoCheck({ links, product, placement, className = "", cart }: {
 }
 
 /**
- * A pinned Amazon or eBay row: a link, with a price only when we have a live one. Since 2026-11-06 (owner: they "function exactly
+ * A pinned Amazon or eBay row: a link, with a price only when we have a live one, else its button says "Check on …" (owner, 2027-01-02). Since 2026-11-06 (owner: they "function exactly
  * like a normal store price row … add to cart … if it's in stock") a priced one carries the store row's stock line and cart line
  * (a manual line on its tagged link, lib/cart-list.ts), and every one the thumbs (`vote`: its listing's or search's URL).
  */
@@ -252,10 +246,9 @@ export function PinnedMarkets({ links, product, placement, dense = false, classN
             </div>
             {l.price && <div className={`price shrink-0 text-right font-bold ${dense ? "text-[15px]" : "text-base"}`}>{l.price}</div>}
             {l.cart && <CartAddButton {...l.cart} className="hidden shrink-0 text-muted sm:inline-flex" />}
-            <div className={`${l.price ? (dense ? "w-[4.5rem]" : "w-20 sm:w-28") : ""} shrink-0 text-right`}>
-              <OutboundLink href={l.href} retailer={l.retailer} product={product} placement={`${placement}-${kind}`} className={`${retailerButtonClass(l.retailer, l.paid)} ${l.price ? "w-full" : "whitespace-nowrap"} ${dense ? "px-2" : ""}`}>
-                {l.paid && l.price ? `Buy on ${kind === "ebay" ? "eBay" : "Amazon"}` : l.cta}
-                {l.paid && l.price ? <span aria-hidden> →</span> : null}
+            <div className={`${l.price ? (dense ? "w-[5.5rem]" : "w-[5.5rem] sm:w-28") : ""} shrink-0 text-right`}>
+              <OutboundLink href={l.href} retailer={l.retailer} product={product} placement={`${placement}-${kind}`} className={`${buyButtonClass(l.retailer)} whitespace-nowrap ${l.price ? "w-full px-2" : ""} ${dense ? "px-2" : ""}`}>
+                {l.price ? DEAL_LABEL : checkButtonLabel(kind)}
                 <span className="sr-only"> at {l.name}</span>
               </OutboundLink>
               <PaidNote paid={l.paid} />
@@ -292,7 +285,7 @@ export function ebayPin(name: string, listing: OfferRow | undefined, search: Che
       href: listing.href,
       paid: listing.paid,
       note: listing.stale ? `Last known price${who ? `: ${who}` : ""}` : `Cheapest live listing today${who ? `: ${who}` : ""}`,
-      cta: "View",
+      cta: DEAL_LABEL,
       price: price(listing.price, listing.currency),
       inStock: listing.inStock,
       seenAt: listing.seenAt,
@@ -301,7 +294,7 @@ export function ebayPin(name: string, listing: OfferRow | undefined, search: Che
       cart: title && listing.inStock ? { href: listing.href, productUrl: listing.store ?? listing.href, storeName: name, title, detail: listing.condition || null, priceCents: listing.price, currency: listing.currency, image: listing.image ?? null } : null,
     };
   }
-  return search ? { retailer: search.retailer, name, href: search.href, paid: search.paid, note: "New and used, from single sellers: check condition and returns", cta: "Search eBay", vote: search.href,
+  return search ? { retailer: search.retailer, name, href: search.href, paid: search.paid, note: "New and used, from single sellers: check condition and returns", cta: checkButtonLabel("ebay"), vote: search.href,
         // Every price row has an Add to cart (owner, 2026-11-17): the search line opens this tagged link and says "See today's price".
         cart: title && ctx ? { href: search.href, productUrl: search.href, storeName: name, title, detail: "Search results", priceCents: 0, currency: ctx.currency, image: ctx.image } : null }
     : null;

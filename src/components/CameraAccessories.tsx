@@ -2,6 +2,7 @@
 // batteries, grips, L-brackets, screen protectors first), the cheapest
 // in-stock listing that names this camera, across shops and brands; flashes
 // and triggers by the camera maker's system. Nothing when there is none.
+import { buyButtonClass, DEAL_LABEL } from "@/lib/buy-button";
 import Link from "next/link";
 import { accessoriesForCamera } from "@/lib/accessory-rows";
 import { brandName, camera, displayShortName } from "@/lib/catalog";
@@ -46,9 +47,9 @@ export default function CameraAccessories({ slug, market: m }: { slug: string; m
                   Compare
                 </Link>
               ) : (
-              <div className="w-20 text-right">
-                <OutboundLink href={row.href} retailer={row.retailer} product={slug} placement="camera-accessories" className={`${row.paid ? "btn-buy" : "btn-ghost"} w-full px-2`}>
-                  View<span className="sr-only"> at {row.retailerName}</span>
+              <div className="w-[5.5rem] text-right">
+                <OutboundLink href={row.href} retailer={row.retailer} product={slug} placement="camera-accessories" className={`${buyButtonClass(row.retailer)} w-full whitespace-nowrap px-2`}>
+                  {DEAL_LABEL}<span className="sr-only"> at {row.retailerName}</span>
                 </OutboundLink>
                 {row.paid && <p className="mt-0.5 text-[10px] leading-none text-subtle">Paid link</p>}
               </div>

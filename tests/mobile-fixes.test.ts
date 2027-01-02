@@ -15,7 +15,7 @@ test("BUG-01: a row's buy link is the store's product page, never a checkout per
 
 test("BUG-02: Amazon uses the buy button, and the cheapest row (incl. eBay's pinned row) gets the big Best price pill", () => {
   const rows = read("src/components/OfferRows.tsx");
-  assert.match(rows, /return "btn-buy";/);
+  assert.match(rows, /buyButtonClass\(row\.retailer\)/);
   assert.doesNotMatch(rows, /btn-amazon/);
   assert.match(rows, /rounded-full bg-buy px-2\.5 py-0\.5 text-xs font-black uppercase tracking-wide text-buy-fg/);
 });

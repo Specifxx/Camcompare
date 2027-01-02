@@ -4,6 +4,7 @@
 // cards and drives format, capacity and speed. Filters live in the query
 // string (?brand=&cb=&camera=&format=&cap=&speed=&sort=) so a filtered view
 // can be linked; the page itself is static and renders every row.
+import { buyButtonClass, DEAL_LABEL } from "@/lib/buy-button";
 import { useEffect, useMemo, useState } from "react";
 import { capacityText, perGbText } from "@/lib/accessory-format";
 import type { AccessoryRow } from "@/lib/accessory-rows";
@@ -266,9 +267,9 @@ export default function AccessoryBrowser({
                     <p className={`price font-bold ${r.inStock ? "" : "text-muted"}`}>{price(r.price, r.currency)}</p>
                     {r.perGB !== null && <p className="text-[11px] text-subtle">{perGbText(r.perGB, r.currency)}</p>}
                   </div>
-                  <div className="w-20 text-right">
-                    <OutboundLink href={r.href} retailer={r.retailer} product={`acc-${r.category}`} placement="accessory-list" className={`${r.paid ? "btn-buy" : "btn-ghost"} w-full px-2`}>
-                      View<span className="sr-only"> at {r.retailerName}</span>
+                  <div className="w-[5.5rem] text-right">
+                    <OutboundLink href={r.href} retailer={r.retailer} product={`acc-${r.category}`} placement="accessory-list" className={`${buyButtonClass(r.retailer)} w-full whitespace-nowrap px-2`}>
+                      {DEAL_LABEL}<span className="sr-only"> at {r.retailerName}</span>
                     </OutboundLink>
                     {r.paid && <p className="mt-0.5 text-[10px] leading-none text-subtle">Paid link</p>}
                   </div>

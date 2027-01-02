@@ -112,6 +112,11 @@ h1, h2 { font-weight: 700; }
   .btn-primary:hover { filter: brightness(1.1); }
   .btn-buy { @apply btn shadow-sm; color: rgb(var(--c-buy-fg)); background: rgb(var(--c-buy)); }
   .btn-buy:hover { filter: brightness(1.1); }
+  /* The price rows' buttons (owner, 2027-01-02, lib/buy-button.ts): eBay's and Amazon's green, every other store's grey. */
+  .btn-deal { @apply btn shadow-sm; color: #ffffff; background: #15803d; }
+  .btn-deal:hover { background: #166534; }
+  .btn-store { @apply btn; color: rgb(var(--c-fg)); background: rgb(var(--c-fg) / 0.14); }
+  .btn-store:hover { background: rgb(var(--c-fg) / 0.24); }
   .btn-ghost { @apply btn border border-line bg-surface text-fg hover:bg-raised; }
   .btn-ghost:hover { border-color: rgb(var(--c-fg) / 0.25); }
   .chip { @apply inline-flex items-center rounded-full border border-line bg-raised px-2.5 py-0.5 text-xs font-medium text-muted; }
